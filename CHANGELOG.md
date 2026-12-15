@@ -9,15 +9,27 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.0.1**](#v1-0-1) | Dec 14, 2026 | Mica shows again |
 | [**1.0.0**](#v1-0-0) | Dec 14, 2026 | The first release: blurred windows, and Guides and Discussions in the overlay |
+
+<br>
+
+<a name="v1-0-1"></a>
+
+## 1.0.1 · Dec 14, 2026
+
+> Mica shows again behind the windows you pick.
+
+**Fixes**
+- **Mica**: works again behind the windows set to it.
 
 <br>
 
 <a name="v1-0-0"></a>
 
-## 1.0.0 · Dec 14, 2026
-
-> The first release. Steam's windows show the desktop blurred behind them, and the overlay reads a game's Steam guides and discussions without leaving the game.
+<details>
+<summary><b>1.0.0</b> · Dec 14, 2026 · The first release. Steam's windows show the desktop blurred behind them, and the overlay reads a game's Steam guides and discussions without leaving the game.</summary>
+<br>
 
 **Windows**
 - **Blurred windows**: the desktop, blurred, behind the Steam windows the theme picks: the main window, Friends and chat, settings and dialogs, menus, toasts. Each window goes back as it was when the plugin unloads.
@@ -27,3 +39,5 @@
 - **Guides**: a game's Steam guides, read in the theme's Guides card without their comments, mature games' too.
 - **Discussions**: a game's forums, topics, replies and search, in the theme's Discussions card.
 - Both read the Community signed out: only ids, the page, your search words and your language are sent.
+
+</details>
