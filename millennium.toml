@@ -1,0 +1,21 @@
+[plugin]
+# The theme calls the plugin by this id (client/shared/plugin-rpc.js): keep it
+id = "steam-enhanced-companion"
+name = "Steam Enhanced Companion"
+version = "1.0.0"
+author = "NVHT"
+description = "Companion plugin for the Steam Enhanced theme: what the theme can't do from inside Steam's pages."
+
+[backend]
+entry = "backend/main.lua"
+sources = ["backend/**/*.lua"]
+
+[compiler]
+# Installs the build into Millennium as plugins/steam-enhanced-companion.star. This folder has no
+# plugin.json, so Millennium loads only the .star
+output_path = "auto"
+
+[dev]
+# npm run dev: the backend restarts on every change; the theme's windows stay as they are
+auto_restart = true
+reload_steamui_when = "never"

@@ -1,0 +1,280 @@
+--[[
+Acrylic or Mica behind Steam's windows (Windows). The theme (client/shared/window-blur.js) names one of
+Steam's windows by its title, says whether it's blurred and by which material; this asks Windows for it.
+
+Only windows of steamwebhelper.exe are touched. Each one's corner, dark-mode and system menu settings are
+kept, and put back with the blur off as the plugin unloads (clear_all).
+]]
+local ffi = require("ffi")
+local bit = require("bit")
+
+local WINDOWS = ffi.os == "Windows"
+local HELPER = "steamwebhelper.exe"
+local STEAM_CLASS = "SDL_app" -- Steam's own windows; CEF's helpers have other classes
+
+local user32, dwmapi, kernel32, ntdll
+if WINDOWS then
+    ffi.cdef [[
+        typedef struct { int state; int flags; uint32_t color; int animation; } SEC_ACCENT;
+        typedef struct { int attribute; void* data; size_t size; } SEC_COMPOSITION;
+        void* FindWindowExW(void* parent, void* after, const wchar_t* class_name, const wchar_t* title);
+        int GetWindowTextW(void* hwnd, wchar_t* text, int count);
+        int IsWindow(void* hwnd);
+        int GetClassNameW(void* hwnd, wchar_t* name, int count);
+        uint32_t GetWindowThreadProcessId(void* hwnd, uint32_t* pid);
+        int SetWindowCompositionAttribute(void* hwnd, SEC_COMPOSITION* data);
+        void* OpenProcess(uint32_t access, int inherit, uint32_t pid);
+        int QueryFullProcessImageNameW(void* process, uint32_t flags, wchar_t* name, uint32_t* size);
+        int CloseHandle(void* handle);
+        int WideCharToMultiByte(uint32_t page, uint32_t flags, const wchar_t* text, int count, char* out, int size, const char* default_char, int* used_default);
+        int32_t DwmGetWindowAttribute(void* hwnd, uint32_t attribute, void* value, uint32_t size);
+        typedef struct { int left, right, top, bottom; } SEC_MARGINS;
+        int32_t DwmExtendFrameIntoClientArea(void* hwnd, const SEC_MARGINS* margins);
+        int32_t DwmSetWindowAttribute(void* hwnd, uint32_t attribute, const void* value, uint32_t size);
+        intptr_t GetWindowLongPtrW(void* hwnd, int index);
+        intptr_t SetWindowLongPtrW(void* hwnd, int index, intptr_t value);
+        int SetWindowPos(void* hwnd, void* after, int x, int y, int cx, int cy, uint32_t flags);
+        intptr_t DefWindowProcW(void* hwnd, uint32_t message, uintptr_t wparam, intptr_t lparam);
+        int IsZoomed(void* hwnd);
+        typedef struct { uint32_t size, major, minor, build, platform; wchar_t service_pack[128]; } SEC_OS_VERSION;
+        int32_t RtlGetVersion(SEC_OS_VERSION* info);
+    ]]
+    user32, dwmapi, kernel32, ntdll = ffi.load("user32"), ffi.load("dwmapi"), ffi.load("kernel32"), ffi.load("ntdll")
+end
+
+local UTF8 = 65001
+local QUERY_LIMITED = 0x1000 -- PROCESS_QUERY_LIMITED_INFORMATION
+local ACCENT_POLICY = 19 -- WCA_ACCENT_POLICY
+local ACCENT_OFF, ACCENT_ACRYLIC = 0, 4
+local FRAME_NONE, FRAME_STEAM = 0, 1
+local CORNERS = 33 -- DWMWA_WINDOW_CORNER_PREFERENCE
+local CORNERS_DEFAULT, CORNERS_ROUND = 0, 2
+local DARK = 20 -- DWMWA_USE_IMMERSIVE_DARK_MODE: Mica's own tint follows it
+local BACKDROP = 38 -- DWMWA_SYSTEMBACKDROP_TYPE (Windows 11 22H2+)
+local BACKDROP_AUTO = 0
+local BACKDROPS_BUILD = 22621 -- Windows 11 22H2: DWMWA_SYSTEMBACKDROP_TYPE
+-- DWMSBT_TRANSIENTWINDOW (Windows 11's own acrylic, its menus'), DWMSBT_MAINWINDOW
+local BACKDROPS = { acrylic = 3, mica = 2 }
+local NCACTIVATE = 0x86 -- WM_NCACTIVATE
+-- AABBGGRR. Alpha 1, not 0: Windows 10 draws no acrylic at 0. The theme's page lays the tint
+local TINT = 0x01000000
+local STYLE = -16 -- GWL_STYLE
+local SYSMENU = 0x80000 -- WS_SYSMENU
+-- SWP_NOSIZE | NOMOVE | NOZORDER | NOACTIVATE | FRAMECHANGED: the frame redrawn, nothing moved
+local REFRAME = 0x37
+
+local blurred = {} -- window address -> { hwnd, corners, dark, sysmenu } as they were
+local NAME_SIZE = 1024
+local name, name_size = WINDOWS and ffi.new("wchar_t[?]", NAME_SIZE), WINDOWS and ffi.new("uint32_t[1]")
+
+local function utf8(wide)
+    local size = kernel32.WideCharToMultiByte(UTF8, 0, wide, -1, nil, 0, nil, nil)
+    if size <= 0 then return "" end
+    local out = ffi.new("char[?]", size)
+    kernel32.WideCharToMultiByte(UTF8, 0, wide, -1, out, size, nil, nil)
+    return ffi.string(out)
+end
+
+-- Whether a window is Steam's; `known` keeps each process's answer through one search
+local function is_steams(hwnd, known)
+    local pid = ffi.new("uint32_t[1]")
+    user32.GetWindowThreadProcessId(hwnd, pid)
+    local id = tonumber(pid[0])
+    if known[id] ~= nil then return known[id] end
+    known[id] = false
+    local process = kernel32.OpenProcess(QUERY_LIMITED, 0, id)
+    if process ~= nil then
+        name_size[0] = NAME_SIZE
+        if kernel32.QueryFullProcessImageNameW(process, 0, name, name_size) ~= 0 then
+            known[id] = utf8(name):lower():match("[^\\]+$") == HELPER
+        end
+        kernel32.CloseHandle(process)
+    end
+    return known[id]
+end
+
+local function set_accent(hwnd, state)
+    local accent = ffi.new("SEC_ACCENT", { state = state, color = state == ACCENT_OFF and 0 or TINT })
+    local data = ffi.new("SEC_COMPOSITION", { attribute = ACCENT_POLICY, data = accent, size = ffi.sizeof(accent) })
+    return user32.SetWindowCompositionAttribute(hwnd, data) ~= 0
+end
+
+-- Windows 11 only: Windows 10 refuses it, and its windows are square
+local function set_corners(hwnd, corners)
+    dwmapi.DwmSetWindowAttribute(hwnd, CORNERS, ffi.new("int[1]", corners), 4)
+end
+
+-- Steam gives its windows a 1 px frame (steamwebhelper.exe, as it makes one). With the acrylic on,
+-- Windows fills the whole window with that frame's colour, over the blur: white in its light mode,
+-- dark grey in dark. With no frame the blur shows
+local function set_frame(hwnd, margin)
+    dwmapi.DwmExtendFrameIntoClientArea(hwnd, ffi.new("SEC_MARGINS", margin, margin, margin, margin))
+end
+
+local function attribute_of(hwnd, attribute, default)
+    local value = ffi.new("int[1]")
+    if dwmapi.DwmGetWindowAttribute(hwnd, attribute, value, 4) ~= 0 then return default end
+    return value[0]
+end
+
+local function set_attribute(hwnd, attribute, value)
+    return dwmapi.DwmSetWindowAttribute(hwnd, attribute, ffi.new("int[1]", value), 4) == 0
+end
+
+-- The frame redrawn. Not on a maximised window: Steam then sizes its page to the whole window,
+-- Windows' unseen borders too, past the screen's edges, instead of the work area
+local function reframe(hwnd)
+    if user32.IsZoomed(hwnd) == 0 then user32.SetWindowPos(hwnd, nil, 0, 0, 0, 0, REFRAME) end
+end
+
+local function has_sysmenu(hwnd)
+    return bit.band(tonumber(user32.GetWindowLongPtrW(hwnd, STYLE)), SYSMENU) ~= 0
+end
+
+-- Windows draws a window's minimise, maximise and close buttons in its frame while it has a system
+-- menu: over Mica's frame they'd show beside Steam's own. Snapping and the taskbar keep working.
+-- Whether it changed: the caller then redraws the frame (reframe)
+local function set_sysmenu(hwnd, on)
+    if has_sysmenu(hwnd) == on then return false end
+    local style = tonumber(user32.GetWindowLongPtrW(hwnd, STYLE))
+    user32.SetWindowLongPtrW(hwnd, STYLE, on and bit.bor(style, SYSMENU) or bit.band(style, bit.bnot(SYSMENU)))
+    return true
+end
+
+-- Windows draws Mica in full only on a window whose frame it marks active, else its flat inactive
+-- fill. Steam's windows answer WM_NCACTIVATE themselves, so Windows never marks them; Windows' own
+-- handling, called here, does. Steam never calls it, so the mark then stays, as Mica stays drawn
+local function mark_active(hwnd)
+    user32.DefWindowProcW(hwnd, NCACTIVATE, 1, 0)
+end
+
+-- Windows' backdrop is drawn in the window's frame: the frame stretched over the whole window lets it show
+-- Marked active first: a backdrop set before it stays Mica's flat fill until set again
+local function set_backdrop(hwnd, kind)
+    mark_active(hwnd)
+    if not set_attribute(hwnd, BACKDROP, kind) then return false end
+    set_attribute(hwnd, DARK, 1)
+    set_frame(hwnd, -1)
+    set_sysmenu(hwnd, false)
+    reframe(hwnd)
+    return true
+end
+
+local function key_of(hwnd)
+    return tostring(ffi.cast("uintptr_t", hwnd))
+end
+
+-- Where Windows has no backdrops (Windows 10, Windows 11 before 22H2), every material is the older
+-- acrylic, the accent; else every material is a backdrop. So the accent is never on with a backdrop,
+-- and asking again (the theme does on each resize) leaves the accent on: no unblurred frame between
+local function blur(hwnd, material)
+    local key = key_of(hwnd)
+    local before = blurred[key]
+        or {
+            hwnd = hwnd, corners = attribute_of(hwnd, CORNERS, CORNERS_DEFAULT), dark = attribute_of(hwnd, DARK, 0),
+            sysmenu = has_sysmenu(hwnd),
+        }
+    local kind = BACKDROPS[material] or BACKDROPS.acrylic
+    if not set_backdrop(hwnd, kind) then
+        if not set_accent(hwnd, ACCENT_ACRYLIC) then return false end
+        set_attribute(hwnd, BACKDROP, BACKDROP_AUTO)
+        set_frame(hwnd, FRAME_NONE)
+        if set_sysmenu(hwnd, before.sysmenu) then reframe(hwnd) end
+    end
+    blurred[key] = before
+    set_corners(hwnd, CORNERS_ROUND)
+    return true
+end
+
+local function clear(hwnd)
+    local key = key_of(hwnd)
+    local before = blurred[key]
+    if not before then return false end
+    set_accent(hwnd, ACCENT_OFF)
+    set_attribute(hwnd, BACKDROP, BACKDROP_AUTO)
+    set_attribute(hwnd, DARK, before.dark)
+    set_frame(hwnd, FRAME_STEAM)
+    set_corners(hwnd, before.corners)
+    if set_sysmenu(hwnd, before.sysmenu) then reframe(hwnd) end
+    blurred[key] = nil
+    return true
+end
+
+-- Windows gives a closed window's address to a new one: what's kept for a closed one goes
+local function forget_closed()
+    for key, entry in pairs(blurred) do
+        if user32.IsWindow(entry.hwnd) == 0 then blurred[key] = nil end
+    end
+end
+
+---@ffi
+--- Whether the plugin is here and can blur; its version is millennium.toml's
+---@return string
+function Version()
+    return WINDOWS and "1" or ""
+end
+
+-- Blurs, or clears, every top-level Steam window `match(hwnd, title)` takes; how many it changed
+local function each(match, on, material)
+    forget_closed()
+    local known, changed = {}, 0
+    local text = ffi.new("wchar_t[512]")
+    local hwnd = user32.FindWindowExW(nil, nil, nil, nil)
+    while hwnd ~= nil do
+        local title = user32.GetWindowTextW(hwnd, text, 512) > 0 and utf8(text) or ""
+        if match(hwnd, title) and is_steams(hwnd, known) then
+            if on and blur(hwnd, material) or not on and clear(hwnd) then changed = changed + 1 end
+        end
+        hwnd = user32.FindWindowExW(nil, hwnd, nil, nil)
+    end
+    return changed
+end
+
+---@ffi
+--- Whether Windows draws its own backdrops (Windows 11 22H2+): its acrylic brings its own tint, the
+--- older one on Windows 10 none
+---@return boolean
+function HasBackdrops()
+    if not WINDOWS then return false end
+    local info = ffi.new("SEC_OS_VERSION")
+    info.size = ffi.sizeof(info)
+    return ntdll.RtlGetVersion(info) == 0 and info.build >= BACKDROPS_BUILD
+end
+
+---@ffi
+--- Blurs, or clears, every Steam window with this exact title; how many it changed. Material:
+--- "acrylic" (also when left out) or "mica"
+---@param title string
+---@param on boolean
+---@param material string
+---@return number
+function SetBlur(title, on, material)
+    if not WINDOWS or type(title) ~= "string" or title == "" then return 0 end
+    return each(function(_, text) return text == title end, on, material)
+end
+
+---@ffi
+--- As SetBlur, for every untitled Steam window: Windows gets no title for a context menu's, and
+--- its page can't say where it is (Steam places it, unseen by the page). Hidden ones too: Steam
+--- makes a menu's window once, hidden, and shows it again for each menu
+---@param on boolean
+---@param material string
+---@return number
+function SetBlurUntitled(on, material)
+    if not WINDOWS then return 0 end
+    local class = ffi.new("wchar_t[64]")
+    return each(function(hwnd, title)
+        return title == "" and user32.GetClassNameW(hwnd, class, 64) > 0 and utf8(class) == STEAM_CLASS
+    end, on, material)
+end
+
+-- Every window still blurred put back, as the plugin unloads
+local function clear_all()
+    if not WINDOWS then return end
+    forget_closed()
+    for _, entry in pairs(blurred) do
+        if is_steams(entry.hwnd, {}) then clear(entry.hwnd) end
+    end
+end
+
+return { clear_all = clear_all }

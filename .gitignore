@@ -1,0 +1,4 @@
+node_modules/
+.millennium/
+# Written by starlight lsp (npm install) for TypeScript; the plugin has none
+tsconfig.json
