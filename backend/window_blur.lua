@@ -132,13 +132,12 @@ local function has_sysmenu(hwnd)
 end
 
 -- Windows draws a window's minimise, maximise and close buttons in its frame while it has a system
--- menu: over Mica's frame they'd show beside Steam's own. Snapping and the taskbar keep working.
--- Whether it changed: the caller then redraws the frame (reframe)
+-- menu: over Mica's frame they'd show beside Steam's own. Snapping and the taskbar keep working
 local function set_sysmenu(hwnd, on)
-    if has_sysmenu(hwnd) == on then return false end
+    if has_sysmenu(hwnd) == on then return end
     local style = tonumber(user32.GetWindowLongPtrW(hwnd, STYLE))
     user32.SetWindowLongPtrW(hwnd, STYLE, on and bit.bor(style, SYSMENU) or bit.band(style, bit.bnot(SYSMENU)))
-    return true
+    reframe(hwnd)
 end
 
 -- Windows draws Mica in full only on a window whose frame it marks active, else its flat inactive
@@ -164,9 +163,18 @@ local function key_of(hwnd)
     return tostring(ffi.cast("uintptr_t", hwnd))
 end
 
+-- Whether Windows draws its own backdrops (Windows 11 22H2+), read once
+local function backdrops_build()
+    local info = ffi.new("SEC_OS_VERSION")
+    info.size = ffi.sizeof(info)
+    return ntdll.RtlGetVersion(info) == 0 and info.build >= BACKDROPS_BUILD
+end
+local has_backdrops = WINDOWS and backdrops_build()
+
 -- Where Windows has no backdrops (Windows 10, Windows 11 before 22H2), every material is the older
--- acrylic, the accent; else every material is a backdrop. So the accent is never on with a backdrop,
--- and asking again (the theme does on each resize) leaves the accent on: no unblurred frame between
+-- acrylic, the accent. Where it has them, the accent is cleared first: without it Mica stopped
+-- showing. Not where there are none: asked again (the theme does on each resize), the window would
+-- lose its acrylic for a frame
 local function blur(hwnd, material)
     local key = key_of(hwnd)
     local before = blurred[key]
@@ -175,11 +183,12 @@ local function blur(hwnd, material)
             sysmenu = has_sysmenu(hwnd),
         }
     local kind = BACKDROPS[material] or BACKDROPS.acrylic
+    if has_backdrops then set_accent(hwnd, ACCENT_OFF) end
     if not set_backdrop(hwnd, kind) then
         if not set_accent(hwnd, ACCENT_ACRYLIC) then return false end
         set_attribute(hwnd, BACKDROP, BACKDROP_AUTO)
         set_frame(hwnd, FRAME_NONE)
-        if set_sysmenu(hwnd, before.sysmenu) then reframe(hwnd) end
+        set_sysmenu(hwnd, before.sysmenu)
     end
     blurred[key] = before
     set_corners(hwnd, CORNERS_ROUND)
@@ -195,7 +204,7 @@ local function clear(hwnd)
     set_attribute(hwnd, DARK, before.dark)
     set_frame(hwnd, FRAME_STEAM)
     set_corners(hwnd, before.corners)
-    if set_sysmenu(hwnd, before.sysmenu) then reframe(hwnd) end
+    set_sysmenu(hwnd, before.sysmenu)
     blurred[key] = nil
     return true
 end
@@ -235,10 +244,7 @@ end
 --- older one on Windows 10 none
 ---@return boolean
 function HasBackdrops()
-    if not WINDOWS then return false end
-    local info = ffi.new("SEC_OS_VERSION")
-    info.size = ffi.sizeof(info)
-    return ntdll.RtlGetVersion(info) == 0 and info.build >= BACKDROPS_BUILD
+    return has_backdrops == true
 end
 
 ---@ffi
