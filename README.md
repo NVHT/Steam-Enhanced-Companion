@@ -9,12 +9,12 @@
 
 <p align="center">
   <b>What the theme can't do from inside Steam's pages.</b><br>
-  <sub>A Millennium plugin for the <a href="https://github.com/NVHT/Steam-Enhanced">Steam Enhanced</a> theme: blurred windows, and Steam guides and discussions in the overlay.</sub>
+  <sub>A Millennium plugin for the <a href="https://github.com/NVHT/Steam-Enhanced">Steam Enhanced</a> theme: blurred windows, Steam guides and discussions in the overlay, and achievements grouped by DLC.</sub>
 </p>
 
 <p align="center">
   <a href="https://steambrew.app"><img alt="Millennium plugin" src="https://img.shields.io/badge/Millennium-plugin-7cc4ff?style=for-the-badge&labelColor=171a20"></a>
-  <a href="CHANGELOG.md"><img alt="Version 1.0.1" src="https://img.shields.io/badge/version-1.0.1-f0c060?style=for-the-badge&labelColor=171a20"></a>
+  <a href="CHANGELOG.md"><img alt="Version 1.1.0" src="https://img.shields.io/badge/version-1.1.0-f0c060?style=for-the-badge&labelColor=171a20"></a>
   <img alt="Platform: Windows" src="https://img.shields.io/badge/platform-Windows-98a2ad?style=for-the-badge&labelColor=171a20">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-98a2ad?style=for-the-badge&labelColor=171a20"></a>
 </p>
@@ -33,7 +33,7 @@
 
 <br>
 
-A theme runs inside Steam's pages, so a few things are out of its reach: it can't ask Windows for a blurred window, and it can't read Steam Community pages from Steam's own windows. The companion does both for it.
+A theme runs inside Steam's pages, so a few things are out of its reach: it can't ask Windows for a blurred window, and it can't read Steam Community pages or other sites from Steam's own windows. The companion does these for it.
 
 <table>
   <tr>
@@ -43,7 +43,7 @@ A theme runs inside Steam's pages, so a few things are out of its reach: it can'
     </td>
     <td width="33%" valign="top">
       <b>Optional</b><br>
-      <sub>Without it the theme still works: windows stay solid, and Guides and Discussions open Steam's own windows.</sub>
+      <sub>Without it the theme still works: windows stay solid, Guides and Discussions open Steam's own windows, and achievements group by Steam's own sets.</sub>
     </td>
     <td width="33%" valign="top">
       <b>Leaves no trace</b><br>
@@ -76,9 +76,17 @@ A theme runs inside Steam's pages, so a few things are out of its reach: it can'
       <sub>A game's forums, topics, replies and search, in the theme's Discussions card.</sub>
     </td>
   </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <h3>Achievement groups</h3>
+      <sub>A game's Achievements page grouped by the base game and each DLC, with each group's count and progress. The groups come from <a href="https://steamhunters.com/">Steam Hunters</a>.</sub>
+    </td>
+    <td width="33%" valign="top"></td>
+    <td width="33%" valign="top"></td>
+  </tr>
 </table>
 
-In the theme's settings, blurred windows come on with **Appearance → Window backdrop → Desktop**; then choose the windows under **Blurred windows** and the **Material**. The overlay cards use the companion as soon as it's on.
+In the theme's settings, blurred windows come on with **Appearance → Window backdrop → Desktop**; then choose the windows under **Blurred windows** and the **Material**. The overlay cards use the companion as soon as it's on, and so does **Library → Group achievements → Game and DLC**.
 
 <br>
 

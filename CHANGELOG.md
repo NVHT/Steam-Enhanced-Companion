@@ -9,19 +9,33 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.1.0**](#v1-1-0) | Dec 15, 2026 | Achievements grouped by base game and DLC |
 | [**1.0.1**](#v1-0-1) | Dec 14, 2026 | Mica shows again |
 | [**1.0.0**](#v1-0-0) | Dec 14, 2026 | The first release: blurred windows, and Guides and Discussions in the overlay |
 
 <br>
 
+<a name="v1-1-0"></a>
+
+## 1.1.0 · Dec 15, 2026
+
+> A game's Achievements page groups its achievements by the base game and each DLC, from Steam Hunters.
+
+**Library**
+- **Achievement groups**: with the theme's **Group achievements** set to **Game and DLC**, the companion gets a game's groups from [Steam Hunters](https://steamhunters.com/), which sorts them by base game, DLC and update. Only the game's id is sent. Without the companion the theme groups by Steam's own sets.
+
+<br>
+
 <a name="v1-0-1"></a>
 
-## 1.0.1 · Dec 14, 2026
-
-> Mica shows again behind the windows you pick.
+<details>
+<summary><b>1.0.1</b> · Dec 14, 2026 · Mica shows again behind the windows you pick.</summary>
+<br>
 
 **Fixes**
 - **Mica**: works again behind the windows set to it.
+
+</details>
 
 <br>
 
