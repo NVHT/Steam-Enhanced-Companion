@@ -5,6 +5,7 @@ these files define (---@ffi) through its plugin bridge (client/shared/plugin-rpc
 - guides.lua: a Community guide's page for the overlay (GetGuide)
 - discussions.lua: a game's Community discussions for the overlay (GetDiscussions)
 - community.lua: the Community page fetch the two above share
+- steamhunters.lua: a game's achievement groups by base game and DLC (GetAchievementGroups)
 ]]
 local logger = require("logger")
 local millennium = require("millennium")
@@ -12,6 +13,7 @@ local millennium = require("millennium")
 local window_blur = require("window_blur")
 require("guides")
 require("discussions")
+require("steamhunters")
 
 local function on_load()
     logger:info("Loaded")

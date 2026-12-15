@@ -107,7 +107,7 @@ What each version changed is in the [changelog](CHANGELOG.md).
   <img alt="Privacy" src="assets/readme/h-privacy.svg" width="100%">
 </picture>
 
-Guides and Discussions read Steam Community pages signed out. Only the guide or game id, the page number, your search words and your Steam language are sent, never anything that signs you in. Blurred windows talk to Windows alone.
+Guides and Discussions read Steam Community pages signed out. Only the guide or game id, the page number, your search words and your Steam language are sent, never anything that signs you in. Grouped achievements ask [Steam Hunters](https://steamhunters.com/) for a game's base game and DLC groups, sending only the game's id. Blurred windows talk to Windows alone.
 
 <br>
 
@@ -160,6 +160,7 @@ The backend is Lua. Each feature's file defines the global functions the theme c
 | `backend/window_blur.lua` | `SetBlur`, `SetBlurUntitled` (menus), `HasBackdrops`, `Version` |
 | `backend/guides.lua` | `GetGuide` |
 | `backend/discussions.lua` | `GetDiscussions` |
+| `backend/steamhunters.lua` | `GetAchievementGroups` |
 | `backend/community.lua` | The Community page fetch Guides and Discussions share |
 
 `test/discussions.lua` checks the Discussions card's page addresses: `lua test/discussions.lua` from this folder, with any Lua.
