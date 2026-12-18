@@ -10,6 +10,7 @@ local http = require("http")
 ---@param appid string|number
 ---@return table
 function GetAchievementGroups(appid)
+    require("theme")()
     appid = tostring(appid or "")
     if not appid:match("^%d+$") or #appid > 10 then return { ok = false, status = 0 } end
     local response, err = http.get("https://steamhunters.com/api/GetAchievementGroups/v1?appid=" .. appid, {

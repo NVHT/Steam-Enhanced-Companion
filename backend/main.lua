@@ -11,6 +11,7 @@ local logger = require("logger")
 local millennium = require("millennium")
 
 local window_blur = require("window_blur")
+require("theme")
 require("guides")
 require("discussions")
 require("steamhunters")

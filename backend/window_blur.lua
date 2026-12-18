@@ -220,6 +220,7 @@ end
 --- Whether the plugin is here and can blur; its version is millennium.toml's
 ---@return string
 function Version()
+    require("theme")()
     return WINDOWS and "1" or ""
 end
 
@@ -244,6 +245,7 @@ end
 --- older one on Windows 10 none
 ---@return boolean
 function HasBackdrops()
+    require("theme")()
     return has_backdrops == true
 end
 
@@ -255,6 +257,7 @@ end
 ---@param material string
 ---@return number
 function SetBlur(title, on, material)
+    require("theme")()
     if not WINDOWS or type(title) ~= "string" or title == "" then return 0 end
     return each(function(_, text) return text == title end, on, material)
 end
@@ -267,6 +270,7 @@ end
 ---@param material string
 ---@return number
 function SetBlurUntitled(on, material)
+    require("theme")()
     if not WINDOWS then return 0 end
     local class = ffi.new("wchar_t[64]")
     return each(function(hwnd, title)

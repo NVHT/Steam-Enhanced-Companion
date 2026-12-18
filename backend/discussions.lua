@@ -37,6 +37,7 @@ end
 ---@param language string
 ---@return table
 function GetDiscussions(appid, forum, topic, page, query, language)
+    require("theme")()
     local url = url_of(appid, forum, topic, page, query)
     if not url then return { ok = false } end
     return community.get("GetDiscussions " .. tostring(appid), url, language)

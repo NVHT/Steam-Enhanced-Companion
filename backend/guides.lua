@@ -8,6 +8,7 @@ local community = require("community")
 ---@param language string
 ---@return table
 function GetGuide(id, language)
+    require("theme")()
     id = tostring(id or "")
     if not id:match("^%d+$") or #id > 20 then return { ok = false } end
     local page = community.get("GetGuide " .. id, "https://steamcommunity.com/sharedfiles/filedetails/?id=" .. id, language)
