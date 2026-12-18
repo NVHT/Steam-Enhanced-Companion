@@ -9,20 +9,41 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.2.0**](#v1-2-0) | Dec 18, 2026 | Artwork Browser; needs a theme newer than 1.8.8 |
 | [**1.1.0**](#v1-1-0) | Dec 15, 2026 | Achievements grouped by base game and DLC |
 | [**1.0.1**](#v1-0-1) | Dec 14, 2026 | Mica shows again |
 | [**1.0.0**](#v1-0-0) | Dec 14, 2026 | The first release: blurred windows, and Guides and Discussions in the overlay |
 
 <br>
 
+<a name="v1-2-0"></a>
+
+## 1.2.0 · Dec 18, 2026
+
+> Try SteamGridDB artwork on a game's page and save it, with a version of Steam Enhanced newer than 1.8.8.
+
+**Needs a newer theme**
+- This version needs a Steam Enhanced version newer than 1.8.8. With 1.8.8 or older, none of the companion's features work: stay on [1.1.0](https://github.com/NVHT/Steam-Enhanced-Companion/releases/tag/v1.1.0) until the theme updates.
+
+**Library**
+- **Artwork Browser**: covers, heroes, logos and icons from [SteamGridDB](https://www.steamgriddb.com/), tried on the game's page before you apply one. It needs your own SteamGridDB API key.
+- **Offline artwork**: icons and animated WebP artwork are saved on your PC, so the theme shows them without a connection.
+
+**Under the hood**
+- The companion answers only while Steam Enhanced is the active theme and its JavaScript is on.
+
+<br>
+
 <a name="v1-1-0"></a>
 
-## 1.1.0 · Dec 15, 2026
-
-> A game's Achievements page groups its achievements by the base game and each DLC, from Steam Hunters.
+<details>
+<summary><b>1.1.0</b> · Dec 15, 2026 · A game's Achievements page groups its achievements by the base game and each DLC, from Steam Hunters.</summary>
+<br>
 
 **Library**
 - **Achievement groups**: with the theme's **Group achievements** set to **Game and DLC**, the companion gets a game's groups from [Steam Hunters](https://steamhunters.com/), which sorts them by base game, DLC and update. Only the game's id is sent. Without the companion the theme groups by Steam's own sets.
+
+</details>
 
 <br>
 
