@@ -8,14 +8,14 @@
 <h1 align="center">Steam Enhanced Companion</h1>
 
 <p align="center">
-  <b>What the theme can't do from inside Steam's pages.</b><br>
-  <sub>A Millennium plugin for the <a href="https://github.com/NVHT/Steam-Enhanced">Steam Enhanced</a> theme: blurred windows, Steam guides and discussions in the overlay, and achievements grouped by DLC.</sub>
+  <b>The parts of Steam Enhanced a theme can't do alone.</b><br>
+  <sub>A Millennium plugin for the <a href="https://github.com/NVHT/Steam-Enhanced">Steam Enhanced</a> theme on Windows.</sub>
 </p>
 
 <p align="center">
   <a href="https://steambrew.app"><img alt="Millennium plugin" src="https://img.shields.io/badge/Millennium-plugin-7cc4ff?style=for-the-badge&labelColor=171a20"></a>
-  <a href="CHANGELOG.md"><img alt="Version 1.1.0" src="https://img.shields.io/badge/version-1.1.0-f0c060?style=for-the-badge&labelColor=171a20"></a>
   <img alt="Platform: Windows" src="https://img.shields.io/badge/platform-Windows-98a2ad?style=for-the-badge&labelColor=171a20">
+  <a href="CHANGELOG.md"><img alt="Version" src="https://img.shields.io/github/v/release/NVHT/Steam-Enhanced-Companion?label=version&style=for-the-badge&labelColor=171a20&color=f0c060"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-98a2ad?style=for-the-badge&labelColor=171a20"></a>
 </p>
 
@@ -23,6 +23,8 @@
   <a href="#features">Features</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="#install">Install</a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="#artwork">Artwork Browser</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="#privacy">Privacy</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -33,27 +35,6 @@
 
 <br>
 
-A theme runs inside Steam's pages, so a few things are out of its reach: it can't ask Windows for a blurred window, and it can't read Steam Community pages or other sites from Steam's own windows. The companion does these for it.
-
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <b>Asked for by the theme</b><br>
-      <sub>It does nothing on its own. Each feature is a setting in the theme, and the theme calls the companion only for what you turn on.</sub>
-    </td>
-    <td width="33%" valign="top">
-      <b>Optional</b><br>
-      <sub>Without it the theme still works: windows stay solid, Guides and Discussions open Steam's own windows, and achievements group by Steam's own sets.</sub>
-    </td>
-    <td width="33%" valign="top">
-      <b>Leaves no trace</b><br>
-      <sub>Turn it off or remove it, and every window it changed goes back as it was.</sub>
-    </td>
-  </tr>
-</table>
-
-<br>
-
 <a name="features"></a>
 
 <picture>
@@ -61,32 +42,43 @@ A theme runs inside Steam's pages, so a few things are out of its reach: it can'
   <img alt="Features" src="assets/readme/h-features.svg" width="100%">
 </picture>
 
+Everything shows up inside the theme. The companion has no window or settings of its own.
+
 <table>
   <tr>
-    <td width="33%" valign="top">
+    <td width="50%" valign="top">
+      <img src="assets/features/artwork.gif" width="100%" alt="Artwork Browser: two heroes tried on a game's page, the second one applied"><br>
+      <h3>Artwork Browser</h3>
+      <sub>Covers, heroes, logos and icons from <a href="https://www.steamgriddb.com/">SteamGridDB</a>, tried on the game's own page before you apply one. Icons and animated artwork are saved on your PC, so they show offline too.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/features/blur.gif" width="100%" alt="Theme settings: Window backdrop set to Desktop turns the window to glass, first Acrylic, then Mica"><br>
       <h3>Blurred windows</h3>
-      <sub>The desktop shows, blurred, behind the Steam windows you pick: the main window, Friends and chat, settings and dialogs, menus, toasts. <b>Material</b> picks Acrylic or Mica, your wallpaper tinted. Windows 11 22H2 and later use Windows' own materials and round the corners; older versions get the classic acrylic.</sub>
-    </td>
-    <td width="33%" valign="top">
-      <h3>Guides in the overlay</h3>
-      <sub>A game's Steam guides, read in the theme's Guides card without leaving the game.</sub>
-    </td>
-    <td width="33%" valign="top">
-      <h3>Discussions in the overlay</h3>
-      <sub>A game's forums, topics, replies and search, in the theme's Discussions card.</sub>
+      <sub>Your desktop, blurred, behind the Steam windows you pick: the main window, Friends and chat, settings and dialogs, menus, toasts. Acrylic shows what's behind the window; Mica tints it with your wallpaper.</sub>
     </td>
   </tr>
   <tr>
-    <td width="33%" valign="top">
-      <h3>Achievement groups</h3>
-      <sub>A game's Achievements page grouped by the base game and each DLC, with each group's count and progress. The groups come from <a href="https://steamhunters.com/">Steam Hunters</a>.</sub>
+    <td valign="top">
+      <img src="assets/features/overlay.gif" width="100%" alt="The overlay over a game: a guide turned to its second section, then the game's discussions"><br>
+      <h3>Guides and Discussions</h3>
+      <sub>A game's Steam guides, forums, topics and replies, read and searched in the theme's overlay without leaving the game.</sub>
     </td>
-    <td width="33%" valign="top"></td>
-    <td width="33%" valign="top"></td>
+    <td valign="top">
+      <img src="assets/features/achievements.gif" width="100%" alt="An Achievements page: one list splits into the base game and two DLCs, each with its count and bar"><br>
+      <h3>Achievement groups</h3>
+      <sub>A game's achievements sorted by base game and DLC, each group with its count and progress. The groups come from <a href="https://steamhunters.com/">Steam Hunters</a>.</sub>
+    </td>
   </tr>
 </table>
 
-In the theme's settings, blurred windows come on with **Appearance → Window backdrop → Desktop**; then choose the windows under **Blurred windows** and the **Material**. The overlay cards use the companion as soon as it's on, and so does **Library → Group achievements → Game and DLC**.
+The theme works without the companion. This is where each feature is, and what you get without it:
+
+| Feature | Where to find it | Without the companion |
+| --- | --- | --- |
+| **Artwork Browser** | The picture button beside a game's controls | Not available |
+| **Blurred windows** | **Theme settings → Appearance → Window backdrop → Desktop**, then **Blurred windows** and **Material** | Windows stay solid |
+| **Guides and Discussions** | Their buttons in the overlay's bar | They open in Steam's own windows |
+| **Achievement groups** | **Theme settings → Library → Group achievements → Game and DLC** | Groups follow Steam's own sets |
 
 <br>
 
@@ -98,13 +90,48 @@ In the theme's settings, blurred windows come on with **Appearance → Window ba
 </picture>
 
 > [!IMPORTANT]
-> **You need** the [Steam](https://store.steampowered.com/about/) desktop client on Windows 10 or 11, [Millennium](https://steambrew.app) and the [Steam Enhanced](https://github.com/NVHT/Steam-Enhanced) theme.
+> **You need** the [Steam](https://store.steampowered.com/about/) desktop client on Windows 10 or 11, [Millennium](https://steambrew.app), and the [Steam Enhanced](https://github.com/NVHT/Steam-Enhanced) theme active with theme JavaScript on.
+>
+> Companion 1.2.0 needs a Steam Enhanced version newer than 1.8.8. On 1.8.8 or older, use [companion 1.1.0](https://github.com/NVHT/Steam-Enhanced-Companion/releases/tag/v1.1.0).
 
 1. Download `steam-enhanced-companion.star` from the [latest release](https://github.com/NVHT/Steam-Enhanced-Companion/releases/latest).
 2. Put it in `Steam/millennium/plugins/`.
 3. Turn on **Steam Enhanced Companion** in Millennium's plugin list and restart Steam.
 
-What each version changed is in the [changelog](CHANGELOG.md).
+Every version is in the [changelog](CHANGELOG.md).
+
+<br>
+
+<a name="artwork"></a>
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/readme/h-artwork-light.svg">
+  <img alt="Artwork Browser" src="assets/readme/h-artwork.svg" width="100%">
+</picture>
+
+> [!NOTE]
+> Artwork Browser needs companion 1.2.0 and a Steam Enhanced version newer than 1.8.8.
+
+1. Open a game in your Library and select **Artwork Browser** beside its controls.
+2. The first time, get your [SteamGridDB API key](https://www.steamgriddb.com/profile/preferences/api), paste it under **Connect SteamGridDB** and select **Save**.
+3. Pick **Portrait**, **Wide**, **Hero**, **Logo** or **Icon**, then a picture to try it on the page. You can filter by dimensions, style, language and file type.
+4. **Apply** saves it. **Put back** returns the page to how it was.
+
+**Use Steam display**, when it's there, stops the theme showing its own copy for that kind of artwork. The file stays on disk, and so does anything saved through Steam.
+
+<details>
+<summary><b>Where artwork is saved</b> &nbsp;<sub>files, formats and limits</sub></summary>
+<br>
+
+| Artwork | Saved as | Limit |
+| --- | --- | --- |
+| PNG or JPEG covers, heroes and logos | Steam's custom artwork. If Steam can't confirm the change, the companion writes the file itself. | 4 MiB |
+| PNG icons | A copy for Steam Enhanced, such as `730_se_icon.png` | 4 MiB |
+| Animated WebP | A copy for Steam Enhanced with every frame, such as `730_se_hero.webp` | 32 MiB |
+
+The files the companion writes are in `Steam/userdata/<account ID>/config/grid/`. The `_se_` names keep the theme's copies apart from Steam's artwork.
+
+</details>
 
 <br>
 
@@ -115,7 +142,16 @@ What each version changed is in the [changelog](CHANGELOG.md).
   <img alt="Privacy" src="assets/readme/h-privacy.svg" width="100%">
 </picture>
 
-Guides and Discussions read Steam Community pages signed out. Only the guide or game id, the page number, your search words and your Steam language are sent, never anything that signs you in. Grouped achievements ask [Steam Hunters](https://steamhunters.com/) for a game's base game and DLC groups, sending only the game's id. Blurred windows talk to Windows alone.
+The companion never sends your Steam sign-in. Each feature contacts only the site it needs:
+
+| Feature | Contacts | What it sends |
+| --- | --- | --- |
+| **Artwork Browser** | [SteamGridDB](https://www.steamgriddb.com/api/v2) | Your API key with the game's app ID, or a non-Steam game's name. Image downloads go without the key. |
+| **Guides and Discussions** | Steam Community, signed out | The guide, game, forum or topic ID, the page number, your search words and your Steam language |
+| **Achievement groups** | [Steam Hunters](https://steamhunters.com/) | The game's app ID |
+| **Blurred windows** | Nothing | Nothing: it only talks to Windows |
+
+Your SteamGridDB key stays in Steam's local browser storage on this PC, separately for each Steam account. **API key → Remove** in the Artwork Browser forgets it.
 
 <br>
 
@@ -125,6 +161,14 @@ Guides and Discussions read Steam Community pages signed out. Only the guide or 
   <source media="(prefers-color-scheme: light)" srcset="assets/readme/h-questions-light.svg">
   <img alt="Questions" src="assets/readme/h-questions.svg" width="100%">
 </picture>
+
+<details>
+<summary><b>The plugin is on, but nothing changed</b></summary>
+<br>
+
+The companion answers only while Steam Enhanced is the active theme and its JavaScript is on. Check both in Millennium's settings, then press <kbd>Ctrl</kbd>+<kbd>R</kbd> to reload Steam's UI. Blurred windows and achievement groups also have to be turned on in [Theme settings](#features).
+
+</details>
 
 <details>
 <summary><b>The blur went away</b></summary>
@@ -138,7 +182,23 @@ The blur goes whenever the plugin restarts: after an update, a build, or turning
 <summary><b>Acrylic and Mica look the same</b></summary>
 <br>
 
-Windows' own materials need Windows 11 22H2 or later. On older versions every window gets the classic acrylic, whichever material is picked.
+Windows' own materials, and the rounded corners that come with them, need Windows 11 22H2 or later. On older versions every window gets the classic acrylic, whichever material is picked.
+
+</details>
+
+<details>
+<summary><b>Why is my old artwork still loading from SteamGridDB?</b></summary>
+<br>
+
+Steam Enhanced saves previously linked icons and WebP files on your PC when it starts. If a download fails, it keeps the link and tries again on a later launch. You can also pick the image again and choose <b>Apply</b> while online.
+
+</details>
+
+<details>
+<summary><b>What happens if I remove it?</b></summary>
+<br>
+
+Windows lose their blur and the theme goes back to what it does without the companion. Artwork you've saved stays on disk.
 
 </details>
 
@@ -158,20 +218,33 @@ npm install
 npm run build
 ```
 
-The build installs the `.star` into the Millennium it finds and restarts the running plugin. `npm run dev` rebuilds and restarts on every change. Settings are in `millennium.toml`; `npm install` also writes the Lua editor types that `.luarc.json` reads.
+The build installs the `.star` into the Millennium it finds and restarts the running plugin. `npm run dev` does the same on every change.
 
-The backend is Lua. Each feature's file defines the global functions the theme calls, marked `---@ffi`:
+<details>
+<summary><b>Source and tests</b> &nbsp;<sub>what each file does</sub></summary>
+<br>
+
+The backend is Lua. Each feature's file defines the global functions the theme calls, marked `---@ffi`. Settings are in `millennium.toml`; `npm install` also writes the Lua editor types that `.luarc.json` reads.
 
 | File | Does |
 | --- | --- |
-| `backend/main.lua` | Loads the plugin; clears the blur as it unloads |
+| `backend/main.lua` | Loads the plugin and clears blur when it unloads |
+| `backend/theme.lua` | Registers the active Steam Enhanced window and checks Millennium's theme and script settings |
+| `backend/artwork.lua` | Searches SteamGridDB, lists and downloads artwork, and saves files in the account's grid folder |
 | `backend/window_blur.lua` | `SetBlur`, `SetBlurUntitled` (menus), `HasBackdrops`, `Version` |
 | `backend/guides.lua` | `GetGuide` |
 | `backend/discussions.lua` | `GetDiscussions` |
 | `backend/steamhunters.lua` | `GetAchievementGroups` |
 | `backend/community.lua` | The Community page fetch Guides and Discussions share |
 
-`test/discussions.lua` checks the Discussions card's page addresses: `lua test/discussions.lua` from this folder, with any Lua.
+Both tests run from this folder without Steam or network access:
+
+| Command | Checks |
+| --- | --- |
+| `lua test/discussions.lua` | Discussion URLs |
+| `luajit test/theme.lua` | Theme activation, artwork requests, local saves and recovery after a failed write |
+
+</details>
 
 <br>
 
