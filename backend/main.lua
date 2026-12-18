@@ -15,6 +15,7 @@ require("theme")
 require("guides")
 require("discussions")
 require("steamhunters")
+require("artwork")
 
 local function on_load()
     logger:info("Loaded")
