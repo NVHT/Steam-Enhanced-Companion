@@ -2,12 +2,6 @@ local api = "https://www.steamgriddb.com/api/v2"
 local endpoints = { portrait = "grids", wide = "grids", hero = "heroes", logo = "logos", icon = "icons" }
 local dimensions = { portrait = "600x900,342x482,660x930", wide = "460x215,920x430" }
 
-local function encode(segment)
-    return (segment:gsub("([^%w%-%._~])", function(byte)
-        return string.format("%%%02X", byte:byte())
-    end))
-end
-
 local function api_get(path, key)
     if #key == 0 or #key > 256 or not key:match("^[%w_%-]+$") then
         error("Enter a valid SteamGridDB API key.")
@@ -32,7 +26,7 @@ end
 function search_artwork_games(key, query)
     require("theme")()
     if #query == 0 or #query > 256 then error("Enter a game title.") end
-    return api_get("/search/autocomplete/" .. encode(query), key)
+    return api_get("/search/autocomplete/" .. require("web").encode(query), key)
 end
 
 ---@ffi
@@ -68,14 +62,24 @@ function list_artwork(key, slot, platform, id, page, types, tags)
     return api_get("/" .. endpoint .. "/" .. platform .. "/" .. string.format("%.0f", id) .. filters, key)
 end
 
+local function download_folder()
+    return require("millennium").steam_path() .. "/millennium/"
+end
+
 local function download(url, limit)
     if #url > 2048 or not url:match("^https://cdn2?%.steamgriddb%.com/[%w%._%-%/%%]+$") then
         error("Invalid SteamGridDB artwork URL.")
     end
-    local response = require("http").get(url, { timeout = 20, follow_redirects = false })
-    if not response or response.status ~= 200 then error("Artwork download failed.") end
-    local body = response.body
-    if #body > limit then error("Artwork exceeds the download limit.") end
+    -- http.get cuts a body at its first zero byte, so images go through a file.
+    local fs, utils = require("fs"), require("utils")
+    local path = download_folder() .. ".artwork-browser-" .. utils.uuid() .. ".download"
+    local response = require("http").download(url, path, { timeout = 20, follow_redirects = false })
+    local size = response and response.status == 200 and response.bytes_written
+    local body = size and size <= limit and utils.read_file(path)
+    fs.remove(path)
+    if not size then error("Artwork download failed.") end
+    if size > limit then error("Artwork exceeds the download limit.") end
+    if not body or #body ~= size then error("Artwork download failed.") end
     return body
 end
 
@@ -171,7 +175,7 @@ function save_local_artwork(account_id, app_id, slot, url)
     require("theme")()
     local grid = grid_path(account_id, app_id, slot)
     local icon = slot == "icon"
-    local bytes = download(url, (icon and 4 or 32) * 1024 * 1024)
+    local bytes = download(url, (icon and 4 or 16) * 1024 * 1024)
     if icon then
         if bytes:sub(1, 8) ~= "\137PNG\r\n\26\n" or bytes:sub(13, 16) ~= "IHDR"
             or bytes:sub(-8, -5) ~= "IEND" then error("Expected a PNG icon.") end
@@ -187,3 +191,13 @@ function save_local_artwork(account_id, app_id, slot, url)
     replace(bytes, grid .. name)
     return "/customimages/" .. name .. "?v=" .. require("utils").uuid()
 end
+
+-- Downloads Steam closed on: nothing else removes them
+local function clear_downloads()
+    local fs = require("fs")
+    for _, entry in ipairs(fs.list(download_folder()) or {}) do
+        if entry.is_file and entry.name:match("^%.artwork%-browser%-.+%.download$") then fs.remove(entry.path) end
+    end
+end
+
+return { clear_downloads = clear_downloads }

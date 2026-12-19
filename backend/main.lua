@@ -6,6 +6,10 @@ these files define (---@ffi) through its plugin bridge (client/shared/plugin-rpc
 - discussions.lua: a game's Community discussions for the overlay (GetDiscussions)
 - community.lua: the Community page fetch the two above share
 - steamhunters.lua: a game's achievement groups by base game and DLC (GetAchievementGroups)
+- artwork.lua: SteamGridDB's artwork, searched, downloaded and saved (search_artwork_games, list_artwork,
+  download_artwork, save_artwork_file, save_local_artwork)
+- theme.lua: whether Steam Enhanced is the active theme (ThemeWindow), asked by every call above
+- web.lua: the request and the address encoding these share
 ]]
 local logger = require("logger")
 local millennium = require("millennium")
@@ -15,10 +19,11 @@ require("theme")
 require("guides")
 require("discussions")
 require("steamhunters")
-require("artwork")
+local artwork = require("artwork")
 
 local function on_load()
     logger:info("Loaded")
+    artwork.clear_downloads()
     millennium.ready()
 end
 

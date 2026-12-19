@@ -1,4 +1,4 @@
--- Run from this plugin's folder with LuaJIT. No Steam, filesystem or network calls.
+-- Run from this plugin's folder with any Lua: lua test/theme.lua. No Steam, filesystem or network calls.
 package.path = "backend/?.lua;" .. package.path
 local themes = { activeTheme = "Steam-Enhanced", allowedScripts = true }
 local requests = 0
@@ -13,6 +13,7 @@ package.loaded.http = { get = function(url)
     return { status = 200, body = "results" }
 end }
 package.loaded.ffi = { os = "test" }
+package.preload.bit = function() return {} end -- LuaJIT's; only the blur uses it
 require("main")
 local id, newer = string.rep("a", 36), string.rep("b", 36)
 local function denied()
@@ -60,10 +61,54 @@ for path in pairs(files) do assert(path == target) end
 local base = "./userdata/1/config/grid/730_se_"
 local url = "https://cdn2.steamgriddb.com/sample.webp"
 local body = "RIFF\16\0\0\0WEBPVP8XANIMANMF"
-package.loaded.http.get = function(src)
+local status, written = 200, nil
+package.loaded.http.get = function() error("http.get cuts binary bodies at a zero byte") end
+package.loaded.http.download = function(src, path)
     assert(src == url)
-    return { status = 200, body = body }
+    files[path] = body
+    return { success = true, status = status, bytes_written = written or #body }
 end
+utils.base64_encode = function(bytes) return bytes end
+local function refused()
+    assert(not pcall(download_artwork, url))
+    for path in pairs(files) do assert(not path:match("%.download$")) end
+end
+local webp_body = body
+body = "\137PNG\r\n\26\n\0\0\0\13IHDR"
+assert(download_artwork(url) == "png:" .. body)
+written = #body + 1 -- a short file
+refused()
+written = 4 * 1024 * 1024 + 1
+refused()
+status, written = 404, nil
+refused()
+status, body = 200, webp_body
+written = 16 * 1024 * 1024 + 1
+assert(not pcall(save_local_artwork, 1, 730, "portrait", url))
+written = nil
+-- A download Steam closed on goes at the next start; nothing else in the folder does
+files["left"], files["other"] = "x", "x"
+package.loaded.fs.list = function(path)
+    assert(path == "./millennium/")
+    return {
+        { name = ".artwork-browser-a.download", path = "left", is_file = true },
+        { name = "config.download", path = "other", is_file = true },
+    }
+end
+require("artwork").clear_downloads()
+assert(not files["left"] and files["other"])
+files["other"] = nil
+package.loaded.fs.list = function() end
+require("artwork").clear_downloads()
+-- The Community and Steam Hunters answers keep their shape
+local get, reply = package.loaded.http.get, nil
+package.loaded.http.get = function() return reply end
+package.loaded.logger.warn = function() end
+reply = { status = 200, body = "page" }
+assert(GetGuide("1", "english").html == "page" and GetAchievementGroups("730").json == "page")
+reply = { status = 429 }
+assert(GetGuide("1", "english").status == 429 and GetAchievementGroups("730").ok == false)
+package.loaded.http.get = get
 assert(save_local_artwork(1, 730, "portrait", url) == "/customimages/730_se_portrait.webp?v=test")
 local webp = body
 assert(files[base .. "portrait.webp"] == webp and files[target] == png)
@@ -81,8 +126,15 @@ assert(HasBackdrops() == false)
 ThemeWindow(newer, false)
 denied()
 assert(ThemeWindow(id, true))
+-- A call between a theme switch and the reload leaves the closing window its cleanup
+local blur, clears = require("window_blur"), 0
+local clear_all = blur.clear_all
+blur.clear_all = function() clears = clears + 1 end
 themes.activeTheme = "Steam-Enhanced-fake"
 denied()
+ThemeWindow(id, false)
+assert(clears == 1)
+blur.clear_all = clear_all
 assert(not pcall(ThemeWindow, id, true))
 themes.activeTheme = "Steam-Enhanced-Vite-Dev"
 assert(ThemeWindow(id, true))
