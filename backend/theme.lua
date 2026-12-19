@@ -22,7 +22,8 @@ function ThemeWindow(id, active)
         check()
         if type(id) ~= "string" or #id ~= 36 then return false end
         current = id
-    elseif current == id then
+    -- A call after a theme switch has forgotten the window already: its blur still goes
+    elseif not current or current == id then
         current = nil
         require("window_blur").clear_all()
     end
