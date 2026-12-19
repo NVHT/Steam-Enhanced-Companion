@@ -92,7 +92,7 @@ The theme works without the companion. This is where each feature is, and what y
 > [!IMPORTANT]
 > **You need** the [Steam](https://store.steampowered.com/about/) desktop client on Windows 10 or 11, [Millennium](https://steambrew.app), and the [Steam Enhanced](https://github.com/NVHT/Steam-Enhanced) theme active with theme JavaScript on.
 >
-> Companion 1.2.0 needs a Steam Enhanced version newer than 1.8.8. On 1.8.8 or older, use [companion 1.1.0](https://github.com/NVHT/Steam-Enhanced-Companion/releases/tag/v1.1.0).
+> Companion 1.2.0 and later need a Steam Enhanced version newer than 1.8.8. On 1.8.8 or older, use [companion 1.1.0](https://github.com/NVHT/Steam-Enhanced-Companion/releases/tag/v1.1.0).
 
 1. Download `steam-enhanced-companion.star` from the [latest release](https://github.com/NVHT/Steam-Enhanced-Companion/releases/latest).
 2. Put it in `Steam/millennium/plugins/`.
@@ -110,7 +110,7 @@ Every version is in the [changelog](CHANGELOG.md).
 </picture>
 
 > [!NOTE]
-> Artwork Browser needs companion 1.2.0 and a Steam Enhanced version newer than 1.8.8.
+> Artwork Browser needs companion 1.2.1 or later and a Steam Enhanced version newer than 1.8.8.
 
 1. Open a game in your Library and select **Artwork Browser** beside its controls.
 2. The first time, get your [SteamGridDB API key](https://www.steamgriddb.com/profile/preferences/api), paste it under **Connect SteamGridDB** and select **Save**.
@@ -127,7 +127,7 @@ Every version is in the [changelog](CHANGELOG.md).
 | --- | --- | --- |
 | PNG or JPEG covers, heroes and logos | Steam's custom artwork. If Steam can't confirm the change, the companion writes the file itself. | 4 MiB |
 | PNG icons | A copy for Steam Enhanced, such as `730_se_icon.png` | 4 MiB |
-| Animated WebP | A copy for Steam Enhanced with every frame, such as `730_se_hero.webp` | 32 MiB |
+| Animated WebP | A copy for Steam Enhanced with every frame, such as `730_se_hero.webp` | 16 MiB |
 
 The files the companion writes are in `Steam/userdata/<account ID>/config/grid/`. The `_se_` names keep the theme's copies apart from Steam's artwork.
 
@@ -236,13 +236,15 @@ The backend is Lua. Each feature's file defines the global functions the theme c
 | `backend/discussions.lua` | `GetDiscussions` |
 | `backend/steamhunters.lua` | `GetAchievementGroups` |
 | `backend/community.lua` | The Community page fetch Guides and Discussions share |
+| `backend/web.lua` | The web request and address encoding the files above share |
 
-Both tests run from this folder without Steam or network access:
+The tests run from this folder with any Lua, without Steam or network access:
 
 | Command | Checks |
 | --- | --- |
 | `lua test/discussions.lua` | Discussion URLs |
-| `luajit test/theme.lua` | Theme activation, artwork requests, local saves and recovery after a failed write |
+| `lua test/theme.lua` | Theme activation, web answers, artwork requests, downloads, local saves and recovery after a failed write |
+| `lua test/window_blur.lua` | A blurred window gets its own settings back |
 
 </details>
 

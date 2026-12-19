@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.2.1**](#v1-2-1) | Dec 18, 2026 | Artwork saves whole again |
 | [**1.2.0**](#v1-2-0) | Dec 18, 2026 | Artwork Browser; needs a theme newer than 1.8.8 |
 | [**1.1.0**](#v1-1-0) | Dec 15, 2026 | Achievements grouped by base game and DLC |
 | [**1.0.1**](#v1-0-1) | Dec 14, 2026 | Mica shows again |
@@ -16,11 +17,27 @@
 
 <br>
 
+<a name="v1-2-1"></a>
+
+## 1.2.1 · Dec 18, 2026
+
+> Artwork from the Artwork Browser saves whole again.
+
+**Fixes**
+- **Artwork Browser**: **Apply** could save a broken 8-byte file in place of the picture ([#95](https://github.com/NVHT/Steam-Enhanced/issues/95)). Pictures, icons and animated artwork now save whole, and a download that comes in short is refused. Apply again any artwork that 1.2.0 saved broken.
+- **Blurred windows**: the blur is also cleared when you switch to another theme and reload later.
+
+**Changes**
+- Animated artwork can be up to 16 MiB, down from 32: larger files ran out of time on slower connections.
+- Downloads left behind when Steam closes partway are removed the next time the companion starts.
+
+<br>
+
 <a name="v1-2-0"></a>
 
-## 1.2.0 · Dec 18, 2026
-
-> Try SteamGridDB artwork on a game's page and save it, with a version of Steam Enhanced newer than 1.8.8.
+<details>
+<summary><b>1.2.0</b> · Dec 18, 2026 · Try SteamGridDB artwork on a game's page and save it, with a version of Steam Enhanced newer than 1.8.8.</summary>
+<br>
 
 **Needs a newer theme**
 - This version needs a Steam Enhanced version newer than 1.8.8. With 1.8.8 or older, none of the companion's features work: stay on [1.1.0](https://github.com/NVHT/Steam-Enhanced-Companion/releases/tag/v1.1.0) until the theme updates.
@@ -31,6 +48,8 @@
 
 **Under the hood**
 - The companion answers only while Steam Enhanced is the active theme and its JavaScript is on.
+
+</details>
 
 <br>
 

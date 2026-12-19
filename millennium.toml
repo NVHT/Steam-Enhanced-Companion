@@ -2,7 +2,7 @@
 # The theme calls the plugin by this id (client/shared/plugin-rpc.js): keep it
 id = "steam-enhanced-companion"
 name = "Steam Enhanced Companion"
-version = "1.2.0"
+version = "1.2.1"
 author = "NVHT"
 description = "Companion plugin for the Steam Enhanced theme: what the theme can't do from inside Steam's pages."
 
