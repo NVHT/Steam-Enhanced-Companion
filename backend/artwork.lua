@@ -8,7 +8,7 @@ local function api_get(path, key)
     end
     local response = require("http").get(api .. path, {
         headers = { Authorization = "Bearer " .. key },
-        timeout = 12,
+        timeout = 8, -- short, as web.lua's
         follow_redirects = false,
     })
     if not response then error("Could not reach SteamGridDB. Try again.") end
@@ -47,12 +47,10 @@ function list_artwork(key, slot, platform, id, page, types, tags)
         error("Invalid artwork request.")
     end
     local mimes = (slot == "logo" or slot == "icon") and "image%2Fpng" or "image%2Fpng,image%2Fjpeg"
-    local animation = ({ [1] = "static", [2] = "animated", [3] = "static,animated" })[types or 1]
-    tags = tags or 0
+    local animation = ({ [1] = "static", [3] = "static,animated" })[types]
     if not animation or tags < 0 or tags > 7 or tags % 1 ~= 0 then error("Invalid artwork filters.") end
-    if slot == "icon" and types and types ~= 1 then error("Animated icons are unavailable.") end
-    if types == 2 then mimes = "image%2Fwebp"
-    elseif types == 3 then mimes = mimes .. ",image%2Fwebp" end
+    if slot == "icon" and types ~= 1 then error("Animated icons are unavailable.") end
+    if types == 3 then mimes = mimes .. ",image%2Fwebp" end
     local filters = "?mimes=" .. mimes .. "&types=" .. animation
         .. "&humor=" .. (tags % 2 ~= 0 and "any" or "false")
         .. "&nsfw=" .. (math.floor(tags / 2) % 2 ~= 0 and "any" or "false")
@@ -73,6 +71,7 @@ local function download(url, limit)
     -- http.get cuts a body at its first zero byte, so images go through a file.
     local fs, utils = require("fs"), require("utils")
     local path = download_folder() .. ".artwork-browser-" .. utils.uuid() .. ".download"
+    -- Long for a large image, though Millennium holds the plugin's other answers until it is in (web.lua)
     local response = require("http").download(url, path, { timeout = 20, follow_redirects = false })
     local size = response and response.status == 200 and response.bytes_written
     local body = size and size <= limit and utils.read_file(path)
@@ -117,29 +116,25 @@ end
 
 local function replace(bytes, target, alternate)
     local fs, utils = require("fs"), require("utils")
-    local token = ".artwork-browser-" .. utils.uuid()
-    local pending = target .. token .. ".pending"
+    for _, path in ipairs({ target, alternate }) do
+        if fs.exists(path) and (not fs.is_file(path) or fs.is_symlink(path)) then
+            error("Could not replace Steam's custom artwork.")
+        end
+    end
+    local pending = target .. ".artwork-browser-" .. utils.uuid() .. ".pending"
     if not utils.write_file(pending, bytes) or utils.read_file(pending) ~= bytes then
         fs.remove(pending)
         error("Could not write artwork to Steam's custom artwork folder.")
     end
-
-    local moved = {}
-    local function rollback()
+    -- Straight over the old file, so there's never a moment without one
+    if not fs.rename(pending, target) then
         fs.remove(pending)
-        for i = #moved, 1, -1 do
-            fs.rename(moved[i] .. token, moved[i])
-        end
         error("Could not replace Steam's custom artwork.")
     end
-    for _, path in ipairs({ target, alternate }) do
-        if fs.exists(path) then
-            if not fs.is_file(path) or fs.is_symlink(path) or not fs.rename(path, path .. token) then rollback() end
-            moved[#moved + 1] = path
-        end
+    if alternate then fs.remove(alternate) end
+    if alternate and fs.exists(alternate) then
+        error("Could not remove Steam's previous custom artwork.")
     end
-    if not fs.rename(pending, target) then rollback() end
-    for _, path in ipairs(moved) do fs.remove(path .. token) end
     return true
 end
 
