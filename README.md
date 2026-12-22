@@ -81,7 +81,7 @@ The theme works without the companion. This is where each feature is, and what y
 | **Achievement groups** | **Theme settings → Library → Group achievements → Game and DLC** | Groups follow Steam's own sets |
 | **Checkout in your theme** | Steam's checkout page follows **Theme settings**: colours, font, corners and page width. An open page changes when you reload it. | Checkout keeps the theme's default look |
 
-**Checkout in your theme** needs a companion version newer than 1.2.1 and a Steam Enhanced version newer than 1.9.7.
+**Checkout in your theme** needs companion 1.3.0 or later and a Steam Enhanced version newer than 1.9.7.
 
 <br>
 
