@@ -1,5 +1,5 @@
 -- The Discussions card's addresses (backend/discussions.lua url_of). Run from the plugin's folder with
--- any Lua: lua test/discussions.lua
+-- any Lua: luajit test/discussions.lua
 package.path = "backend/?.lua;" .. package.path
 package.preload.community = function() return {} end -- no network here
 local url_of = require("discussions").url_of
