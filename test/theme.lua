@@ -1,4 +1,4 @@
--- Run from this plugin's folder with any Lua: lua test/theme.lua. No Steam, filesystem or network calls.
+-- Run from this plugin's folder with any Lua: luajit test/theme.lua. No Steam, filesystem or network calls.
 package.path = "backend/?.lua;" .. package.path
 local themes = { activeTheme = "Steam-Enhanced", allowedScripts = true }
 local requests = 0
@@ -19,7 +19,7 @@ local id, newer = string.rep("a", 36), string.rep("b", 36)
 local function denied()
     for _, method in ipairs({Version, HasBackdrops, SetBlur, SetBlurUntitled, GetGuide,
         GetDiscussions, GetAchievementGroups, list_artwork, search_artwork_games, download_artwork,
-        save_artwork_file, save_local_artwork}) do
+        save_artwork_file, save_local_artwork, SetCheckout}) do
         local ok, reason = pcall(method)
         assert(not ok and reason:find("Steam Enhanced is inactive", 1, true), tostring(reason))
     end
@@ -120,6 +120,30 @@ assert(save_local_artwork(1, 730, "icon", url) == "/customimages/730_se_icon.png
 assert(files[base .. "icon.png"] == body and files[base .. "portrait.webp"] == webp)
 assert(not pcall(save_local_artwork, 1, 730, "../", url))
 assert(not pcall(save_local_artwork, 1, 730, "icon", "https://invalid.example/icon.png"))
+assert(not pcall(list_artwork, "test", "portrait", "steam", 730, 0, 2, 0))
+-- Checkout: the options and palette in one stylesheet, which the theme's own imports
+local sheet = "./millennium/themes/steam-enhanced-checkout.css"
+local wanted
+local decode = package.loaded.json.decode
+package.loaded.json.decode = function(text) return text == "checkout" and wanted or decode(text) end
+wanted = { files = { "options/appearance/corners-square.css" }, vars = { ["--se-bg"] = "#101010" } }
+assert(SetCheckout("checkout"))
+assert(files[sheet] == '@import url("Steam-Enhanced/options/appearance/corners-square.css");\n:root:root{--se-bg:#101010}')
+wanted = { files = {}, vars = { ["--se-font"] = '"SN Pro", Arial' } }
+assert(SetCheckout("checkout") and files[sheet] == ':root:root{--se-font:"SN Pro", Arial}')
+wanted = { files = { "options/../../other.css" }, vars = {} }
+assert(not pcall(SetCheckout, "checkout"))
+wanted = { files = {}, vars = { ["--se-bg"] = "url(//example.org)", ["--se-font"] = "a;}b{", ["color"] = "#101010" } }
+assert(SetCheckout("checkout") and not files[sheet])
+wanted = { files = { "options/web/width-wide.css" }, vars = {} }
+local write = utils.write_file
+utils.write_file = function() return false end
+assert(not pcall(SetCheckout, "checkout"))
+utils.write_file = write
+assert(SetCheckout("checkout") and files[sheet])
+require("checkout").clear() -- as the plugin unloads
+assert(not files[sheet])
+package.loaded.json.decode = decode
 assert(ThemeWindow(newer, true))
 ThemeWindow(id, false)
 assert(HasBackdrops() == false)

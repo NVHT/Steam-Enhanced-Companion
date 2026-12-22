@@ -11,6 +11,7 @@ local function check()
         current = nil
         error("Steam Enhanced is inactive.")
     end
+    return theme.activeTheme
 end
 
 ---@ffi
@@ -30,7 +31,9 @@ function ThemeWindow(id, active)
     return current == id
 end
 
+-- Returns the active theme's folder name
 return function()
-    check()
+    local name = check()
     if not current then error("Steam Enhanced is inactive.") end
+    return name
 end
