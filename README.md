@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/main/assets/logo-light.png">
-    <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/main/assets/logo.png" alt="" width="96">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/logo-light.png">
+    <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/logo.png" alt="" width="96">
   </picture>
 </p>
 
@@ -79,6 +79,9 @@ The theme works without the companion. This is where each feature is, and what y
 | **Blurred windows** | **Theme settings → Appearance → Window backdrop → Desktop**, then **Blurred windows** and **Material** | Windows stay solid |
 | **Guides and Discussions** | Their buttons in the overlay's bar | They open in Steam's own windows |
 | **Achievement groups** | **Theme settings → Library → Group achievements → Game and DLC** | Groups follow Steam's own sets |
+| **Checkout in your theme** | Steam's checkout page follows **Theme settings**: colours, font, corners and page width. An open page changes when you reload it. | Checkout keeps the theme's default look |
+
+**Checkout in your theme** needs a companion version newer than 1.2.1 and a Steam Enhanced version newer than 1.9.7.
 
 <br>
 
@@ -150,6 +153,7 @@ The companion never sends your Steam sign-in. Each feature contacts only the sit
 | **Guides and Discussions** | Steam Community, signed out | The guide, game, forum or topic ID, the page number, your search words and your Steam language |
 | **Achievement groups** | [Steam Hunters](https://steamhunters.com/) | The game's app ID |
 | **Blurred windows** | Nothing | Nothing: it only talks to Windows |
+| **Checkout in your theme** | Nothing | Nothing: it writes your theme settings to a stylesheet on this PC, and never reads the checkout page |
 
 Your SteamGridDB key stays in Steam's local browser storage on this PC, separately for each Steam account. **API key → Remove** in the Artwork Browser forgets it.
 
@@ -174,7 +178,7 @@ The companion answers only while Steam Enhanced is the active theme and its Java
 <summary><b>The blur went away</b></summary>
 <br>
 
-The blur goes whenever the plugin restarts: after an update, a build, or turning it off and on. Press <kbd>Ctrl</kbd>+<kbd>R</kbd> to reload Steam's UI and the theme asks for it again.
+The blur goes whenever the plugin restarts: after an update, a build, or turning it off and on. So do your theme settings on Steam's checkout. Press <kbd>Ctrl</kbd>+<kbd>R</kbd> to reload Steam's UI and the theme asks for both again.
 
 </details>
 
@@ -198,7 +202,7 @@ Steam Enhanced saves previously linked icons and WebP files on your PC when it s
 <summary><b>What happens if I remove it?</b></summary>
 <br>
 
-Windows lose their blur and the theme goes back to what it does without the companion. Artwork you've saved stays on disk.
+Windows lose their blur, checkout goes back to the default look and the theme goes back to what it does without the companion. Artwork you've saved stays on disk.
 
 </details>
 
@@ -211,7 +215,7 @@ Windows lose their blur and the theme goes back to what it does without the comp
   <img alt="Build" src="assets/readme/h-build.svg" width="100%">
 </picture>
 
-[Starlight](https://www.npmjs.com/package/@steambrew/starlight), Millennium's compiler, packs the plugin into one `.star` file. With Node.js:
+[Starlight](https://www.npmjs.com/package/@steambrew/starlight), Millennium's compiler, packs the plugin into one `.star` file. With Node.js and [LuaJIT](https://luajit.org), which runs the tests first:
 
 ```sh
 npm install
@@ -228,23 +232,24 @@ The backend is Lua. Each feature's file defines the global functions the theme c
 
 | File | Does |
 | --- | --- |
-| `backend/main.lua` | Loads the plugin and clears blur when it unloads |
+| `backend/main.lua` | Loads the plugin and clears blur and the checkout settings when it unloads |
 | `backend/theme.lua` | Registers the active Steam Enhanced window and checks Millennium's theme and script settings |
 | `backend/artwork.lua` | Searches SteamGridDB, lists and downloads artwork, and saves files in the account's grid folder |
 | `backend/window_blur.lua` | `SetBlur`, `SetBlurUntitled` (menus), `HasBackdrops`, `Version` |
 | `backend/guides.lua` | `GetGuide` |
 | `backend/discussions.lua` | `GetDiscussions` |
 | `backend/steamhunters.lua` | `GetAchievementGroups` |
+| `backend/checkout.lua` | `SetCheckout`: the theme's settings on Steam's checkout |
 | `backend/community.lua` | The Community page fetch Guides and Discussions share |
 | `backend/web.lua` | The web request and address encoding the files above share |
 
-The tests run from this folder with any Lua, without Steam or network access:
+`npm test` runs every test with [LuaJIT](https://luajit.org), without Steam or network access:
 
 | Command | Checks |
 | --- | --- |
-| `lua test/discussions.lua` | Discussion URLs |
-| `lua test/theme.lua` | Theme activation, web answers, artwork requests, downloads, local saves and recovery after a failed write |
-| `lua test/window_blur.lua` | A blurred window gets its own settings back |
+| `luajit test/discussions.lua` | Discussion URLs |
+| `luajit test/theme.lua` | Theme activation, web answers, artwork requests, downloads, local saves, recovery after a failed write and the checkout settings |
+| `luajit test/window_blur.lua` | A blurred window gets its own settings back, and a window closing meanwhile doesn't stop the blur |
 
 </details>
 
