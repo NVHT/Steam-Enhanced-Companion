@@ -1,5 +1,5 @@
 -- A blurred window gets its own settings back (backend/window_blur.lua). Windows is faked here. Run from
--- the plugin's folder with any Lua: lua test/window_blur.lua
+-- the plugin's folder with any Lua: luajit test/window_blur.lua
 package.path = "backend/?.lua;" .. package.path
 package.loaded.theme = function() end
 
@@ -15,16 +15,23 @@ package.loaded.bit = {
 }
 
 local STYLE, CORNERS, DARK, BACKDROP = -16, 33, 20, 38
-local build, window = 22631, nil
+local build, window, closed = 22631, nil, false
 local function fresh()
     window = { [STYLE] = SYSMENU + 5, [CORNERS] = 3, [DARK] = 0, [BACKDROP] = 0, accent = 0, frame = 1 }
 end
 local libraries = {
     user32 = {
-        FindWindowExW = function(_, after) return after == nil and 7 or nil end,
-        GetWindowTextW = function(_, text) text.value = "Steam" return 5 end,
+        -- 6 closes as the first search reaches it, which ends that search before 7
+        FindWindowExW = function(_, after)
+            if after == nil then return closed and 7 or 6 end
+            closed = true
+        end,
+        GetWindowTextW = function(hwnd, text)
+            text.value = "Steam"
+            return hwnd == 7 and 5 or 0
+        end,
         GetWindowThreadProcessId = function(_, pid) pid[0] = 1 end,
-        IsWindow = function() return 1 end,
+        IsWindow = function(hwnd) return closed and hwnd == 6 and 0 or 1 end,
         IsZoomed = function() return 0 end,
         SetWindowPos = function() end,
         DefWindowProcW = function() end,
@@ -68,6 +75,7 @@ for _, case in ipairs({ { 22631, "mica" }, { 19045, "acrylic" } }) do
     local blur = require("window_blur")
     for _, undo in ipairs({ function() return SetBlur("Steam", false, "") end, blur.clear_all }) do
         assert(SetBlur("Other", true, case[2]) == 0)
+        closed = false
         -- Twice, as each resize does: what's kept is from before the first
         assert(SetBlur("Steam", true, case[2]) == 1 and SetBlur("Steam", true, case[2]) == 1)
         assert(window[CORNERS] == 2 and window.frame ~= 1)

@@ -224,18 +224,31 @@ function Version()
     return WINDOWS and "1" or ""
 end
 
+-- Every top-level window. The search ends early at a window that closes meanwhile: then it starts over
+-- (not EnumWindows: its callback crashes LuaJIT whenever its compiler is on)
+local function windows()
+    local list
+    repeat
+        list = {}
+        local hwnd = user32.FindWindowExW(nil, nil, nil, nil)
+        while hwnd ~= nil do
+            list[#list + 1] = hwnd
+            hwnd = user32.FindWindowExW(nil, hwnd, nil, nil)
+        end
+    until #list == 0 or user32.IsWindow(list[#list]) ~= 0
+    return list
+end
+
 -- Blurs, or clears, every top-level Steam window `match(hwnd, title)` takes; how many it changed
 local function each(match, on, material)
     forget_closed()
     local known, changed = {}, 0
     local text = ffi.new("wchar_t[512]")
-    local hwnd = user32.FindWindowExW(nil, nil, nil, nil)
-    while hwnd ~= nil do
+    for _, hwnd in ipairs(windows()) do
         local title = user32.GetWindowTextW(hwnd, text, 512) > 0 and utf8(text) or ""
         if match(hwnd, title) and is_steams(hwnd, known) then
             if on and blur(hwnd, material) or not on and clear(hwnd) then changed = changed + 1 end
         end
-        hwnd = user32.FindWindowExW(nil, hwnd, nil, nil)
     end
     return changed
 end
