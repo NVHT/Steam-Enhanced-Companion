@@ -9,6 +9,7 @@
 
 | Version | Date | In short |
 | --- | --- | --- |
+| [**1.4.0**](#v1-4-0) | Dec 25, 2026 | The chat over a web page blurs too, with a theme newer than 1.9.12 |
 | [**1.3.0**](#v1-3-0) | Dec 22, 2026 | Checkout in your theme, with a theme newer than 1.9.7 |
 | [**1.2.1**](#v1-2-1) | Dec 18, 2026 | Artwork saves whole again |
 | [**1.2.0**](#v1-2-0) | Dec 18, 2026 | Artwork Browser; needs a theme newer than 1.8.8 |
@@ -18,11 +19,22 @@
 
 <br>
 
+<a name="v1-4-0"></a>
+
+## 1.4.0 · Dec 25, 2026
+
+> The chat you open over a web page can be blurred too, with a version of Steam Enhanced newer than 1.9.12.
+
+**Blurred windows**
+- **Chat over a web page**: the chat window the theme opens over the Store, Community and other web pages takes your **Window backdrop**, as Friends and chat do. It needs a Steam Enhanced version newer than 1.9.12; with 1.9.12, that chat stays solid and everything else here works.
+
+<br>
+
 <a name="v1-3-0"></a>
 
-## 1.3.0 · Dec 22, 2026
-
-> Steam's checkout can follow your theme settings, with a version of Steam Enhanced newer than 1.9.7.
+<details>
+<summary><b>1.3.0</b> · Dec 22, 2026 · Steam's checkout can follow your theme settings, with a version of Steam Enhanced newer than 1.9.7.</summary>
+<br>
 
 **Web pages**
 - **Checkout in your theme**: Steam's checkout page takes your colours, font, corners and page width from **Theme settings**. It needs a Steam Enhanced version newer than 1.9.7; with 1.9.7, checkout keeps the default look and everything else here works. An open checkout page changes when you reload it.
@@ -31,6 +43,8 @@
 - **Blurred windows**: a window that closed at the wrong moment could leave others with a blur you had turned off, or without one.
 - **Artwork Browser**: if Steam closes while artwork is being replaced, the old picture is no longer lost.
 - A slow SteamGridDB list holds up the companion's other features for 8 seconds at most, down from 12.
+
+</details>
 
 <br>
 
