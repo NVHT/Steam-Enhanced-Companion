@@ -81,7 +81,7 @@ The theme works without the companion. This is where each feature is, and what y
 | **Achievement groups** | **Theme settings → Library → Group achievements → Game and DLC** | Groups follow Steam's own sets |
 | **Checkout in your theme** | Steam's checkout page follows **Theme settings**: colours, font, corners and page width. An open page changes when you reload it. | Checkout keeps the theme's default look |
 
-**Checkout in your theme** needs companion 1.3.0 or later and a Steam Enhanced version newer than 1.9.7.
+**Checkout in your theme** needs companion 1.3.0 or later and a Steam Enhanced version newer than 1.9.7. Blurring the chat over a web page needs companion 1.4.0 or later and a Steam Enhanced version newer than 1.9.12.
 
 <br>
 
@@ -235,7 +235,7 @@ The backend is Lua. Each feature's file defines the global functions the theme c
 | `backend/main.lua` | Loads the plugin and clears blur and the checkout settings when it unloads |
 | `backend/theme.lua` | Registers the active Steam Enhanced window and checks Millennium's theme and script settings |
 | `backend/artwork.lua` | Searches SteamGridDB, lists and downloads artwork, and saves files in the account's grid folder |
-| `backend/window_blur.lua` | `SetBlur`, `SetBlurUntitled` (menus), `HasBackdrops`, `Version` |
+| `backend/window_blur.lua` | `SetBlur`, `SetBlurUntitled` (menus), `SetBlurSized` (the chat over a web page), `HasBackdrops`, `Version` |
 | `backend/guides.lua` | `GetGuide` |
 | `backend/discussions.lua` | `GetDiscussions` |
 | `backend/steamhunters.lua` | `GetAchievementGroups` |

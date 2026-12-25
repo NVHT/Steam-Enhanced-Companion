@@ -16,6 +16,7 @@ package.loaded.bit = {
 
 local STYLE, CORNERS, DARK, BACKDROP = -16, 33, 20, 38
 local build, window, closed = 22631, nil, false
+local title, visible, awareness = "Steam", true, "as it was"
 local function fresh()
     window = { [STYLE] = SYSMENU + 5, [CORNERS] = 3, [DARK] = 0, [BACKDROP] = 0, accent = 0, frame = 1 }
 end
@@ -27,12 +28,16 @@ local libraries = {
             closed = true
         end,
         GetWindowTextW = function(hwnd, text)
-            text.value = "Steam"
-            return hwnd == 7 and 5 or 0
+            text.value = title
+            return hwnd == 7 and #title or 0
         end,
         GetWindowThreadProcessId = function(_, pid) pid[0] = 1 end,
         IsWindow = function(hwnd) return closed and hwnd == 6 and 0 or 1 end,
         IsZoomed = function() return 0 end,
+        IsWindowVisible = function() return visible and 1 or 0 end,
+        GetClassNameW = function(_, text) text.value = "SDL_app" return 7 end,
+        GetClientRect = function(_, rect) rect.right, rect.bottom = 540, 780 return 1 end,
+        SetThreadDpiAwarenessContext = function(context) local before = awareness awareness = context return before end,
         SetWindowPos = function() end,
         DefWindowProcW = function() end,
         GetWindowLongPtrW = function(_, index) return window[index] end,
@@ -87,4 +92,16 @@ for _, case in ipairs({ { 22631, "mica" }, { 19045, "acrylic" } }) do
         end
     end
 end
+
+-- The chat's window has no title: found by its size on screen, give or take a rounded pixel
+title = ""
+fresh()
+assert(SetBlurSized(538, 781, true, "mica") == 1 and window.accent == 4)
+assert(SetBlurSized(538, 700, false, "") == 0 and SetBlurSized(nil, 780, false, "") == 0)
+visible = false
+assert(SetBlurSized(540, 780, false, "") == 0 and window.accent == 4)
+visible = true
+assert(SetBlurSized(540, 780, false, "") == 1 and window.accent == 0)
+title = "Steam"
+assert(SetBlurSized(540, 780, true, "mica") == 0 and awareness == "as it was")
 print("Window blur checks passed")

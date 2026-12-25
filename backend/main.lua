@@ -1,7 +1,8 @@
 --[[
 Steam Enhanced Companion: what the theme can't do from a page. The theme calls the global functions
 these files define (---@ffi) through its plugin bridge (client/shared/plugin-rpc.js):
-- window_blur.lua: acrylic or Mica behind Steam's windows (SetBlur, SetBlurUntitled, HasBackdrops, Version)
+- window_blur.lua: acrylic or Mica behind Steam's windows (SetBlur, SetBlurUntitled, SetBlurSized,
+  HasBackdrops, Version)
 - guides.lua: a Community guide's page for the overlay (GetGuide)
 - discussions.lua: a game's Community discussions for the overlay (GetDiscussions)
 - community.lua: the Community page fetch the two above share

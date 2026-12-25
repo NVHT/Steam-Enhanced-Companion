@@ -9,6 +9,8 @@ local ffi = require("ffi")
 local bit = require("bit")
 
 local WINDOWS = ffi.os == "Windows"
+local PER_MONITOR = -4 -- DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2: sizes in the screen's own pixels
+local SIZE_SLACK = 3 -- px: the page rounds its size to CSS pixels
 local HELPER = "steamwebhelper.exe"
 local STEAM_CLASS = "SDL_app" -- Steam's own windows; CEF's helpers have other classes
 
@@ -36,6 +38,10 @@ if WINDOWS then
         int SetWindowPos(void* hwnd, void* after, int x, int y, int cx, int cy, uint32_t flags);
         intptr_t DefWindowProcW(void* hwnd, uint32_t message, uintptr_t wparam, intptr_t lparam);
         int IsZoomed(void* hwnd);
+        int IsWindowVisible(void* hwnd);
+        typedef struct { int left, top, right, bottom; } SEC_RECT;
+        int GetClientRect(void* hwnd, SEC_RECT* rect);
+        void* SetThreadDpiAwarenessContext(void* context);
         typedef struct { uint32_t size, major, minor, build, platform; wchar_t service_pack[128]; } SEC_OS_VERSION;
         int32_t RtlGetVersion(SEC_OS_VERSION* info);
     ]]
@@ -239,6 +245,11 @@ local function windows()
     return list
 end
 
+local class_name = WINDOWS and ffi.new("wchar_t[64]")
+local function is_untitled(hwnd, title)
+    return title == "" and user32.GetClassNameW(hwnd, class_name, 64) > 0 and utf8(class_name) == STEAM_CLASS
+end
+
 -- Blurs, or clears, every top-level Steam window `match(hwnd, title)` takes; how many it changed
 local function each(match, on, material)
     forget_closed()
@@ -285,10 +296,31 @@ end
 function SetBlurUntitled(on, material)
     require("theme")()
     if not WINDOWS then return 0 end
-    local class = ffi.new("wchar_t[64]")
-    return each(function(hwnd, title)
-        return title == "" and user32.GetClassNameW(hwnd, class, 64) > 0 and utf8(class) == STEAM_CLASS
+    return each(is_untitled, on, material)
+end
+
+---@ffi
+--- As SetBlur, for the untitled Steam window on screen whose content is this size, in screen pixels:
+--- the theme's chat window over a web page, which has no title either (Steam makes it as a menu's)
+---@param width number
+---@param height number
+---@param on boolean
+---@param material string
+---@return number
+function SetBlurSized(width, height, on, material)
+    require("theme")()
+    if not WINDOWS or type(width) ~= "number" or type(height) ~= "number" then return 0 end
+    local rect = ffi.new("SEC_RECT")
+    local before = user32.SetThreadDpiAwarenessContext(ffi.cast("void*", ffi.cast("intptr_t", PER_MONITOR)))
+    local changed = each(function(hwnd, title)
+        return is_untitled(hwnd, title)
+            and user32.IsWindowVisible(hwnd) ~= 0
+            and user32.GetClientRect(hwnd, rect) ~= 0
+            and math.abs(rect.right - width) <= SIZE_SLACK
+            and math.abs(rect.bottom - height) <= SIZE_SLACK
     end, on, material)
+    user32.SetThreadDpiAwarenessContext(before)
+    return changed
 end
 
 -- Every window still blurred put back, as the plugin unloads

@@ -17,7 +17,7 @@ package.preload.bit = function() return {} end -- LuaJIT's; only the blur uses i
 require("main")
 local id, newer = string.rep("a", 36), string.rep("b", 36)
 local function denied()
-    for _, method in ipairs({Version, HasBackdrops, SetBlur, SetBlurUntitled, GetGuide,
+    for _, method in ipairs({Version, HasBackdrops, SetBlur, SetBlurUntitled, SetBlurSized, GetGuide,
         GetDiscussions, GetAchievementGroups, list_artwork, search_artwork_games, download_artwork,
         save_artwork_file, save_local_artwork, SetCheckout}) do
         local ok, reason = pcall(method)
