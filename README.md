@@ -1,192 +1,185 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/logo-light.png">
-    <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/logo.png" alt="" width="96">
-  </picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/hero/hero-light.png"><img alt="Steam Enhanced Companion" src="assets/readme/hero/hero.png" width="100%"></picture>
+
+<p>
+  <a href="#install"><img alt="Install" src="assets/readme/buttons/install.svg" height="48"></a>
+  <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/buttons/changelog-light.svg"><img alt="Changelog" src="assets/readme/buttons/changelog.svg" height="48"></picture></a>
+  <a href="https://github.com/NVHT/Steam-Enhanced/issues"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/buttons/issue-light.svg"><img alt="Report an issue" src="assets/readme/buttons/issue.svg" height="48"></picture></a>
 </p>
 
-<h1 align="center">Steam Enhanced Companion</h1>
-
-<p align="center">
-  <b>The parts of Steam Enhanced a theme can't do alone.</b><br>
-  <sub>A Millennium plugin for the <a href="https://github.com/NVHT/Steam-Enhanced">Steam Enhanced</a> theme on Windows.</sub>
+<p>
+  <img alt="Platform: Windows" src="https://img.shields.io/badge/platform-Windows-98a2ad?style=flat-square&labelColor=171a20">
+  <a href="CHANGELOG.md"><img alt="Version" src="https://img.shields.io/github/v/release/NVHT/Steam-Enhanced-Companion?label=version&style=flat-square&labelColor=171a20&color=f0c060"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-98a2ad?style=flat-square&labelColor=171a20"></a>
 </p>
 
-<p align="center">
-  <a href="https://steambrew.app"><img alt="Millennium plugin" src="https://img.shields.io/badge/Millennium-plugin-7cc4ff?style=for-the-badge&labelColor=171a20"></a>
-  <img alt="Platform: Windows" src="https://img.shields.io/badge/platform-Windows-98a2ad?style=for-the-badge&labelColor=171a20">
-  <a href="CHANGELOG.md"><img alt="Version" src="https://img.shields.io/github/v/release/NVHT/Steam-Enhanced-Companion?label=version&style=for-the-badge&labelColor=171a20&color=f0c060"></a>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-98a2ad?style=for-the-badge&labelColor=171a20"></a>
-</p>
+A [Millennium](https://steambrew.app) plugin that gives the [Steam Enhanced](https://github.com/NVHT/Steam-Enhanced) theme what a theme can’t do alone: save artwork, blur windows and read guides over your game.
 
-<p align="center">
-  <a href="#features">Features</a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#install">Install</a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#artwork">Artwork Browser</a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#privacy">Privacy</a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#questions">Questions</a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#build">Build</a>
-</p>
+<img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/features/artwork.gif" width="100%" alt="The Artwork Browser previews two Witcher 3 backgrounds and applies the campfire scene">
 
-<br>
-
-<a name="features"></a>
-
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/readme/h-features-light.svg">
-  <img alt="Features" src="assets/readme/h-features.svg" width="100%">
-</picture>
+## Features
 
 Everything shows up inside the theme. The companion has no window or settings of its own.
 
 <table>
   <tr>
-    <td width="50%" valign="top">
-      <img src="assets/features/artwork.gif" width="100%" alt="Artwork Browser: two heroes tried on a game's page, the second one applied"><br>
-      <h3>Artwork Browser</h3>
-      <sub>Covers, heroes, logos and icons from <a href="https://www.steamgriddb.com/">SteamGridDB</a>, tried on the game's own page before you apply one. Icons and animated artwork are saved on your PC, so they show offline too.</sub>
-    </td>
-    <td width="50%" valign="top">
-      <img src="assets/features/blur.gif" width="100%" alt="Theme settings: Window backdrop set to Desktop turns the window to glass, first Acrylic, then Mica"><br>
-      <h3>Blurred windows</h3>
-      <sub>Your desktop, blurred, behind the Steam windows you pick: the main window, Friends and chat, settings and dialogs, menus, toasts. Acrylic shows what's behind the window; Mica tints it with your wallpaper.</sub>
-    </td>
+    <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/icons/artwork-light.svg"><img alt="" src="assets/readme/icons/artwork.svg" width="44"></picture></td>
+    <td><b>Artwork Browser</b><br>Covers, heroes, logos and icons from <a href="https://www.steamgriddb.com/">SteamGridDB</a>, tried on the game’s own page before you apply one. Icons and animated artwork are saved on your PC, so they show offline too.<br><sub>The picture button beside a game’s controls</sub></td>
   </tr>
   <tr>
-    <td valign="top">
-      <img src="assets/features/overlay.gif" width="100%" alt="The overlay over a game: a guide turned to its second section, then the game's discussions"><br>
-      <h3>Guides and Discussions</h3>
-      <sub>A game's Steam guides, forums, topics and replies, read and searched in the theme's overlay without leaving the game.</sub>
-    </td>
-    <td valign="top">
-      <img src="assets/features/achievements.gif" width="100%" alt="An Achievements page: one list splits into the base game and two DLCs, each with its count and bar"><br>
-      <h3>Achievement groups</h3>
-      <sub>A game's achievements sorted by base game and DLC, each group with its count and progress. The groups come from <a href="https://steamhunters.com/">Steam Hunters</a>.</sub>
-    </td>
+    <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/icons/blur-light.svg"><img alt="" src="assets/readme/icons/blur.svg" width="44"></picture></td>
+    <td><b>Blurred Windows</b><br>Your desktop, blurred, behind the Steam windows you pick. Acrylic shows what’s behind the window. Mica tints it with your wallpaper.<br><sub>Theme Settings → Glass &amp; Art → Window Backdrop</sub></td>
+  </tr>
+  <tr>
+    <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/icons/guides-light.svg"><img alt="" src="assets/readme/icons/guides.svg" width="44"></picture></td>
+    <td><b>Guides and Discussions</b><br>A game’s Steam guides, forums, topics and replies, read and searched over your game.<br><sub><b>Guides</b> and <b>Discussions</b> on the overlay bar</sub></td>
+  </tr>
+  <tr>
+    <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/icons/groups-light.svg"><img alt="" src="assets/readme/icons/groups.svg" width="44"></picture></td>
+    <td><b>Achievement Groups</b><br>A game’s achievements split into the base game and each DLC, with a count and progress for each. The groups come from <a href="https://steamhunters.com/">Steam Hunters</a>.<br><sub>Theme Settings → Game Page → Group Achievements → Game and DLC</sub></td>
+  </tr>
+  <tr>
+    <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/icons/checkout-light.svg"><img alt="" src="assets/readme/icons/checkout.svg" width="44"></picture></td>
+    <td><b>Checkout in Your Theme</b><br>Steam’s checkout page in your colours, font, corners and page width.<br><sub>Follows Theme Settings by itself</sub></td>
   </tr>
 </table>
 
-The theme works without the companion. This is where each feature is, and what you get without it:
-
-| Feature | Where to find it | Without the companion |
-| --- | --- | --- |
-| **Artwork Browser** | The picture button beside a game's controls | Not available |
-| **Blurred windows** | **Theme settings → Appearance → Window backdrop → Desktop**, then **Blurred windows** and **Material** | Windows stay solid |
-| **Guides and Discussions** | Their buttons in the overlay's bar | They open in Steam's own windows |
-| **Achievement groups** | **Theme settings → Library → Group achievements → Game and DLC** | Groups follow Steam's own sets |
-| **Checkout in your theme** | Steam's checkout page follows **Theme settings**: colours, font, corners and page width. An open page changes when you reload it. | Checkout keeps the theme's default look |
-
-**Checkout in your theme** needs companion 1.3.0 or later and a Steam Enhanced version newer than 1.9.7. Blurring the chat over a web page needs companion 1.4.0 or later and a Steam Enhanced version newer than 1.9.12.
-
+<details>
+<summary><b>See Them in Motion</b></summary>
 <br>
 
-<a name="install"></a>
+**Blurred Windows**
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/readme/h-install-light.svg">
-  <img alt="Install" src="assets/readme/h-install.svg" width="100%">
-</picture>
+<img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/features/blur.gif" width="100%" alt="A solid settings window switches to Acrylic blur, then to a wallpaper tint with Mica">
 
-> [!IMPORTANT]
-> **You need** the [Steam](https://store.steampowered.com/about/) desktop client on Windows 10 or 11, [Millennium](https://steambrew.app), and the [Steam Enhanced](https://github.com/NVHT/Steam-Enhanced) theme active with theme JavaScript on.
->
-> Companion 1.2.0 and later need a Steam Enhanced version newer than 1.8.8. On 1.8.8 or older, use [companion 1.1.0](https://github.com/NVHT/Steam-Enhanced-Companion/releases/tag/v1.1.0).
+**Guides and Discussions**
+
+<img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/features/guides.gif" width="100%" alt="A player opens a Skellige guide, jumps to Kaer Trolde and switches to Discussions in the overlay">
+
+**Achievement Groups**
+
+<img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/features/groups.gif" width="100%" alt="The Witcher 3 achievements split into the base game, Hearts of Stone and Blood and Wine, each with its own progress bar">
+
+</details>
+
+<details>
+<summary><b>What the Theme Does Without It</b></summary>
+<br>
+
+The theme works without the companion. Only these parts change:
+
+| Feature | Without the Companion |
+| --- | --- |
+| **Artwork Browser** | Not available |
+| **Blurred Windows** | Windows stay solid |
+| **Guides and Discussions** | They open in Steam’s own windows |
+| **Achievement Groups** | Groups follow Steam’s own sets |
+| **Checkout in Your Theme** | Checkout keeps the theme’s default look |
+
+</details>
+
+## System Requirements
+
+| | Needed |
+| --- | --- |
+| **OS** | Windows 10 or 11. Mica needs Windows 11 22H2 or later. |
+| **Client** | [Steam desktop client](https://store.steampowered.com/about/) |
+| **Loader** | [Millennium](https://steambrew.app), with **theme JavaScript** enabled |
+| **Theme** | [Steam Enhanced](https://github.com/NVHT/Steam-Enhanced) 1.9.0 or later, as the active theme |
+
+<details>
+<summary><b>Versions Each Feature Needs</b></summary>
+<br>
+
+| Feature | Companion | Steam Enhanced |
+| --- | --- | --- |
+| **Artwork Browser** | 1.2.1 | 1.9.0 |
+| **Checkout in Your Theme** | 1.3.0 | 1.9.8 |
+| **Blurred chat over a web page** | 1.4.0 | 1.9.13 |
+
+Each number is the oldest version that works. On Steam Enhanced 1.8.8 or older, use [companion 1.1.0](https://github.com/NVHT/Steam-Enhanced-Companion/releases/tag/v1.1.0).
+
+</details>
+
+## Install
 
 1. Download `steam-enhanced-companion.star` from the [latest release](https://github.com/NVHT/Steam-Enhanced-Companion/releases/latest).
 2. Put it in `Steam/millennium/plugins/`.
-3. Turn on **Steam Enhanced Companion** in Millennium's plugin list and restart Steam.
-
-Every version is in the [changelog](CHANGELOG.md).
-
-<br>
+3. Turn on **Steam Enhanced Companion** in Millennium’s plugin list and restart Steam.
 
 <a name="artwork"></a>
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/readme/h-artwork-light.svg">
-  <img alt="Artwork Browser" src="assets/readme/h-artwork.svg" width="100%">
-</picture>
-
-> [!NOTE]
-> Artwork Browser needs companion 1.2.1 or later and a Steam Enhanced version newer than 1.8.8.
+## Set Up the Artwork Browser
 
 1. Open a game in your Library and select **Artwork Browser** beside its controls.
-2. The first time, get your [SteamGridDB API key](https://www.steamgriddb.com/profile/preferences/api), paste it under **Connect SteamGridDB** and select **Save**.
-3. Pick **Portrait**, **Wide**, **Hero**, **Logo** or **Icon**, then a picture to try it on the page. You can filter by dimensions, style, language and file type.
-4. **Apply** saves it. **Put back** returns the page to how it was.
+2. Paste your [SteamGridDB API key](https://www.steamgriddb.com/profile/preferences/api) and select **Save**. You do this once for each Steam account.
+3. Pick **Portrait**, **Wide**, **Hero**, **Logo** or **Icon**, then a picture to try it on the page.
+4. Select **Apply** to keep it or **Put Back** to restore what was there.
 
-**Use Steam display**, when it's there, stops the theme showing its own copy for that kind of artwork. The file stays on disk, and so does anything saved through Steam.
+To undo applied artwork later, open the browser again and select **Use Steam Display** or **Clear Custom Artwork**, whichever it offers. **Use Steam Display** hides the theme’s copy and leaves its file on disk.
 
 <details>
-<summary><b>Where artwork is saved</b> &nbsp;<sub>files, formats and limits</sub></summary>
+<summary><b>Where Artwork Is Saved</b></summary>
 <br>
 
-| Artwork | Saved as | Limit |
+| Artwork | Saved As | Limit |
 | --- | --- | --- |
-| PNG or JPEG covers, heroes and logos | Steam's custom artwork. If Steam can't confirm the change, the companion writes the file itself. | 4 MiB |
-| PNG icons | A copy for Steam Enhanced, such as `730_se_icon.png` | 4 MiB |
-| Animated WebP | A copy for Steam Enhanced with every frame, such as `730_se_hero.webp` | 16 MiB |
+| **PNG or JPEG covers, heroes and logos** | Steam’s custom artwork. If Steam can’t confirm the change, the companion writes the file itself. | 4 MiB |
+| **PNG icons** | A copy for Steam Enhanced, such as `730_se_icon.png` | 4 MiB |
+| **Animated WebP** | A copy for Steam Enhanced with every frame, such as `730_se_hero.webp` | 16 MiB |
 
-The files the companion writes are in `Steam/userdata/<account ID>/config/grid/`. The `_se_` names keep the theme's copies apart from Steam's artwork.
+The companion writes to `Steam/userdata/<account ID>/config/grid/`. The `_se_` names keep the theme’s copies apart from Steam’s artwork.
 
 </details>
 
-<br>
-
-<a name="privacy"></a>
-
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/readme/h-privacy-light.svg">
-  <img alt="Privacy" src="assets/readme/h-privacy.svg" width="100%">
-</picture>
+## Privacy
 
 The companion never sends your Steam sign-in. Each feature contacts only the site it needs:
 
-| Feature | Contacts | What it sends |
+| Feature | Contacts | What It Sends |
 | --- | --- | --- |
-| **Artwork Browser** | [SteamGridDB](https://www.steamgriddb.com/api/v2) | Your API key with the game's app ID, or a non-Steam game's name. Image downloads go without the key. |
+| **Artwork Browser** | [SteamGridDB](https://www.steamgriddb.com/) | Your API key with the game’s app ID, or the name you search for. Image downloads go without the key. |
 | **Guides and Discussions** | Steam Community, signed out | The guide, game, forum or topic ID, the page number, your search words and your Steam language |
-| **Achievement groups** | [Steam Hunters](https://steamhunters.com/) | The game's app ID |
-| **Blurred windows** | Nothing | Nothing: it only talks to Windows |
-| **Checkout in your theme** | Nothing | Nothing: it writes your theme settings to a stylesheet on this PC, and never reads the checkout page |
+| **Achievement Groups** | [Steam Hunters](https://steamhunters.com/) | The game’s app ID |
+| **Blurred Windows** | Nothing | Nothing. It only talks to Windows. |
+| **Checkout in Your Theme** | Nothing | Nothing. It writes your theme settings to a stylesheet on this PC and never reads the checkout page. |
 
-Your SteamGridDB key stays in Steam's local browser storage on this PC, separately for each Steam account. **API key → Remove** in the Artwork Browser forgets it.
+Your SteamGridDB key stays in Steam’s local browser storage on this PC, separately for each Steam account. To forget it, select **API Key → Remove** in the Artwork Browser.
 
-<br>
-
-<a name="questions"></a>
-
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/readme/h-questions-light.svg">
-  <img alt="Questions" src="assets/readme/h-questions.svg" width="100%">
-</picture>
+## Questions
 
 <details>
-<summary><b>The plugin is on, but nothing changed</b></summary>
+<summary><b>Why did nothing change after I turned it on?</b></summary>
 <br>
 
-The companion answers only while Steam Enhanced is the active theme and its JavaScript is on. Check both in Millennium's settings, then press <kbd>Ctrl</kbd>+<kbd>R</kbd> to reload Steam's UI. Blurred windows and achievement groups also have to be turned on in [Theme settings](#features).
+The companion answers only while Steam Enhanced is the active theme and its JavaScript is on.
+
+1. Check both in Millennium’s settings.
+2. Press <kbd>Ctrl</kbd>+<kbd>R</kbd> to reload the interface.
+3. Turn on [Blurred Windows and Achievement Groups](#features) in **Theme Settings**. Both start off.
 
 </details>
 
 <details>
-<summary><b>The blur went away</b></summary>
+<summary><b>Why did the blur go away?</b></summary>
 <br>
 
-The blur goes whenever the plugin restarts: after an update, a build, or turning it off and on. So do your theme settings on Steam's checkout. Press <kbd>Ctrl</kbd>+<kbd>R</kbd> to reload Steam's UI and the theme asks for both again.
+The blur goes whenever the plugin restarts, such as after an update or when you turn it off and on. Checkout loses your theme settings the same way. Press <kbd>Ctrl</kbd>+<kbd>R</kbd> to bring both back.
 
 </details>
 
 <details>
-<summary><b>Acrylic and Mica look the same</b></summary>
+<summary><b>Why do Acrylic and Mica look the same?</b></summary>
 <br>
 
-Windows' own materials, and the rounded corners that come with them, need Windows 11 22H2 or later. On older versions every window gets the classic acrylic, whichever material is picked.
+Windows’ own materials, and the rounded corners that come with them, need Windows 11 22H2 or later. On older versions every window gets the classic acrylic, whichever material you pick.
+
+</details>
+
+<details>
+<summary><b>Why does checkout still show my old colours?</b></summary>
+<br>
+
+An open checkout page keeps the settings it loaded with. Reload it to see your changes.
 
 </details>
 
@@ -194,7 +187,7 @@ Windows' own materials, and the rounded corners that come with them, need Window
 <summary><b>Why is my old artwork still loading from SteamGridDB?</b></summary>
 <br>
 
-Steam Enhanced saves previously linked icons and WebP files on your PC when it starts. If a download fails, it keeps the link and tries again on a later launch. You can also pick the image again and choose <b>Apply</b> while online.
+Steam Enhanced saves previously linked icons and WebP files on your PC when it starts. If a download fails, it keeps the link and tries again on a later launch. You can also pick the image again and select **Apply** while online.
 
 </details>
 
@@ -202,62 +195,59 @@ Steam Enhanced saves previously linked icons and WebP files on your PC when it s
 <summary><b>What happens if I remove it?</b></summary>
 <br>
 
-Windows lose their blur, checkout goes back to the default look and the theme goes back to what it does without the companion. Artwork you've saved stays on disk.
+Windows lose their blur, checkout goes back to the default look and the theme goes back to what it does [without the companion](#features). Artwork you’ve saved stays on disk.
 
 </details>
 
-<br>
+## Build
 
-<a name="build"></a>
-
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/readme/h-build-light.svg">
-  <img alt="Build" src="assets/readme/h-build.svg" width="100%">
-</picture>
-
-[Starlight](https://www.npmjs.com/package/@steambrew/starlight), Millennium's compiler, packs the plugin into one `.star` file. With Node.js and [LuaJIT](https://luajit.org), which runs the tests first:
+[Starlight](https://www.npmjs.com/package/@steambrew/starlight), Millennium’s compiler, packs the plugin into one `.star` file. You need Node.js and [LuaJIT](https://luajit.org), which runs the tests first:
 
 ```sh
 npm install
 npm run build
 ```
 
-The build installs the `.star` into the Millennium it finds and restarts the running plugin. `npm run dev` does the same on every change.
+The build installs the `.star` into the Millennium it finds and restarts the running plugin. `npm run dev` rebuilds on every change.
 
 <details>
-<summary><b>Source and tests</b> &nbsp;<sub>what each file does</sub></summary>
+<summary><b>Source and Tests</b></summary>
 <br>
 
-The backend is Lua. Each feature's file defines the global functions the theme calls, marked `---@ffi`. Settings are in `millennium.toml`; `npm install` also writes the Lua editor types that `.luarc.json` reads.
+The backend is Lua. Each feature’s file defines the global functions the theme calls, marked `---@ffi`. Settings are in `millennium.toml`. `npm install` also writes the Lua editor types that `.luarc.json` reads.
 
-| File | Does |
+| File | What It Does |
 | --- | --- |
-| `backend/main.lua` | Loads the plugin and clears blur and the checkout settings when it unloads |
-| `backend/theme.lua` | Registers the active Steam Enhanced window and checks Millennium's theme and script settings |
-| `backend/artwork.lua` | Searches SteamGridDB, lists and downloads artwork, and saves files in the account's grid folder |
+| `backend/main.lua` | Loads the plugin, and clears the blur and the checkout settings when it unloads |
+| `backend/theme.lua` | Registers the active Steam Enhanced window and checks Millennium’s theme and script settings |
+| `backend/artwork.lua` | Searches SteamGridDB, lists and downloads artwork, and saves files in the account’s grid folder |
 | `backend/window_blur.lua` | `SetBlur`, `SetBlurUntitled` (menus), `SetBlurSized` (the chat over a web page), `HasBackdrops`, `Version` |
 | `backend/guides.lua` | `GetGuide` |
 | `backend/discussions.lua` | `GetDiscussions` |
 | `backend/steamhunters.lua` | `GetAchievementGroups` |
-| `backend/checkout.lua` | `SetCheckout`: the theme's settings on Steam's checkout |
-| `backend/community.lua` | The Community page fetch Guides and Discussions share |
+| `backend/checkout.lua` | `SetCheckout`: the theme’s settings on Steam’s checkout |
+| `backend/community.lua` | The Community page fetch that Guides and Discussions share |
 | `backend/web.lua` | The web request and address encoding the files above share |
 
-`npm test` runs every test with [LuaJIT](https://luajit.org), without Steam or network access:
+`npm test` runs every test with LuaJIT, without Steam or network access:
 
-| Command | Checks |
+| Command | What It Checks |
 | --- | --- |
 | `luajit test/discussions.lua` | Discussion URLs |
 | `luajit test/theme.lua` | Theme activation, web answers, artwork requests, downloads, local saves, recovery after a failed write and the checkout settings |
-| `luajit test/window_blur.lua` | A blurred window gets its own settings back, and a window closing meanwhile doesn't stop the blur |
+| `luajit test/window_blur.lua` | A blurred window gets its own settings back, and a window closing meanwhile doesn’t stop the blur |
 
 </details>
 
-<br>
+## Credits and License
+
+Artwork comes from [SteamGridDB](https://www.steamgriddb.com/) and the people who share it there. Achievement groups come from [Steam Hunters](https://steamhunters.com/).
+
+Steam Enhanced Companion uses the [MIT License](LICENSE).
 
 ---
 
 <p align="center">
-  Made by <b>NVHT</b> · <a href="LICENSE">MIT License</a><br>
-  <sub>Steam and the Steam logo are trademarks of Valve Corporation; Steam Enhanced Companion is an independent project, not affiliated with or endorsed by Valve.</sub>
+  Made by <b>NVHT</b><br>
+  <sub>Steam and the Steam logo are trademarks of Valve Corporation. Steam Enhanced Companion is an independent project with no affiliation with or endorsement from Valve.</sub>
 </p>
