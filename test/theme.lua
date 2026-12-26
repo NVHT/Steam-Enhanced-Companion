@@ -4,7 +4,12 @@ local themes = { activeTheme = "Steam-Enhanced", allowedScripts = true }
 local requests = 0
 local asked
 package.loaded.millennium = { steam_path = function() return "." end }
-package.loaded.utils = { read_file = function() return "{}" end }
+-- Millennium's config: where it says (Linux keeps it out of Steam's folder), else in Steam's folder
+local config, read
+package.loaded.utils = {
+    read_file = function(path) read = path return "{}" end,
+    getenv = function(name) assert(name == "MILLENNIUM__CONFIG_PATH") return config end,
+}
 package.loaded.json = { decode = function() return { themes = themes } end }
 package.preload.cjson = function() error("Millennium exposes cjson as json") end
 package.loaded.logger = {}
@@ -16,6 +21,13 @@ package.loaded.http = { get = function(url)
 end }
 package.loaded.ffi = { os = "test" }
 package.preload.bit = function() return {} end -- LuaJIT's; only the blur uses it
+for folder, wanted in pairs({ [""] = "./millennium/config", ["/home/me/.config/millennium"] = "/home/me/.config/millennium" }) do
+    config = folder ~= "" and folder or nil
+    package.loaded.theme = nil
+    require("theme")(true)
+    assert(read == wanted .. "/config.json", read)
+end
+package.loaded.theme = nil
 require("main")
 local id, newer = string.rep("a", 36), string.rep("b", 36)
 local function denied()
@@ -174,7 +186,7 @@ assert(not files[sheet])
 package.loaded.json.decode = decode
 assert(ThemeWindow(newer, true))
 ThemeWindow(id, false)
-assert(HasBackdrops() == false)
+assert(HasBackdrops() == false and Version() == "" and SetBlur("Steam", true, "acrylic") == 0) -- no blur off Windows
 ThemeWindow(newer, false)
 denied()
 assert(ThemeWindow(id, true))

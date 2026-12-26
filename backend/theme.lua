@@ -1,12 +1,9 @@
 -- Millennium can keep the backend loaded across theme changes.
-local config = require("millennium").steam_path() .. "/millennium/config/config.json"
 local names = { ["Steam-Enhanced"] = true, ["Steam-Enhanced-Vite"] = true, ["Steam-Enhanced-Vite-Dev"] = true }
 
 local current
 local function check()
-    local contents = require("utils").read_file(config)
-    local settings = require("json").decode(contents)
-    local theme = settings.themes
+    local theme = require("settings")().themes
     if not theme or theme.allowedScripts ~= true or not names[theme.activeTheme] then
         current = nil
         error("Steam Enhanced is inactive.")
@@ -31,9 +28,9 @@ function ThemeWindow(id, active)
     return current == id
 end
 
--- Returns the active theme's folder name
-return function()
+-- Returns the active theme's folder name. starting: as the plugin loads, before any window has registered
+return function(starting)
     local name = check()
-    if not current then error("Steam Enhanced is inactive.") end
+    if not current and not starting then error("Steam Enhanced is inactive.") end
     return name
 end
