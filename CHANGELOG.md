@@ -1,12 +1,33 @@
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/releases/1.5-light.png"><img alt="Steam Enhanced Companion 1.5" src="assets/readme/releases/1.5.png" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/releases/1.6-light.png"><img alt="Steam Enhanced Companion 1.6" src="assets/readme/releases/1.6.png" width="100%"></picture>
+
+<a name="v1-6-0"></a>
+
+## 1.6.0 · Dec 26, 2026
+
+> Steam starts in the theme’s look, and Linux gets blurred windows on KDE Plasma and Hyprland.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/icons/blur-light.svg"><img alt="" src="assets/readme/icons/blur.svg" width="24" align="top"></picture>
+**Blurred Windows**
+- **Linux**: your desktop shows, blurred, behind Steam’s windows on KDE Plasma and Hyprland. It needs their blur effect and Steam’s GPU rendering on. Toasts stay solid, and so do other desktops.
+- **The main window** on Linux takes a change of this setting at the next Steam start.
+- **Needs Steam Enhanced 1.10.2 or later**. With an older version Linux windows stay solid and everything else here works.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/icons/startup-light.svg"><img alt="" src="assets/readme/icons/startup.svg" width="24" align="top"></picture>
+**Themed Startup**
+- **Steam’s splash** has the theme’s look, from the next Steam start. Turn the companion off, or pick another theme, and Steam’s own comes back.
+- **The sign-in and main windows** are dark from their first frame, in place of a flash of Steam’s own colours.
+
+**Fixes**
+- **Linux**: Millennium’s settings are found where they are kept there, outside Steam’s folder.
+
+## Earlier Releases
 
 <a name="v1-5-0"></a>
 
-## 1.5.0 · Dec 25, 2026
+<details>
+<summary><b>1.5.0</b> · Dec 25, 2026 · Square covers, icon files and more of your own pictures in the Artwork Browser.</summary>
+<br>
 
-> Square covers, icon files and more of your own pictures in the Artwork Browser.
-
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/icons/artwork-light.svg"><img alt="" src="assets/readme/icons/artwork.svg" width="24" align="top"></picture>
 **Artwork Browser**
 - **Square covers**: pick them under **Dimensions** in **Filters**.
 - **Icon files**: icons that SteamGridDB has only as `.ico` are listed too, and saved as PNG.
@@ -14,7 +35,7 @@
 - **Tags**: show only the artwork with the tags you pick, such as Humor.
 - **Needs Steam Enhanced 1.10.0 or later**. With an older version the Artwork Browser works as before.
 
-## Earlier Releases
+</details>
 
 <a name="v1-4-0"></a>
 
