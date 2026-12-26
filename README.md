@@ -95,6 +95,7 @@ The theme works without the companion. Only these parts change:
 | **Artwork Browser** | 1.2.1 | 1.9.0 |
 | **Checkout in Your Theme** | 1.3.0 | 1.9.8 |
 | **Blurred chat over a web page** | 1.4.0 | 1.9.13 |
+| **Square covers, `.ico` icons, your own icons and WebP pictures** | 1.5.0 | 1.10.0 |
 
 Each number is the oldest version that works. On Steam Enhanced 1.8.8 or older, use [companion 1.1.0](https://github.com/NVHT/Steam-Enhanced-Companion/releases/tag/v1.1.0).
 
@@ -124,8 +125,8 @@ To undo applied artwork later, open the browser again and select **Use Steam Dis
 | Artwork | Saved As | Limit |
 | --- | --- | --- |
 | **PNG or JPEG covers, heroes and logos** | Steam’s custom artwork. If Steam can’t confirm the change, the companion writes the file itself. | 4 MiB |
-| **PNG icons** | A copy for Steam Enhanced, such as `730_se_icon.png` | 4 MiB |
-| **Animated WebP** | A copy for Steam Enhanced with every frame, such as `730_se_hero.webp` | 16 MiB |
+| **Icons** | A PNG copy for Steam Enhanced, such as `730_se_icon.png` | 4 MiB, or 8 MiB for your own |
+| **WebP pictures** | A copy for Steam Enhanced with every frame, such as `730_se_hero.webp` | 16 MiB, or 8 MiB for your own |
 
 The companion writes to `Steam/userdata/<account ID>/config/grid/`. The `_se_` names keep the theme’s copies apart from Steam’s artwork.
 

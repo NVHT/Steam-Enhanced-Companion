@@ -1,17 +1,32 @@
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/releases/1.4-light.png"><img alt="Steam Enhanced Companion 1.4" src="assets/readme/releases/1.4.png" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/releases/1.5-light.png"><img alt="Steam Enhanced Companion 1.5" src="assets/readme/releases/1.5.png" width="100%"></picture>
+
+<a name="v1-5-0"></a>
+
+## 1.5.0 · Dec 25, 2026
+
+> Square covers, icon files and more of your own pictures in the Artwork Browser.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/icons/artwork-light.svg"><img alt="" src="assets/readme/icons/artwork.svg" width="24" align="top"></picture>
+**Artwork Browser**
+- **Square covers**: pick them under **Dimensions** in **Filters**.
+- **Icon files**: icons that SteamGridDB has only as `.ico` are listed too, and saved as PNG.
+- **Your own pictures**: icons and WebP covers, heroes and logos save as well, up to 8 MiB each.
+- **Tags**: show only the artwork with the tags you pick, such as Humor.
+- **Needs Steam Enhanced 1.10.0 or later**. With an older version the Artwork Browser works as before.
+
+## Earlier Releases
 
 <a name="v1-4-0"></a>
 
-## 1.4.0 · Dec 25, 2026
+<details>
+<summary><b>1.4.0</b> · Dec 25, 2026 · The chat you open over a web page can be blurred too.</summary>
+<br>
 
-> The chat you open over a web page can be blurred too.
-
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/icons/blur-light.svg"><img alt="" src="assets/readme/icons/blur.svg" width="24" align="top"></picture>
 **Blurred Windows**
 - **Chat over a web page**: the chat window the theme opens over the Store, Community and other web pages takes your **Window Backdrop**, as Friends and Chat do.
 - **Needs Steam Enhanced 1.9.13 or later**. With an older version that chat stays solid and everything else here works.
 
-## Earlier Releases
+</details>
 
 <a name="v1-3-0"></a>
 
