@@ -1,5 +1,5 @@
 --[[
-Acrylic or Mica behind Steam's windows (Windows). The theme (client/shared/window-blur.js) names one of
+Acrylic or Mica behind Steam's windows (Windows; on Linux KDE Plasma's and Hyprland's, x11_blur.lua). The theme (client/shared/window-blur.js) names one of
 Steam's windows by its title, says whether it's blurred and by which material; this asks Windows for it.
 
 Only windows of steamwebhelper.exe are touched. Each one's corner, dark-mode and system menu settings are
@@ -9,6 +9,7 @@ local ffi = require("ffi")
 local bit = require("bit")
 
 local WINDOWS = ffi.os == "Windows"
+local x11 = ffi.os == "Linux" and require("x11_blur")
 local PER_MONITOR = -4 -- DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2: sizes in the screen's own pixels
 local SIZE_SLACK = 3 -- px: the page rounds its size to CSS pixels
 local HELPER = "steamwebhelper.exe"
@@ -227,7 +228,7 @@ end
 ---@return string
 function Version()
     require("theme")()
-    return WINDOWS and "1" or ""
+    return (WINDOWS or x11 and x11.available()) and "1" or ""
 end
 
 -- Every top-level window. The search ends early at a window that closes meanwhile: then it starts over
@@ -282,7 +283,9 @@ end
 ---@return number
 function SetBlur(title, on, material)
     require("theme")()
-    if not WINDOWS or type(title) ~= "string" or title == "" then return 0 end
+    if type(title) ~= "string" or title == "" then return 0 end
+    if x11 then return x11.each(function(text) return text == title end, on) end
+    if not WINDOWS then return 0 end
     return each(function(_, text) return text == title end, on, material)
 end
 
@@ -295,6 +298,7 @@ end
 ---@return number
 function SetBlurUntitled(on, material)
     require("theme")()
+    if x11 then return x11.each(function(text) return text == "" end, on) end
     if not WINDOWS then return 0 end
     return each(is_untitled, on, material)
 end
@@ -309,7 +313,13 @@ end
 ---@return number
 function SetBlurSized(width, height, on, material)
     require("theme")()
-    if not WINDOWS or type(width) ~= "number" or type(height) ~= "number" then return 0 end
+    if type(width) ~= "number" or type(height) ~= "number" then return 0 end
+    if x11 then
+        return x11.each(function(text, w, h, visible)
+            return text == "" and visible and math.abs(w - width) <= SIZE_SLACK and math.abs(h - height) <= SIZE_SLACK
+        end, on)
+    end
+    if not WINDOWS then return 0 end
     local rect = ffi.new("SEC_RECT")
     local before = user32.SetThreadDpiAwarenessContext(ffi.cast("void*", ffi.cast("intptr_t", PER_MONITOR)))
     local changed = each(function(hwnd, title)
@@ -325,6 +335,7 @@ end
 
 -- Every window still blurred put back, as the plugin unloads
 local function clear_all()
+    if x11 then x11.each(function() return true end, false) end
     if not WINDOWS then return end
     forget_closed()
     for _, entry in pairs(blurred) do

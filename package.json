@@ -4,7 +4,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "starlight watch",
-    "test": "luajit test/discussions.lua && luajit test/first_frame.lua && luajit test/splash.lua && luajit test/theme.lua && luajit test/window_blur.lua",
+    "test": "luajit test/discussions.lua && luajit test/first_frame.lua && luajit test/main_window.lua && luajit test/splash.lua && luajit test/theme.lua && luajit test/window_blur.lua && luajit test/x11_blur.lua",
     "build": "npm test && starlight pack --release",
     "prepare": "starlight lsp"
   },

@@ -2,7 +2,8 @@
 Steam Enhanced Companion: what the theme can't do from a page. The theme calls the global functions
 these files define (---@ffi) through its plugin bridge (client/shared/plugin-rpc.js):
 - window_blur.lua: acrylic or Mica behind Steam's windows (SetBlur, SetBlurUntitled, SetBlurSized,
-  HasBackdrops, Version)
+  HasBackdrops, Version); on Linux KDE Plasma's and Hyprland's blur (x11_blur.lua)
+- main_window.lua: Steam's main window made see-through on Linux, for that blur
 - guides.lua: a Community guide's page for the overlay (GetGuide)
 - discussions.lua: a game's Community discussions for the overlay (GetDiscussions)
 - community.lua: the Community page fetch the two above share
@@ -42,4 +43,7 @@ local function on_unload()
     splash()
 end
 
-return { patches = require("first_frame"), on_load = on_load, on_unload = on_unload, on_frontend_loaded = function() end }
+local patches = require("first_frame")
+for _, patch in ipairs(require("main_window")) do patches[#patches + 1] = patch end
+
+return { patches = patches, on_load = on_load, on_unload = on_unload, on_frontend_loaded = function() end }
