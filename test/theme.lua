@@ -2,6 +2,7 @@
 package.path = "backend/?.lua;" .. package.path
 local themes = { activeTheme = "Steam-Enhanced", allowedScripts = true }
 local requests = 0
+local asked
 package.loaded.millennium = { steam_path = function() return "." end }
 package.loaded.utils = { read_file = function() return "{}" end }
 package.loaded.json = { decode = function() return { themes = themes } end }
@@ -9,6 +10,7 @@ package.preload.cjson = function() error("Millennium exposes cjson as json") end
 package.loaded.logger = {}
 package.loaded.http = { get = function(url)
     requests = requests + 1
+    asked = url
     assert(url:match("^https://www%.steamgriddb%.com/api/v2/grids/steam/730%?"))
     return { status = 200, body = "results" }
 end }
@@ -29,6 +31,15 @@ assert(ThemeWindow(id, true))
 assert(list_artwork("test", "portrait", "steam", 730, 0, 3, 0) == "results")
 assert(not pcall(download_artwork, "https://cdn.steamgriddb.com.example.org/file"))
 assert(not pcall(save_artwork_file, 1, 1, "../", "png", ""))
+assert(asked:find("&humor=false&nsfw=false&epilepsy=false", 1, true) and not asked:find("oneoftag", 1, true))
+assert(asked:find("&dimensions=600x900,342x482,660x930", 1, true))
+list_artwork("test", "portrait", "steam", 730, 0, 3, 1 + 4 + 8 + 16)
+assert(asked:find("&humor=any&nsfw=false&epilepsy=any&oneoftag=humor,epilepsy", 1, true), asked)
+assert(asked:find("&dimensions=512x512,1024x1024", 1, true), asked)
+list_artwork("test", "portrait", "steam", 730, 0, 3, 8)
+assert(not asked:find("oneoftag", 1, true))
+assert(not pcall(list_artwork, "test", "portrait", "steam", 730, 0, 3, 32))
+requests = 1 -- the rest counts the first alone
 local files = {}
 local target = "./userdata/1/config/grid/730p.png"
 local alternate = "./userdata/1/config/grid/730p.jpg"
@@ -76,6 +87,9 @@ end
 local webp_body = body
 body = "\137PNG\r\n\26\n\0\0\0\13IHDR"
 assert(download_artwork(url) == "png:" .. body)
+body = "\0\0\1\0icon"
+assert(download_artwork(url) == "ico:" .. body)
+body = "\137PNG\r\n\26\n\0\0\0\13IHDR"
 written = #body + 1 -- a short file
 refused()
 written = 4 * 1024 * 1024 + 1
@@ -118,6 +132,20 @@ assert(not pcall(save_local_artwork, 1, 730, "portrait", url))
 body = "\137PNG\r\n\26\n\0\0\0\13IHDRsampleIEND\0\0\0\0"
 assert(save_local_artwork(1, 730, "icon", url) == "/customimages/730_se_icon.png?v=test")
 assert(files[base .. "icon.png"] == body and files[base .. "portrait.webp"] == webp)
+local decode64 = utils.base64_decode
+utils.base64_decode = function(text) return text == "aWNvbg==" and body or "image" end
+files[base .. "icon.png"] = nil
+assert(save_local_artwork(1, 730, "icon", "data:image/png;base64,aWNvbg==") == "/customimages/730_se_icon.png?v=test")
+assert(files[base .. "icon.png"] == body)
+assert(not pcall(save_local_artwork, 1, 730, "icon", "data:image/png;base64,aW1n"))
+assert(not pcall(save_local_artwork, 1, 730, "portrait", "data:image/png;base64,aWNvbg=="))
+files[base .. "portrait.webp"] = nil
+utils.base64_decode = function(text) return text == "d2VicA==" and webp or "image" end
+assert(save_local_artwork(1, 730, "portrait", "data:image/webp;base64,d2VicA==") == "/customimages/730_se_portrait.webp?v=test")
+assert(files[base .. "portrait.webp"] == webp)
+assert(not pcall(save_local_artwork, 1, 730, "portrait", "data:image/webp;base64,aW1n"))
+assert(not pcall(save_local_artwork, 1, 730, "icon", "data:image/webp;base64,d2VicA=="))
+utils.base64_decode = decode64
 assert(not pcall(save_local_artwork, 1, 730, "../", url))
 assert(not pcall(save_local_artwork, 1, 730, "icon", "https://invalid.example/icon.png"))
 assert(not pcall(list_artwork, "test", "portrait", "steam", 730, 0, 2, 0))

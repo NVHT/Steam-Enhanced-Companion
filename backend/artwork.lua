@@ -1,6 +1,7 @@
 local api = "https://www.steamgriddb.com/api/v2"
 local endpoints = { portrait = "grids", wide = "grids", hero = "heroes", logo = "logos", icon = "icons" }
 local dimensions = { portrait = "600x900,342x482,660x930", wide = "460x215,920x430" }
+local tag_names = { "humor", "nsfw", "epilepsy" }
 
 local function api_get(path, key)
     if #key == 0 or #key > 256 or not key:match("^[%w_%-]+$") then
@@ -29,6 +30,8 @@ function search_artwork_games(key, query)
     return api_get("/search/autocomplete/" .. require("web").encode(query), key)
 end
 
+-- tags adds up: 1 humor, 2 nsfw and 4 epilepsy let those in, 8 keeps to them alone, and 16 is the slot's
+-- other kind: square covers in place of the usual shape, .ico files beside an icon's PNGs
 ---@ffi
 ---@param key string
 ---@param slot string
@@ -48,15 +51,22 @@ function list_artwork(key, slot, platform, id, page, types, tags)
     end
     local mimes = (slot == "logo" or slot == "icon") and "image%2Fpng" or "image%2Fpng,image%2Fjpeg"
     local animation = ({ [1] = "static", [3] = "static,animated" })[types]
-    if not animation or tags < 0 or tags > 7 or tags % 1 ~= 0 then error("Invalid artwork filters.") end
+    if not animation or tags < 0 or tags > 31 or tags % 1 ~= 0 then error("Invalid artwork filters.") end
     if slot == "icon" and types ~= 1 then error("Animated icons are unavailable.") end
     if types == 3 then mimes = mimes .. ",image%2Fwebp" end
+    local function has(bit) return math.floor(tags / bit) % 2 ~= 0 end
+    local other = has(16)
+    if other and slot == "icon" then mimes = mimes .. ",image%2Fvnd.microsoft.icon" end
     local filters = "?mimes=" .. mimes .. "&types=" .. animation
-        .. "&humor=" .. (tags % 2 ~= 0 and "any" or "false")
-        .. "&nsfw=" .. (math.floor(tags / 2) % 2 ~= 0 and "any" or "false")
-        .. "&epilepsy=" .. (tags >= 4 and "any" or "false")
+    local only = {}
+    for i, name in ipairs(tag_names) do
+        local on = has(2 ^ (i - 1))
+        filters = filters .. "&" .. name .. "=" .. (on and "any" or "false")
+        if on then only[#only + 1] = name end
+    end
+    if has(8) and #only > 0 then filters = filters .. "&oneoftag=" .. table.concat(only, ",") end
     if page > 0 then filters = filters .. string.format("&page=%.0f", page) end
-    if dimensions[slot] then filters = filters .. "&dimensions=" .. dimensions[slot] end
+    if dimensions[slot] then filters = filters .. "&dimensions=" .. (other and "512x512,1024x1024" or dimensions[slot]) end
     return api_get("/" .. endpoint .. "/" .. platform .. "/" .. string.format("%.0f", id) .. filters, key)
 end
 
@@ -91,6 +101,7 @@ function download_artwork(url)
     local format
     if body:sub(1, 8) == "\137PNG\r\n\26\n" then format = "png"
     elseif body:sub(1, 3) == "\255\216\255" then format = "jpg"
+    elseif body:sub(1, 4) == "\0\0\1\0" then format = "ico" -- the theme draws it as a PNG to save
     else error("Steam artwork must be a PNG or JPEG image.") end
     return format .. ":" .. require("utils").base64_encode(body)
 end
@@ -160,6 +171,7 @@ function save_artwork_file(account_id, app_id, slot, format, base64)
 end
 
 -- Keep animated files intact and out of Steam's native artwork slots.
+-- A picture can also come as a data URL, up to 8 MiB: an icon the theme has drawn as a PNG, or a WebP of the user's own
 ---@ffi
 ---@param account_id number
 ---@param app_id number
@@ -170,7 +182,8 @@ function save_local_artwork(account_id, app_id, slot, url)
     require("theme")()
     local grid = grid_path(account_id, app_id, slot)
     local icon = slot == "icon"
-    local bytes = download(url, (icon and 4 or 16) * 1024 * 1024)
+    local given = #url <= 11184840 and url:match("^data:image/" .. (icon and "png" or "webp") .. ";base64,([%w+/]+=*)$")
+    local bytes = given and require("utils").base64_decode(given) or download(url, (icon and 4 or 16) * 1024 * 1024)
     if icon then
         if bytes:sub(1, 8) ~= "\137PNG\r\n\26\n" or bytes:sub(13, 16) ~= "IHDR"
             or bytes:sub(-8, -5) ~= "IEND" then error("Expected a PNG icon.") end
