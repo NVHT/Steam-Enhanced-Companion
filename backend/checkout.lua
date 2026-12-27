@@ -1,7 +1,9 @@
 -- Steam's checkout in the theme's settings. Millennium runs no script on that page, so the theme can't
 -- add its options there itself: they go in a stylesheet its web/checkout/page.css imports. Not linked
 -- from here (add_browser_css): Millennium drops a plugin's links whenever its own config changes.
-local path = require("millennium").steam_path() .. "/millennium/themes/steam-enhanced-checkout.css"
+local themes = require("millennium").steam_path() .. "/millennium/themes/"
+local outside = themes .. "steam-enhanced-checkout.css" -- where Steam Enhanced 1.10.3 and older read it
+local path = outside
 
 local function clear()
     require("fs").remove(path)
@@ -25,15 +27,21 @@ function SetCheckout(settings)
     local theme = require("theme")()
     if type(settings) ~= "string" or #settings > 16384 then error("Invalid checkout settings.") end
     local wanted = require("json").decode(settings)
+    local folder = wanted.inside and "../../" or theme .. "/"
     local css = {}
     for _, file in ipairs(wanted.files) do
         if type(file) ~= "string" or not file:match("^options/[a-z%-]+/[a-z0-9%-]+%.css$") then
             error("Invalid checkout settings.")
         end
-        css[#css + 1] = '@import url("' .. theme .. "/" .. file .. '");'
+        css[#css + 1] = '@import url("' .. folder .. file .. '");'
     end
     for token, value in pairs(wanted.vars) do
         if safe(token, value) then css[#css + 1] = ":root:root{" .. token .. ":" .. value .. "}" end
+    end
+    local target = wanted.inside and themes .. theme .. "/web/checkout/saved-theme-settings.css" or outside
+    if target ~= path then
+        clear()
+        path = target
     end
     if #css == 0 then
         clear()

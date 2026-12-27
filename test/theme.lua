@@ -181,8 +181,17 @@ utils.write_file = function() return false end
 assert(not pcall(SetCheckout, "checkout"))
 utils.write_file = write
 assert(SetCheckout("checkout") and files[sheet])
+-- A theme that reads it from its own folder: moved there, and written again after an update took it away
+local inside = "./millennium/themes/Steam-Enhanced/web/checkout/saved-theme-settings.css"
+wanted.inside = true
+for _ = 1, 2 do
+    assert(SetCheckout("checkout") and not files[sheet])
+    assert(files[inside] == '@import url("../../options/web/width-wide.css");')
+    files[inside] = nil
+end
+assert(SetCheckout("checkout"))
 require("checkout").clear() -- as the plugin unloads
-assert(not files[sheet])
+assert(not files[inside])
 package.loaded.json.decode = decode
 assert(ThemeWindow(newer, true))
 ThemeWindow(id, false)
