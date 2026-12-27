@@ -12,7 +12,7 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-98a2ad?style=flat-square&labelColor=171a20"></a>
 </p>
 
-A [Millennium](https://steambrew.app) plugin that gives the [Steam Enhanced](https://github.com/NVHT/Steam-Enhanced) theme what a theme can’t do alone: save artwork, blur windows and read guides over your game.
+A [Millennium](https://steambrew.app) plugin that gives the [Steam Enhanced](https://github.com/NVHT/Steam-Enhanced) theme what a theme can’t do alone: save artwork, blur windows and split achievements by DLC.
 
 ## Features
 
@@ -26,10 +26,6 @@ Everything shows up inside the theme. The companion has no window or settings of
   <tr>
     <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/icons/blur-light.svg"><img alt="" src="assets/readme/icons/blur.svg" width="44"></picture></td>
     <td><b>Blurred Windows</b><br>Your desktop, blurred, behind the Steam windows you pick. On Windows, Acrylic shows what’s behind the window and Mica tints it with your wallpaper. On Linux, KDE Plasma and Hyprland draw the blur.<br><sub>Theme Settings → Glass &amp; Art → Window Backdrop</sub></td>
-  </tr>
-  <tr>
-    <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/icons/guides-light.svg"><img alt="" src="assets/readme/icons/guides.svg" width="44"></picture></td>
-    <td><b>Guides and Discussions</b><br>A game’s Steam guides, forums, topics and replies, read and searched over your game.<br><sub><b>Guides</b> and <b>Discussions</b> on the overlay bar</sub></td>
   </tr>
   <tr>
     <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/icons/groups-light.svg"><img alt="" src="assets/readme/icons/groups.svg" width="44"></picture></td>
@@ -57,10 +53,6 @@ Everything shows up inside the theme. The companion has no window or settings of
 
 <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/features/blur.gif" width="100%" alt="A solid settings window switches to Acrylic blur, then to a wallpaper tint with Mica">
 
-**Guides and Discussions**
-
-<img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/features/guides.gif" width="100%" alt="A player opens a Skellige guide, jumps to Kaer Trolde and switches to Discussions in the overlay">
-
 **Achievement Groups**
 
 <img src="https://raw.githubusercontent.com/NVHT/Steam-Enhanced/assets/readme/features/groups.gif" width="100%" alt="The Witcher 3 achievements split into the base game, Hearts of Stone and Blood and Wine, each with its own progress bar">
@@ -77,7 +69,6 @@ The theme works without the companion. Only these parts change:
 | --- | --- |
 | **Artwork Browser** | Not available |
 | **Blurred Windows** | Windows stay solid |
-| **Guides and Discussions** | They open in Steam’s own windows |
 | **Achievement Groups** | Groups follow Steam’s own sets |
 | **Checkout in Your Theme** | Checkout keeps the theme’s default look |
 | **Themed Startup** | Steam’s own splash, and its own look until the theme loads |
@@ -92,26 +83,7 @@ The theme works without the companion. Only these parts change:
 | **Blur on Linux** | KDE Plasma or Hyprland with its blur effect on, and Steam’s GPU rendering on |
 | **Client** | [Steam desktop client](https://store.steampowered.com/about/) |
 | **Loader** | [Millennium](https://steambrew.app), with **theme JavaScript** enabled |
-| **Theme** | [Steam Enhanced](https://github.com/NVHT/Steam-Enhanced) 1.9.0 or later, as the active theme |
-
-<details>
-<summary><b>Versions Each Feature Needs</b></summary>
-<br>
-
-| Feature | Companion | Steam Enhanced |
-| --- | --- | --- |
-| **Artwork Browser** | 1.2.1 | 1.9.0 |
-| **Checkout in Your Theme** | 1.3.0 | 1.9.8 |
-| **Blurred chat over a web page** | 1.4.0 | 1.9.13 |
-| **Square covers, `.ico` icons, your own icons and WebP pictures** | 1.5.0 | 1.10.0 |
-| **Themed Startup** | 1.6.0 | 1.9.0 |
-| **Blurred Windows on Linux** | 1.6.0 | 1.10.2 |
-| **PNG and JPEG artwork over 4 MiB** | 1.6.1 | 1.9.0 |
-| **Artwork of any size** | 1.6.2 | 1.10.4 |
-
-Each number is the oldest version that works. On Steam Enhanced 1.8.8 or older, use [companion 1.1.0](https://github.com/NVHT/Steam-Enhanced-Companion/releases/tag/v1.1.0).
-
-</details>
+| **Theme** | [Steam Enhanced](https://github.com/NVHT/Steam-Enhanced), as the active theme |
 
 ## Install
 
@@ -151,7 +123,6 @@ The companion never sends your Steam sign-in. Each feature contacts only the sit
 | Feature | Contacts | What It Sends |
 | --- | --- | --- |
 | **Artwork Browser** | [SteamGridDB](https://www.steamgriddb.com/) | Your API key with the game’s app ID, or the name you search for. Image downloads go without the key. |
-| **Guides and Discussions** | Steam Community, signed out | The guide, game, forum or topic ID, the page number, your search words and your Steam language |
 | **Achievement Groups** | [Steam Hunters](https://steamhunters.com/) | The game’s app ID |
 | **Blurred Windows** | Nothing | Nothing. It only talks to your desktop. |
 | **Checkout in Your Theme** | Nothing | Nothing. It writes your theme settings to a stylesheet on this PC and never reads the checkout page. |
@@ -257,18 +228,14 @@ The backend is Lua. Each feature’s file defines the global functions the theme
 | `backend/main_window.lua` | Makes Steam’s main window see-through on Linux |
 | `backend/first_frame.lua` | The main and sign-in windows’ colour before the theme loads |
 | `backend/splash.lua`, `backend/splash_art.lua` | Steam’s splash in the theme’s look, swapped in and put back |
-| `backend/guides.lua` | `GetGuide` |
-| `backend/discussions.lua` | `GetDiscussions` |
 | `backend/steamhunters.lua` | `GetAchievementGroups` |
 | `backend/checkout.lua` | `SetCheckout`: the theme’s settings on Steam’s checkout |
-| `backend/community.lua` | The Community page fetch that Guides and Discussions share |
 | `backend/web.lua` | The web request and address encoding the files above share |
 
 `npm test` runs every test with LuaJIT, without Steam or network access:
 
 | Command | What It Checks |
 | --- | --- |
-| `luajit test/discussions.lua` | Discussion URLs |
 | `luajit test/first_frame.lua` | The first frame’s colour goes in only for Steam Enhanced |
 | `luajit test/main_window.lua` | The main window is made see-through on Linux alone, and only for Steam Enhanced |
 | `luajit test/splash.lua` | Splash files are themed, backed up and put back |

@@ -31,8 +31,8 @@ package.loaded.theme = nil
 require("main")
 local id, newer = string.rep("a", 36), string.rep("b", 36)
 local function denied()
-    for _, method in ipairs({Version, HasBackdrops, SetBlur, SetBlurUntitled, SetBlurSized, GetGuide,
-        GetDiscussions, GetAchievementGroups, list_artwork, search_artwork_games, download_artwork,
+    for _, method in ipairs({Version, HasBackdrops, SetBlur, SetBlurUntitled, SetBlurSized,
+        GetAchievementGroups, list_artwork, search_artwork_games, download_artwork,
         download_artwork_part, drop_artwork, save_artwork_file, save_local_artwork, SetCheckout}) do
         local ok, reason = pcall(method)
         assert(not ok and reason:find("Steam Enhanced is inactive", 1, true), tostring(reason))
@@ -126,14 +126,14 @@ assert(not files["left"] and files["other"])
 files["other"] = nil
 package.loaded.fs.list = function() end
 require("artwork").clear_downloads()
--- The Community and Steam Hunters answers keep their shape
+-- Steam Hunters' answer keeps its shape
 local get, reply = package.loaded.http.get, nil
 package.loaded.http.get = function() return reply end
 package.loaded.logger.warn = function() end
 reply = { status = 200, body = "page" }
-assert(GetGuide("1", "english").html == "page" and GetAchievementGroups("730").json == "page")
+assert(GetAchievementGroups("730").json == "page")
 reply = { status = 429 }
-assert(GetGuide("1", "english").status == 429 and GetAchievementGroups("730").ok == false)
+assert(GetAchievementGroups("730").ok == false)
 package.loaded.http.get = get
 assert(save_local_artwork(1, 730, "portrait", url) == "/customimages/730_se_portrait.webp?v=test")
 local webp = body

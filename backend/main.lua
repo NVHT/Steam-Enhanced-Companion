@@ -4,9 +4,6 @@ these files define (---@ffi) through its plugin bridge (client/shared/plugin-rpc
 - window_blur.lua: acrylic or Mica behind Steam's windows (SetBlur, SetBlurUntitled, SetBlurSized,
   HasBackdrops, Version); on Linux KDE Plasma's and Hyprland's blur (x11_blur.lua)
 - main_window.lua: Steam's main window made see-through on Linux, for that blur
-- guides.lua: a Community guide's page for the overlay (GetGuide)
-- discussions.lua: a game's Community discussions for the overlay (GetDiscussions)
-- community.lua: the Community page fetch the two above share
 - steamhunters.lua: a game's achievement groups by base game and DLC (GetAchievementGroups)
 - artwork.lua: SteamGridDB's artwork, searched, downloaded and saved (search_artwork_games, list_artwork,
   download_artwork, download_artwork_part, drop_artwork, save_artwork_file, save_local_artwork)
@@ -22,8 +19,6 @@ local millennium = require("millennium")
 
 local window_blur = require("window_blur")
 require("theme")
-require("guides")
-require("discussions")
 require("steamhunters")
 local artwork = require("artwork")
 local checkout = require("checkout")
