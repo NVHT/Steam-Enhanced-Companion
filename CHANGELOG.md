@@ -1,15 +1,31 @@
 <picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/releases/1.6-light.png"><img alt="Steam Enhanced Companion 1.6" src="assets/readme/releases/1.6.png" width="100%"></picture>
 
+<a name="v1-6-2"></a>
+
+## 1.6.2 · Dec 27, 2026
+
+> SteamGridDB artwork of any size, on a slow connection too.
+
+**Artwork Browser**
+- **Any size**: a picture from SteamGridDB downloads in short parts, so there is no size limit, and a slow connection no longer runs out of time. A part that fails is asked for again.
+
+**Checkout in Your Theme**
+- **Your settings** are kept in the theme’s own folder, in place of a stray file beside it.
+
+**Needs Steam Enhanced 1.10.4 or later** for both. With an older version everything works as before.
+
+## Earlier Releases
+
 <a name="v1-6-1"></a>
 
-## 1.6.1 · Dec 27, 2026
-
-> The Artwork Browser saves large pictures too.
+<details>
+<summary><b>1.6.1</b> · Dec 27, 2026 · The Artwork Browser saves large pictures too.</summary>
+<br>
 
 **Fixes**
 - **Artwork Browser**: **Apply** failed on PNG and JPEG pictures over 4 MiB, as many 3840 × 1240 heroes are. Covers, heroes and logos from SteamGridDB can now be up to 16 MiB, as animated ones could.
 
-## Earlier Releases
+</details>
 
 <a name="v1-6-0"></a>
 

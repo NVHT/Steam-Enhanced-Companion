@@ -107,6 +107,7 @@ The theme works without the companion. Only these parts change:
 | **Themed Startup** | 1.6.0 | 1.9.0 |
 | **Blurred Windows on Linux** | 1.6.0 | 1.10.2 |
 | **PNG and JPEG artwork over 4 MiB** | 1.6.1 | 1.9.0 |
+| **Artwork of any size** | 1.6.2 | 1.10.4 |
 
 Each number is the oldest version that works. On Steam Enhanced 1.8.8 or older, use [companion 1.1.0](https://github.com/NVHT/Steam-Enhanced-Companion/releases/tag/v1.1.0).
 
