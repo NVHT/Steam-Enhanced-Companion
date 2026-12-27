@@ -1,18 +1,27 @@
 <picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/releases/1.6-light.png"><img alt="Steam Enhanced Companion 1.6" src="assets/readme/releases/1.6.png" width="100%"></picture>
 
+<a name="v1-6-1"></a>
+
+## 1.6.1 · Dec 27, 2026
+
+> The Artwork Browser saves large pictures too.
+
+**Fixes**
+- **Artwork Browser**: **Apply** failed on PNG and JPEG pictures over 4 MiB, as many 3840 × 1240 heroes are. Covers, heroes and logos from SteamGridDB can now be up to 16 MiB, as animated ones could.
+
+## Earlier Releases
+
 <a name="v1-6-0"></a>
 
-## 1.6.0 · Dec 26, 2026
+<details>
+<summary><b>1.6.0</b> · Dec 26, 2026 · Steam starts in the theme’s look, and Linux gets blurred windows on KDE Plasma and Hyprland.</summary>
+<br>
 
-> Steam starts in the theme’s look, and Linux gets blurred windows on KDE Plasma and Hyprland.
-
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/icons/blur-light.svg"><img alt="" src="assets/readme/icons/blur.svg" width="24" align="top"></picture>
 **Blurred Windows**
 - **Linux**: your desktop shows, blurred, behind Steam’s windows on KDE Plasma and Hyprland. It needs their blur effect and Steam’s GPU rendering on. Toasts stay solid, and so do other desktops.
 - **The main window** on Linux takes a change of this setting at the next Steam start.
 - **Needs Steam Enhanced 1.10.2 or later**. With an older version Linux windows stay solid and everything else here works.
 
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/icons/startup-light.svg"><img alt="" src="assets/readme/icons/startup.svg" width="24" align="top"></picture>
 **Themed Startup**
 - **Steam’s splash** has the theme’s look, from the next Steam start. Turn the companion off, or pick another theme, and Steam’s own comes back.
 - **The sign-in and main windows** are dark from their first frame, in place of a flash of Steam’s own colours.
@@ -20,7 +29,7 @@
 **Fixes**
 - **Linux**: Millennium’s settings are found where they are kept there, outside Steam’s folder.
 
-## Earlier Releases
+</details>
 
 <a name="v1-5-0"></a>
 
