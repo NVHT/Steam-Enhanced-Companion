@@ -9,7 +9,7 @@ these files define (---@ffi) through its plugin bridge (client/shared/plugin-rpc
 - community.lua: the Community page fetch the two above share
 - steamhunters.lua: a game's achievement groups by base game and DLC (GetAchievementGroups)
 - artwork.lua: SteamGridDB's artwork, searched, downloaded and saved (search_artwork_games, list_artwork,
-  download_artwork, save_artwork_file, save_local_artwork)
+  download_artwork, download_artwork_part, drop_artwork, save_artwork_file, save_local_artwork)
 - checkout.lua: the theme's settings on Steam's checkout, which runs no theme script (SetCheckout)
 - first_frame.lua: Steam's main and sign-in windows in the theme's colour before Millennium adds the theme
 - splash.lua, splash_art.lua: Steam's own splash in the theme's look, its files swapped and put back

@@ -1,8 +1,10 @@
 local api = "https://www.steamgriddb.com/api/v2"
 local endpoints = { portrait = "grids", wide = "grids", hero = "heroes", logo = "logos", icon = "icons" }
 local dimensions = { portrait = "600x900,342x482,660x930", wide = "460x215,920x430" }
--- Heroes at 3840 × 1240 are often 5 to 10 MB as a PNG
-local largest = 16 * 1024 * 1024
+-- Themes before download_artwork_part ask for a picture in one go: what a slow connection has a chance at in
+-- the time it gets, and what fits as base64 in one of Millennium's messages (16 MiB at most)
+local in_one_go = 16 * 1024 * 1024
+local in_one_message = 11 * 1024 * 1024
 local tag_names = { "humor", "nsfw", "epilepsy" }
 
 local function api_get(path, key)
@@ -76,21 +78,86 @@ local function download_folder()
     return require("millennium").steam_path() .. "/millennium/"
 end
 
-local function download(url, limit)
+local function download_path()
+    return download_folder() .. ".artwork-browser-" .. require("utils").uuid() .. ".download"
+end
+
+-- Returns the body and its HTTP status
+local function get(url, limit, headers)
     if #url > 2048 or not url:match("^https://cdn2?%.steamgriddb%.com/[%w%._%-%/%%]+$") then
         error("Invalid SteamGridDB artwork URL.")
     end
     -- http.get cuts a body at its first zero byte, so images go through a file.
-    local fs, utils = require("fs"), require("utils")
-    local path = download_folder() .. ".artwork-browser-" .. utils.uuid() .. ".download"
+    local path = download_path()
     -- Long for a large image, though Millennium holds the plugin's other answers until it is in (web.lua)
-    local response = require("http").download(url, path, { timeout = 20, follow_redirects = false })
-    local size = response and response.status == 200 and response.bytes_written
-    local body = size and size <= limit and utils.read_file(path)
-    fs.remove(path)
-    if not size then error("Artwork download failed.") end
-    if size > limit then error("Artwork is too large.") end
-    if not body or #body ~= size then error("Artwork download failed.") end
+    local response, problem = require("http").download(url, path, { timeout = 20, follow_redirects = false, headers = headers })
+    local status = response and response.status
+    local size = (status == 200 or status == 206) and response.bytes_written
+    local body = size and (not limit or size <= limit) and require("utils").read_file(path)
+    require("fs").remove(path)
+    if status == 416 then return "", status end
+    if not size then error("Artwork download failed: " .. (status and "HTTP " .. status or tostring(problem))) end
+    if limit and size > limit then error("Artwork is too large.") end
+    if not body or #body ~= size then error("Artwork download failed: incomplete") end
+    return body, status
+end
+
+-- By address: the file a picture is gathered in, how much of it is in, and whether that is all
+local gathered = {}
+local PART = 1024 * 1024 - 1 -- of three bytes, so the parts' base64 joins up
+
+local function drop(url)
+    if gathered[url] then require("fs").remove(gathered[url].path) end
+    gathered[url] = nil
+end
+
+-- The next part of a picture of any size, from the byte `from` on. Each is short, so other calls are answered
+-- in between and a slow connection only has to manage one at a time. Answers "<next from>:<the part as base64>",
+-- the next from 0 once the whole picture is in; the base64 only if asked for. Then save_local_artwork or
+-- save_artwork_file takes the address, and drop_artwork clears the file.
+---@ffi
+---@param url string
+---@param from number
+---@param send boolean
+---@return string
+function download_artwork_part(url, from, send)
+    require("theme")()
+    if from == 0 then drop(url) end
+    local entry = gathered[url] or { size = 0, path = download_path() }
+    if from ~= entry.size or entry.whole then error("Invalid artwork download request.") end
+    local body, status = get(url, nil, { Range = string.format("bytes=%.0f-%.0f", from, from + PART - 1) })
+    -- A server that sends the whole picture regardless answers 200
+    if from > 0 and status == 200 then error("Artwork download failed: no parts") end
+    if #body > 0 and not require("utils").append_file(entry.path, body) then
+        require("fs").remove(entry.path)
+        gathered[url] = nil
+        error("Could not write the artwork download.")
+    end
+    gathered[url] = entry
+    entry.size = entry.size + #body
+    entry.whole = status ~= 206 or #body < PART
+    if entry.size == 0 then
+        drop(url)
+        error("Artwork download failed: empty")
+    end
+    return string.format("%.0f:", entry.whole and 0 or entry.size) .. (send and require("utils").base64_encode(body) or "")
+end
+
+---@ffi
+---@param url string
+---@return boolean
+function drop_artwork(url)
+    require("theme")()
+    drop(url)
+    return true
+end
+
+-- A picture gathered in parts, or nil when it isn't
+local function whole(url)
+    local entry = gathered[url]
+    if not entry or not entry.whole then return end
+    local body = require("utils").read_file(entry.path)
+    if not body or #body ~= entry.size then error("Artwork download failed: incomplete") end
     return body
 end
 
@@ -99,7 +166,7 @@ end
 ---@return string
 function download_artwork(url)
     require("theme")()
-    local body = download(url, largest)
+    local body = get(url, in_one_message)
     local format
     if body:sub(1, 8) == "\137PNG\r\n\26\n" then format = "png"
     elseif body:sub(1, 3) == "\255\216\255" then format = "jpg"
@@ -156,16 +223,14 @@ end
 ---@param app_id number
 ---@param slot string
 ---@param format string
----@param base64 string
+---@param base64 string the picture, or the address of one gathered in parts
 ---@return boolean
 function save_artwork_file(account_id, app_id, slot, format, base64)
     require("theme")()
-    if (format ~= "png" and format ~= "jpg") or #base64 > 4 * math.ceil(largest / 3) then
-        error("Invalid Steam artwork save request.")
-    end
-    local bytes = require("utils").base64_decode(base64)
+    if format ~= "png" and format ~= "jpg" then error("Invalid Steam artwork save request.") end
+    local bytes = whole(base64) or require("utils").base64_decode(base64)
     local signature = format == "png" and "\137PNG\r\n\26\n" or "\255\216\255"
-    if not bytes or #bytes > largest or bytes:sub(1, #signature) ~= signature then
+    if not bytes or bytes:sub(1, #signature) ~= signature then
         error("Invalid Steam artwork image.")
     end
     local stem = grid_path(account_id, app_id, slot) .. string.format("%.0f", app_id) .. grid_suffix[slot]
@@ -185,7 +250,7 @@ function save_local_artwork(account_id, app_id, slot, url)
     local grid = grid_path(account_id, app_id, slot)
     local icon = slot == "icon"
     local given = #url <= 11184840 and url:match("^data:image/" .. (icon and "png" or "webp") .. ";base64,([%w+/]+=*)$")
-    local bytes = given and require("utils").base64_decode(given) or download(url, icon and 4 * 1024 * 1024 or largest)
+    local bytes = given and require("utils").base64_decode(given) or whole(url) or get(url, in_one_go)
     if icon then
         if bytes:sub(1, 8) ~= "\137PNG\r\n\26\n" or bytes:sub(13, 16) ~= "IHDR"
             or bytes:sub(-8, -5) ~= "IEND" then error("Expected a PNG icon.") end

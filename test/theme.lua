@@ -33,7 +33,7 @@ local id, newer = string.rep("a", 36), string.rep("b", 36)
 local function denied()
     for _, method in ipairs({Version, HasBackdrops, SetBlur, SetBlurUntitled, SetBlurSized, GetGuide,
         GetDiscussions, GetAchievementGroups, list_artwork, search_artwork_games, download_artwork,
-        save_artwork_file, save_local_artwork, SetCheckout}) do
+        download_artwork_part, drop_artwork, save_artwork_file, save_local_artwork, SetCheckout}) do
         local ok, reason = pcall(method)
         assert(not ok and reason:find("Steam Enhanced is inactive", 1, true), tostring(reason))
     end
@@ -104,7 +104,7 @@ assert(download_artwork(url) == "ico:" .. body)
 body = "\137PNG\r\n\26\n\0\0\0\13IHDR"
 written = #body + 1 -- a short file
 refused()
-written = 4 * 1024 * 1024 + 1
+written = 11 * 1024 * 1024 + 1 -- more than one of Millennium's messages takes as base64
 refused()
 status, written = 404, nil
 refused()
