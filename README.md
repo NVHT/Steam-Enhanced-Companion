@@ -134,7 +134,7 @@ To undo applied artwork later, open the browser again and select **Use Steam Dis
 
 | Artwork | Saved As | Limit |
 | --- | --- | --- |
-| **PNG or JPEG covers, heroes and logos** | Steam’s custom artwork. If Steam can’t confirm the change, the companion writes the file itself. | 4 MiB |
+| **PNG or JPEG covers, heroes and logos** | Steam’s custom artwork. If Steam can’t confirm the change, the companion writes the file itself. | 16 MiB |
 | **Icons** | A PNG copy for Steam Enhanced, such as `730_se_icon.png` | 4 MiB, or 8 MiB for your own |
 | **WebP pictures** | A copy for Steam Enhanced with every frame, such as `730_se_hero.webp` | 16 MiB, or 8 MiB for your own |
 

@@ -1,6 +1,8 @@
 local api = "https://www.steamgriddb.com/api/v2"
 local endpoints = { portrait = "grids", wide = "grids", hero = "heroes", logo = "logos", icon = "icons" }
 local dimensions = { portrait = "600x900,342x482,660x930", wide = "460x215,920x430" }
+-- Heroes at 3840 × 1240 are often 5 to 10 MB as a PNG
+local largest = 16 * 1024 * 1024
 local tag_names = { "humor", "nsfw", "epilepsy" }
 
 local function api_get(path, key)
@@ -87,7 +89,7 @@ local function download(url, limit)
     local body = size and size <= limit and utils.read_file(path)
     fs.remove(path)
     if not size then error("Artwork download failed.") end
-    if size > limit then error("Artwork exceeds the download limit.") end
+    if size > limit then error("Artwork is too large.") end
     if not body or #body ~= size then error("Artwork download failed.") end
     return body
 end
@@ -97,7 +99,7 @@ end
 ---@return string
 function download_artwork(url)
     require("theme")()
-    local body = download(url, 4 * 1024 * 1024)
+    local body = download(url, largest)
     local format
     if body:sub(1, 8) == "\137PNG\r\n\26\n" then format = "png"
     elseif body:sub(1, 3) == "\255\216\255" then format = "jpg"
@@ -158,12 +160,12 @@ end
 ---@return boolean
 function save_artwork_file(account_id, app_id, slot, format, base64)
     require("theme")()
-    if (format ~= "png" and format ~= "jpg") or #base64 > 5592408 then
+    if (format ~= "png" and format ~= "jpg") or #base64 > 4 * math.ceil(largest / 3) then
         error("Invalid Steam artwork save request.")
     end
     local bytes = require("utils").base64_decode(base64)
     local signature = format == "png" and "\137PNG\r\n\26\n" or "\255\216\255"
-    if not bytes or #bytes > 4 * 1024 * 1024 or bytes:sub(1, #signature) ~= signature then
+    if not bytes or #bytes > largest or bytes:sub(1, #signature) ~= signature then
         error("Invalid Steam artwork image.")
     end
     local stem = grid_path(account_id, app_id, slot) .. string.format("%.0f", app_id) .. grid_suffix[slot]
@@ -183,7 +185,7 @@ function save_local_artwork(account_id, app_id, slot, url)
     local grid = grid_path(account_id, app_id, slot)
     local icon = slot == "icon"
     local given = #url <= 11184840 and url:match("^data:image/" .. (icon and "png" or "webp") .. ";base64,([%w+/]+=*)$")
-    local bytes = given and require("utils").base64_decode(given) or download(url, (icon and 4 or 16) * 1024 * 1024)
+    local bytes = given and require("utils").base64_decode(given) or download(url, icon and 4 * 1024 * 1024 or largest)
     if icon then
         if bytes:sub(1, 8) ~= "\137PNG\r\n\26\n" or bytes:sub(13, 16) ~= "IHDR"
             or bytes:sub(-8, -5) ~= "IEND" then error("Expected a PNG icon.") end
