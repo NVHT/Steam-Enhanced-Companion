@@ -1,10 +1,23 @@
 <picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/releases/1.6-light.png"><img alt="Steam Enhanced Companion 1.6" src="assets/readme/releases/1.6.png" width="100%"></picture>
 
+<a name="v1-6-3"></a>
+
+## 1.6.3 · Dec 27, 2026
+
+> Guides and discussions moved into the theme.
+
+**Guides and Discussions**
+- **Read by the theme itself** since Steam Enhanced 1.10.5, so the companion no longer fetches them.
+
+**Needs Steam Enhanced 1.10.5 or later** for guides and discussions in the overlay’s cards. With an older version they open in Steam’s own windows and everything else works as before.
+
+## Earlier Releases
+
 <a name="v1-6-2"></a>
 
-## 1.6.2 · Dec 27, 2026
-
-> SteamGridDB artwork of any size, on a slow connection too.
+<details>
+<summary><b>1.6.2</b> · Dec 27, 2026 · SteamGridDB artwork of any size, on a slow connection too.</summary>
+<br>
 
 **Artwork Browser**
 - **Any size**: a picture from SteamGridDB downloads in short parts, so there is no size limit, and a slow connection no longer runs out of time. A part that fails is asked for again.
@@ -14,7 +27,7 @@
 
 **Needs Steam Enhanced 1.10.4 or later** for both. With an older version everything works as before.
 
-## Earlier Releases
+</details>
 
 <a name="v1-6-1"></a>
 
