@@ -25,7 +25,7 @@ Everything shows up inside the theme. The companion has no window or settings of
   </tr>
   <tr>
     <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/icons/blur-light.svg"><img alt="" src="assets/readme/icons/blur.svg" width="44"></picture></td>
-    <td><b>Blurred Windows</b><br>Your desktop, blurred, behind the Steam windows you pick. On Windows, Acrylic shows what’s behind the window and Mica tints it with your wallpaper. On Linux, KDE Plasma and Hyprland draw the blur.<br><sub>Theme Settings → Glass &amp; Art → Window Backdrop</sub></td>
+    <td><b>Blurred Windows</b><br>Your desktop, blurred, behind the Steam windows you pick. On Windows, Acrylic shows what’s behind the window and Mica tints it with your wallpaper. On Linux, KDE Plasma and Hyprland draw the blur. Translucent skips the blur and works on Windows and any Linux desktop.<br><sub>Theme Settings → Glass &amp; Art → Window Backdrop</sub></td>
   </tr>
   <tr>
     <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/icons/groups-light.svg"><img alt="" src="assets/readme/icons/groups.svg" width="44"></picture></td>
@@ -80,7 +80,7 @@ The theme works without the companion. Only these parts change:
 | | Needed |
 | --- | --- |
 | **OS** | Windows 10 or 11, or Linux. Mica needs Windows 11 22H2 or later. |
-| **Blur on Linux** | KDE Plasma or Hyprland with its blur effect on, and Steam’s GPU rendering on |
+| **Blur on Linux** | KDE Plasma or Hyprland with its blur effect on, and Steam’s GPU rendering on. Translucent needs only the GPU rendering. |
 | **Client** | [Steam desktop client](https://store.steampowered.com/about/) |
 | **Loader** | [Millennium](https://steambrew.app), with **theme JavaScript** enabled |
 | **Theme** | [Steam Enhanced](https://github.com/NVHT/Steam-Enhanced), as the active theme |
@@ -161,12 +161,20 @@ Windows’ own materials, and the rounded corners that come with them, need Wind
 </details>
 
 <details>
+<summary><b>Why is text hard to read with Translucent?</b></summary>
+<br>
+
+Nothing blurs or dims your desktop behind the window. Pick a stronger **Tint** under **Material**: Light is the default, and None leaves the window fully clear.
+
+</details>
+
+<details>
 <summary><b>Why is there no blur on Linux?</b></summary>
 <br>
 
-Only KDE Plasma and Hyprland can blur Steam’s windows. On other desktops they stay solid.
+Only KDE Plasma and Hyprland can blur Steam’s windows for Acrylic. On other desktops, such as GNOME, pick **Translucent** under **Material**: windows turn see-through, and an extension such as Blur my Shell may be able to blur what’s behind them.
 
-1. Turn on the blur effect in your desktop’s own settings. On Hyprland, windows turn see-through without it.
+1. On KDE Plasma or Hyprland, turn on the blur effect in your desktop’s own settings. On Hyprland, windows turn see-through without it.
 2. Turn on GPU accelerated rendering in web views in Steam’s settings. Steam can’t draw see-through windows without it.
 3. Restart Steam after you change **Window Backdrop** or **Blurred Windows** for the main window.
 
@@ -223,8 +231,8 @@ The backend is Lua. Each feature’s file defines the global functions the theme
 | `backend/settings.lua` | Reads Millennium’s own settings, on Windows and Linux |
 | `backend/theme.lua` | Registers the active Steam Enhanced window and checks Millennium’s theme and script settings |
 | `backend/artwork.lua` | Searches SteamGridDB, lists and downloads artwork, and saves files in the account’s grid folder |
-| `backend/window_blur.lua` | `SetBlur`, `SetBlurUntitled` (menus), `SetBlurSized` (the chat over a web page), `HasBackdrops`, `Version` |
-| `backend/x11_blur.lua` | The blur on Linux, for KDE Plasma and Hyprland |
+| `backend/window_blur.lua` | `SetBlur`, `SetBlurUntitled` (menus), `SetBlurSized` (the chat over a web page), `HasBackdrops`, `CanSeeThrough`, `Version` |
+| `backend/x11_blur.lua` | The blur on Linux, for KDE Plasma and Hyprland, and see-through windows on any desktop |
 | `backend/main_window.lua` | Makes Steam’s main window see-through on Linux |
 | `backend/first_frame.lua` | The main and sign-in windows’ colour before the theme loads |
 | `backend/splash.lua`, `backend/splash_art.lua` | Steam’s splash in the theme’s look, swapped in and put back |
@@ -240,8 +248,8 @@ The backend is Lua. Each feature’s file defines the global functions the theme
 | `luajit test/main_window.lua` | The main window is made see-through on Linux alone, and only for Steam Enhanced |
 | `luajit test/splash.lua` | Splash files are themed, backed up and put back |
 | `luajit test/theme.lua` | Theme activation, web answers, artwork requests, downloads, local saves, recovery after a failed write and the checkout settings |
-| `luajit test/window_blur.lua` | A blurred window gets its own settings back, and a window closing meanwhile doesn’t stop the blur |
-| `luajit test/x11_blur.lua` | The blur on Linux, against a stand-in X server |
+| `luajit test/window_blur.lua` | A blurred or see-through window gets its own settings back, and a window closing meanwhile doesn’t stop the blur |
+| `luajit test/x11_blur.lua` | The blur and Translucent on Linux, against a stand-in X server |
 
 </details>
 
