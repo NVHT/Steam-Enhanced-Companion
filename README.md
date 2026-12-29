@@ -37,7 +37,7 @@ Everything shows up inside the theme. The companion has no window or settings of
   </tr>
   <tr>
     <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/icons/startup-light.svg"><img alt="" src="assets/readme/icons/startup.svg" width="44"></picture></td>
-    <td><b>Themed Startup</b><br>Steam’s splash in the theme’s look, and dark sign-in and main windows from their first frame.<br><sub>Shows from the next Steam start</sub></td>
+    <td><b>Themed Startup</b><br>Steam’s splash in the theme’s look, and dark sign-in, main and Friends windows from their first frame. Reloading the interface doesn’t open the Friends window by itself.<br><sub>Shows from the next Steam start</sub></td>
   </tr>
 </table>
 
@@ -234,7 +234,7 @@ The backend is Lua. Each feature’s file defines the global functions the theme
 | `backend/window_blur.lua` | `SetBlur`, `SetBlurUntitled` (menus), `SetBlurSized` (the chat over a web page), `HasBackdrops`, `CanSeeThrough`, `Version` |
 | `backend/x11_blur.lua` | The blur on Linux, for KDE Plasma and Hyprland, and see-through windows on any desktop |
 | `backend/main_window.lua` | Makes Steam’s main window see-through on Linux |
-| `backend/first_frame.lua` | The main and sign-in windows’ colour before the theme loads |
+| `backend/first_frame.lua` | The main, sign-in and Friends windows’ colour before the theme loads, and no Friends window opening by itself on a reload |
 | `backend/splash.lua`, `backend/splash_art.lua` | Steam’s splash in the theme’s look, swapped in and put back |
 | `backend/steamhunters.lua` | `GetAchievementGroups` |
 | `backend/checkout.lua` | `SetCheckout`: the theme’s settings on Steam’s checkout |
@@ -244,12 +244,14 @@ The backend is Lua. Each feature’s file defines the global functions the theme
 
 | Command | What It Checks |
 | --- | --- |
-| `luajit test/first_frame.lua` | The first frame’s colour goes in only for Steam Enhanced |
+| `luajit test/first_frame.lua` | The first frame’s colour starts from the active theme, and its code can’t break Steam’s |
 | `luajit test/main_window.lua` | The main window is made see-through on Linux alone, and only for Steam Enhanced |
 | `luajit test/splash.lua` | Splash files are themed, backed up and put back |
 | `luajit test/theme.lua` | Theme activation, web answers, artwork requests, downloads, local saves, recovery after a failed write and the checkout settings |
 | `luajit test/window_blur.lua` | A blurred or see-through window gets its own settings back, and a window closing meanwhile doesn’t stop the blur |
 | `luajit test/x11_blur.lua` | The blur and Translucent on Linux, against a stand-in X server |
+
+`node test/first_frame.mjs` isn’t part of `npm test`: it runs the first frame’s changes on the code of the Steam installed around the plugin’s folder.
 
 </details>
 
