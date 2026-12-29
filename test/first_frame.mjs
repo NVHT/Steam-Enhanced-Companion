@@ -58,9 +58,10 @@ assert.match(open('SP Desktop_uid0', values, true), /<style>/);
 
 // Steam's opening of the Friends window at a start
 const guard = friends.slice(friends.indexOf('{') + 1, friends.indexOf(')return;') + 8);
-const opens = (values) => vm.runInNewContext(`(()=>{${guard}return true})()`,
-  { localStorage: storage(values), location: { search: SESSION }, URLSearchParams }) === true;
+const opens = (values, restored = false) => vm.runInNewContext(`(()=>{${guard}return true})()`,
+  { localStorage: storage(values), location: { search: SESSION }, URLSearchParams, UIStore: { m_bRestoredPopupState: restored } }) === true;
 assert.equal(opens({ 'se-first-frame': '1', 'se-friends-reopened': '7' }), false); // Reload UI
 assert.equal(opens({ 'se-first-frame': '1', 'se-friends-reopened': '6' }), true); // Steam's own start
+assert.equal(opens({ 'se-first-frame': '1', 'se-friends-reopened': '7' }, true), true); // the theme's reopen, after Steam's restore
 assert.equal(opens({ 'se-first-frame': '0', 'se-friends-reopened': '7' }), true); // another theme
 console.log('first frame in Steam passed');

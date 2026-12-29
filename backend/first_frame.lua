@@ -36,9 +36,10 @@ local COVER = "(()=>{try{let main=\\2.startsWith(`SP Desktop_`);"
     .. "}catch{}return\"\"})()"
 
 -- The session the theme has started in already (se-friends-reopened): a Reload UI. At Steam's own start the
--- theme decides, as a window left open at exit comes back
+-- theme decides, as a window left open at exit comes back: it calls this too, with the session noted, but only
+-- once Steam's restore has run (m_bRestoredPopupState)
 local RELOADED = [[(()=>{try{let s=new URLSearchParams(location.search).get("CLIENT_SESSION");]]
-    .. "return " .. ACTIVE .. [[&&!!s&&localStorage.getItem("se-friends-reopened")===s}catch{return!1}})()]]
+    .. "return " .. ACTIVE .. [[&&!!s&&localStorage.getItem("se-friends-reopened")===s&&!this.UIStore.m_bRestoredPopupState}catch{return!1}})()]]
 
 local friends = [[(ShowPopupFriendsListAtStartup\([\w$]+\)\{)]]
 
