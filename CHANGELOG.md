@@ -1,17 +1,35 @@
 <picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/releases/1.6-light.png"><img alt="Steam Enhanced Companion 1.6" src="assets/readme/releases/1.6.png" width="100%"></picture>
 
+<a name="v1-6-4"></a>
+
+## 1.6.4 · Dec 29, 2026
+
+> See-through windows with no blur, on any desktop, and a dark Friends window from its first frame.
+
+**Blurred Windows**
+- **Translucent**: a new material that shows what’s behind Steam’s windows as it is, with no blur. It works on Windows and on any Linux desktop, GNOME too, where an extension of your own may add the blur.
+
+**Themed Startup**
+- **The Friends window** is dark from its first frame, as the main and sign-in windows are.
+- **Reload UI** no longer opens the Friends window by itself. One left open when Steam closed still comes back at the next start.
+- **Another theme** no longer needs a Steam restart to get its own first frame back: the second start or Reload UI after the switch has it.
+
+**Needs Steam Enhanced 1.10.8 or later** for Translucent. With an older version everything else works as before.
+
+## Earlier Releases
+
 <a name="v1-6-3"></a>
 
-## 1.6.3 · Dec 27, 2026
-
-> Guides and discussions moved into the theme.
+<details>
+<summary><b>1.6.3</b> · Dec 27, 2026 · Guides and discussions moved into the theme.</summary>
+<br>
 
 **Guides and Discussions**
 - **Read by the theme itself** since Steam Enhanced 1.10.5, so the companion no longer fetches them.
 
 **Needs Steam Enhanced 1.10.5 or later** for guides and discussions in the overlay’s cards. With an older version they open in Steam’s own windows and everything else works as before.
 
-## Earlier Releases
+</details>
 
 <a name="v1-6-2"></a>
 
