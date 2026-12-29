@@ -108,6 +108,11 @@ assert(blurred() == "")
 closing = 5 -- closes between the search and the ask
 assert(SetBlurUntitled(true, "acrylic") == 1 and blurred() == "7")
 
+-- Translucent on KDE: found, and KWin's blur taken off
+fresh()
+assert(SetBlur("Steam", true, "acrylic") == 1 and blurred() == "3")
+assert(SetBlur("Steam", true, "translucent") == 1 and blurred() == "")
+
 -- Another desktop, or KWin's Blur effect off
 fresh()
 kwin, manager = false, "KWin"
@@ -116,6 +121,11 @@ assert(Version() == "")
 manager = "Hyprland :D"
 assert(Version() == "1" and SetBlur("Steam", true, "acrylic") == 1 and SetBlur("Settings", true, "acrylic") == 0)
 assert(SetBlur("Steam", false, "") == 1 and blurred() == "")
+manager = "GNOME Shell"
+assert(Version() == "" and SetBlur("Steam", true, "acrylic") == 0)
+-- Translucent needs no blur: the windows are counted on any desktop, by the same rules
+assert(CanSeeThrough() == true and SetBlur("Steam", true, "translucent") == 1 and SetBlur("Settings", true, "translucent") == 0)
+assert(SetBlurUntitled(true, "translucent") == 2 and SetBlurSized(540, 780, true, "translucent") == 1 and blurred() == "")
 manager = nil
 assert(Version() == "" and SetBlur("Steam", true, "acrylic") == 0 and blurred() == "")
 collectgarbage() collectgarbage()
@@ -127,4 +137,5 @@ ffi.cdef = function() end -- its types are declared once a process
 ffi.load = function() error("libxcb.so.1: cannot open shared object file") end
 require("window_blur").clear_all()
 assert(Version() == "" and SetBlur("Steam", true, "acrylic") == 0)
+assert(CanSeeThrough() == false and SetBlur("Steam", true, "translucent") == 0)
 print("Linux blur checks passed")

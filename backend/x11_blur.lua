@@ -1,10 +1,13 @@
 --[[
 The blur on Linux, for window_blur.lua. Steam's windows are X11's, through XWayland on Wayland. Two desktops blur
-them, and on any other they stay solid:
+them, and on any other they stay solid unless Translucent is the material:
 - KDE Plasma: a window asks KWin for it with a property. KWin says it can by putting the same property on the
   root window, and takes it off with its Blur effect.
 - Hyprland blurs every see-through window itself: nothing to ask for, the windows are only counted. It is known
   by its window manager's name. Whether its own blur setting is on can't be read from here.
+
+Translucent asks for no blur, on any desktop: the windows are counted, and KWin's property taken off. What blurs them
+then, if anything, is the user's own (GNOME's Blur my Shell), and can't be told from here.
 
 Only a window with an alpha channel can show what's behind it: any other is left out of the count. Steam's all
 have one, even drawn solid: the theme knows which it made see-through (client/shared/window-blur.js). Through libxcb, not Xlib: Xlib ends the process on a window closed meanwhile.
@@ -103,10 +106,10 @@ local function is_hyprland(x, root)
     return name ~= nil and name:find(HYPRLAND) ~= nil
 end
 
--- Runs fn(connection, root, blur atom) where the desktop blurs, else returns `otherwise`; the atom is nil where
--- there's nothing to ask for. A connection a call: a property stays when its writer goes, and KWin or its
--- effect can come and go
-local function with_blur(otherwise, fn)
+-- Runs fn(connection, root, blur atom) where the desktop blurs, or on any with `any_desktop`, else returns `otherwise`;
+-- the atom is nil where there's nothing to ask for. A connection a call: a property stays when its writer goes, and
+-- KWin or its effect can come and go
+local function with_blur(otherwise, any_desktop, fn)
     if not loaded then return otherwise end
     local x = xcb.xcb_connect(nil, nil)
     local ok, result = true, otherwise
@@ -114,8 +117,8 @@ local function with_blur(otherwise, fn)
         ok, result = pcall(function()
             local root = xcb.xcb_setup_roots_iterator(xcb.xcb_get_setup(x)).data.root
             local blur = atom(x, BLUR)
-            if blur ~= 0 and property(x, root, blur) then return fn(x, root, blur) end
-            if is_hyprland(x, root) then return fn(x, root) end
+            if blur ~= 0 and (any_desktop or property(x, root, blur)) then return fn(x, root, blur) end
+            if any_desktop or is_hyprland(x, root) then return fn(x, root) end
             return otherwise
         end)
     end
@@ -126,13 +129,15 @@ end
 
 local M = {}
 
-function M.available()
-    return with_blur(false, function() return true end)
+-- Whether the desktop blurs or, with `any_desktop`, whether there is an X server at all
+function M.available(any_desktop)
+    return with_blur(false, any_desktop, function() return true end)
 end
 
 -- Blurs, or clears, every Steam window `match(title, width, height, visible)` takes; how many
-function M.each(match, on)
-    return with_blur(0, function(x, root, blur)
+function M.each(match, on, material)
+    local unblurred = on and material == "translucent"
+    return with_blur(0, unblurred, function(x, root, blur)
         local list, changed, net_name = {}, 0, atom(x, "_NET_WM_NAME")
         collect(x, root, 1, list)
         for _, window in ipairs(list) do
@@ -142,7 +147,7 @@ function M.each(match, on)
             if shape and state and (not on or shape.depth == ALPHA_DEPTH)
                 and match(title, shape.width, shape.height, state.map_state == VIEWABLE) then
                 -- One 0 is the whole window, at any size
-                local failed = blur and xcb.xcb_request_check(x, on
+                local failed = blur and xcb.xcb_request_check(x, on and not unblurred
                     and xcb.xcb_change_property_checked(x, 0, window, blur, CARDINAL, 32, 1, ffi.new("uint32_t[1]"))
                     or xcb.xcb_delete_property_checked(x, window, blur))
                 if not blur or failed == nil then changed = changed + 1 else ffi.C.free(failed) end

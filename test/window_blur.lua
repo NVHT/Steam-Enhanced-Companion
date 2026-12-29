@@ -42,7 +42,7 @@ local libraries = {
         DefWindowProcW = function() end,
         GetWindowLongPtrW = function(_, index) return window[index] end,
         SetWindowLongPtrW = function(_, index, value) window[index] = value end,
-        SetWindowCompositionAttribute = function(_, data) window.accent = data.data.state return 1 end,
+        SetWindowCompositionAttribute = function(_, data) window.accent, window.color, window.flags = data.data.state, data.data.color, data.data.flags return 1 end,
     },
     dwmapi = {
         DwmGetWindowAttribute = function(_, attribute, value) value[0] = window[attribute] return 0 end,
@@ -91,6 +91,19 @@ for _, case in ipairs({ { 22631, "mica" }, { 19045, "acrylic" } }) do
             assert(window[key] == value, ("build %d: %s is %s, not %s"):format(build, key, tostring(window[key]), tostring(value)))
         end
     end
+end
+
+-- Translucent: the clear accent alone, also from Mica, and the window's own settings back after
+for _, case in ipairs({ 22631, 19045 }) do
+    build, closed = case, false
+    fresh()
+    package.loaded.window_blur = nil
+    require("window_blur")
+    assert(SetBlur("Steam", true, "mica") == 1 and SetBlur("Steam", true, "translucent") == 1)
+    assert(window.accent == 2 and window.flags == 2 and window.color == 0 and window[BACKDROP] == 0 and window.frame == 0 and has(window[STYLE]))
+    assert(SetBlur("Steam", true, "mica") == 1 and window.accent == (case >= 22621 and 0 or 4))
+    assert(SetBlur("Steam", true, "translucent") == 1 and SetBlur("Steam", false, "") == 1)
+    assert(window.accent == 0 and window[CORNERS] == 3 and window[DARK] == 0 and window.frame == 1)
 end
 
 -- The chat's window has no title: found by its size on screen, give or take a rounded pixel

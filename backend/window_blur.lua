@@ -63,6 +63,10 @@ local BACKDROPS_BUILD = 22621 -- Windows 11 22H2: DWMWA_SYSTEMBACKDROP_TYPE
 -- DWMSBT_TRANSIENTWINDOW (Windows 11's own acrylic, its menus'), DWMSBT_MAINWINDOW
 local BACKDROPS = { acrylic = 3, mica = 2 }
 local NCACTIVATE = 0x86 -- WM_NCACTIVATE
+-- ACCENT_ENABLE_TRANSPARENTGRADIENT: with no colour, what's behind the window as it is. Without an accent
+-- Windows draws a see-through page over a solid ground
+local ACCENT_CLEAR = 2
+local USE_COLOUR = 2 -- its flag: without it Windows fills the window with a grey of its own. Acrylic takes its colour as it is
 -- AABBGGRR. Alpha 1, not 0: Windows 10 draws no acrylic at 0. The theme's page lays the tint
 local TINT = 0x01000000
 local STYLE = -16 -- GWL_STYLE
@@ -101,7 +105,9 @@ local function is_steams(hwnd, known)
 end
 
 local function set_accent(hwnd, state)
-    local accent = ffi.new("SEC_ACCENT", { state = state, color = state == ACCENT_OFF and 0 or TINT })
+    local accent = ffi.new("SEC_ACCENT", {
+        state = state, flags = state == ACCENT_CLEAR and USE_COLOUR or 0, color = state == ACCENT_ACRYLIC and TINT or 0,
+    })
     local data = ffi.new("SEC_COMPOSITION", { attribute = ACCENT_POLICY, data = accent, size = ffi.sizeof(accent) })
     return user32.SetWindowCompositionAttribute(hwnd, data) ~= 0
 end
@@ -190,9 +196,10 @@ local function blur(hwnd, material)
             sysmenu = has_sysmenu(hwnd),
         }
     local kind = BACKDROPS[material] or BACKDROPS.acrylic
-    if has_backdrops then set_accent(hwnd, ACCENT_OFF) end
-    if not set_backdrop(hwnd, kind) then
-        if not set_accent(hwnd, ACCENT_ACRYLIC) then return false end
+    local translucent = material == "translucent"
+    if has_backdrops and not translucent then set_accent(hwnd, ACCENT_OFF) end
+    if translucent or not set_backdrop(hwnd, kind) then
+        if not set_accent(hwnd, translucent and ACCENT_CLEAR or ACCENT_ACRYLIC) then return false end
         set_attribute(hwnd, BACKDROP, BACKDROP_AUTO)
         set_frame(hwnd, FRAME_NONE)
         set_sysmenu(hwnd, before.sysmenu)
@@ -275,8 +282,16 @@ function HasBackdrops()
 end
 
 ---@ffi
+--- Whether "translucent" works on a Linux desktop that may have no blur (Windows always has it, as Version)
+---@return boolean
+function CanSeeThrough()
+    require("theme")()
+    return x11 and x11.available(true) or false
+end
+
+---@ffi
 --- Blurs, or clears, every Steam window with this exact title; how many it changed. Material:
---- "acrylic" (also when left out) or "mica"
+--- "acrylic" (also when left out), "mica" or "translucent"
 ---@param title string
 ---@param on boolean
 ---@param material string
@@ -284,7 +299,7 @@ end
 function SetBlur(title, on, material)
     require("theme")()
     if type(title) ~= "string" or title == "" then return 0 end
-    if x11 then return x11.each(function(text) return text == title end, on) end
+    if x11 then return x11.each(function(text) return text == title end, on, material) end
     if not WINDOWS then return 0 end
     return each(function(_, text) return text == title end, on, material)
 end
@@ -298,7 +313,7 @@ end
 ---@return number
 function SetBlurUntitled(on, material)
     require("theme")()
-    if x11 then return x11.each(function(text) return text == "" end, on) end
+    if x11 then return x11.each(function(text) return text == "" end, on, material) end
     if not WINDOWS then return 0 end
     return each(is_untitled, on, material)
 end
@@ -317,7 +332,7 @@ function SetBlurSized(width, height, on, material)
     if x11 then
         return x11.each(function(text, w, h, visible)
             return text == "" and visible and math.abs(w - width) <= SIZE_SLACK and math.abs(h - height) <= SIZE_SLACK
-        end, on)
+        end, on, material)
     end
     if not WINDOWS then return 0 end
     local rect = ffi.new("SEC_RECT")

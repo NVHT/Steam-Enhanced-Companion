@@ -2,7 +2,7 @@
 Steam Enhanced Companion: what the theme can't do from a page. The theme calls the global functions
 these files define (---@ffi) through its plugin bridge (client/shared/plugin-rpc.js):
 - window_blur.lua: acrylic or Mica behind Steam's windows (SetBlur, SetBlurUntitled, SetBlurSized,
-  HasBackdrops, Version); on Linux KDE Plasma's and Hyprland's blur (x11_blur.lua)
+  HasBackdrops, CanSeeThrough, Version); on Linux KDE Plasma's and Hyprland's blur, or none (x11_blur.lua)
 - main_window.lua: Steam's main window made see-through on Linux, for that blur
 - steamhunters.lua: a game's achievement groups by base game and DLC (GetAchievementGroups)
 - artwork.lua: SteamGridDB's artwork, searched, downloaded and saved (search_artwork_games, list_artwork,
