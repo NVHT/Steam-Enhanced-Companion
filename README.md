@@ -91,6 +91,18 @@ The theme works without the companion. Only these parts change:
 2. Put it in Millennium’s plugin folder: `Steam/millennium/plugins/` on Windows, `~/.local/share/millennium/plugins/` on Linux.
 3. Turn on **Steam Enhanced Companion** in Millennium’s plugin list and restart Steam.
 
+<a name="updates"></a>
+
+## Update
+
+The companion looks for a new version once a day while Steam Enhanced is active. It downloads nothing until you ask.
+
+1. Open **Updates** in Millennium’s settings and select **Check for Updates**.
+2. Select **Download** beside Steam Enhanced Companion.
+3. Select **Reload**, or **Restart Steam** if it asks for that instead.
+
+Before it installs a version, the companion checks the file’s size, its SHA-256 and the publisher’s signature. To stop the daily check, turn off Millennium’s own check for plugin and theme updates. **Check for Updates** still works.
+
 <a name="artwork"></a>
 
 ## Set Up the Artwork Browser
@@ -126,6 +138,7 @@ The companion never sends your Steam sign-in. Each feature contacts only the sit
 | **Achievement Groups** | [Steam Hunters](https://steamhunters.com/) | The game’s app ID |
 | **Blurred Windows** | Nothing | Nothing. It only talks to your desktop. |
 | **Checkout in Your Theme** | Nothing | Nothing. It writes your theme settings to a stylesheet on this PC and never reads the checkout page. |
+| **Updates** | [GitHub](https://github.com/NVHT/Steam-Enhanced-Companion/releases) | A request for the latest release, and for its files when you select **Download**. Nothing about you or your account. |
 | **Themed Startup** | Nothing | Nothing. It swaps two of Steam’s splash pictures on this PC and keeps the originals. |
 
 Your SteamGridDB key stays in Steam’s local browser storage on this PC, separately for each Steam account. To forget it, select **API Key → Remove** in the Artwork Browser.
@@ -191,6 +204,24 @@ Toasts stay solid on Linux.
 </details>
 
 <details>
+<summary><b>Why can’t I download an update from Millennium’s settings?</b></summary>
+<br>
+
+**Open in Browser** shows instead of **Download** when the installed version has no updater, or when the new release has no signature the companion can check. Download the `.star` from the [latest release](https://github.com/NVHT/Steam-Enhanced-Companion/releases/latest), replace the old file and restart Steam.
+
+If **Update Failed** shows, the version you have keeps running. Select **Try Again**. On Linux, the signature check needs OpenSSL 3 or 1.1.
+
+</details>
+
+<details>
+<summary><b>How do I go back to the version before an update?</b></summary>
+<br>
+
+The companion keeps the version it replaced as `steam-enhanced-companion.star.previous` in Millennium’s plugin folder. Close Steam, delete `steam-enhanced-companion.star` and remove `.previous` from the other file’s name.
+
+</details>
+
+<details>
 <summary><b>Why does checkout still show my old colours?</b></summary>
 <br>
 
@@ -218,7 +249,7 @@ Turn the plugin off before you delete it, so it can put Steam’s own splash bac
 
 ## Build
 
-[Starlight](https://www.npmjs.com/package/@steambrew/starlight), Millennium’s compiler, packs the plugin into one `.star` file. You need Node.js and [LuaJIT](https://luajit.org), which runs the tests first:
+[Starlight](https://www.npmjs.com/package/@steambrew/starlight), Millennium’s compiler, packs the plugin into one `.star` file. Install Node.js, then run the following commands from the plugin folder.
 
 ```sh
 npm install
@@ -228,38 +259,32 @@ npm run build
 The build installs the `.star` into the Millennium it finds and restarts the running plugin. `npm run dev` rebuilds on every change.
 
 <details>
-<summary><b>Source and Tests</b></summary>
+<summary><b>Source</b></summary>
 <br>
 
-The backend is Lua. Each feature’s file defines the global functions the theme calls, marked `---@ffi`. Settings are in `millennium.toml`. `npm install` also writes the Lua editor types that `.luarc.json` reads.
+Millennium loads `backend/main.lua` and the Lua modules under `backend/` listed by `millennium.toml`. The theme calls global functions marked `---@ffi`. Use dotted module names such as `require("artwork.downloads")` for files in subfolders. `npm install` writes the Lua editor types that `.luarc.json` reads.
 
 | File | What It Does |
 | --- | --- |
-| `backend/main.lua` | Loads the plugin, and clears the blur and the checkout settings when it unloads |
-| `backend/settings.lua` | Reads Millennium’s own settings, on Windows and Linux |
-| `backend/theme.lua` | Registers the active Steam Enhanced window and checks Millennium’s theme and script settings |
-| `backend/artwork.lua` | Searches SteamGridDB, lists and downloads artwork, and saves files in the account’s grid folder |
-| `backend/window_blur.lua` | `SetBlur`, `SetBlurUntitled` (menus), `SetBlurSized` (the chat over a web page), `KeepActive` (no flash as a menu opens), `HasBackdrops`, `CanSeeThrough`, `Version` |
-| `backend/x11_blur.lua` | The blur on Linux, for KDE Plasma and Hyprland, and see-through windows on any desktop |
-| `backend/main_window.lua` | Makes Steam’s main window see-through on Linux |
-| `backend/first_frame.lua` | The main, sign-in and Friends windows’ colour before the theme loads, and no Friends window opening by itself on a reload |
-| `backend/splash.lua`, `backend/splash_art.lua` | Steam’s splash in the theme’s look, swapped in and put back |
-| `backend/steamhunters.lua` | `GetAchievementGroups` |
-| `backend/checkout.lua` | `SetCheckout`: the theme’s settings on Steam’s checkout |
-| `backend/web.lua` | The web request and address encoding the files above share |
-
-`npm test` runs every test with LuaJIT, without Steam or network access:
-
-| Command | What It Checks |
-| --- | --- |
-| `luajit test/first_frame.lua` | The first frame’s colour starts from the active theme, and its code can’t break Steam’s |
-| `luajit test/main_window.lua` | The main window is made see-through on Linux alone, and only for Steam Enhanced |
-| `luajit test/splash.lua` | Splash files are themed, backed up and put back |
-| `luajit test/theme.lua` | Theme activation, web answers, artwork requests, downloads, local saves, recovery after a failed write and the checkout settings |
-| `luajit test/window_blur.lua` | A blurred or see-through window gets its own settings back, a window closing meanwhile doesn’t stop the blur, and one that opens a menu keeps its blur |
-| `luajit test/x11_blur.lua` | The blur and Translucent on Linux, against a stand-in X server |
-
-`node test/first_frame.mjs` isn’t part of `npm test`: it runs the first frame’s changes on the code of the Steam installed around the plugin’s folder.
+| `backend/main.lua` | Registers the theme window, combines startup patches and runs plugin load and unload hooks |
+| `backend/core/settings.lua`, `backend/core/theme.lua` | Read Millennium’s settings and check which theme and window are active |
+| `backend/core/replace.lua` | Verifies a temporary copy before replacing artwork or splash files |
+| `backend/core/web.lua` | Encodes URLs and sets the timeout for API requests |
+| `backend/artwork/catalog.lua` | Searches SteamGridDB and filters artwork by slot, format and tags |
+| `backend/artwork/downloads.lua` | Downloads pictures in one request or in parts and clears temporary files |
+| `backend/artwork/storage.lua` | Validates pictures and saves them in the account’s grid folder |
+| `backend/blur/api.lua` | Handles the theme’s blur calls and selects the desktop implementation |
+| `backend/blur/windows.lua` | Applies Acrylic, Mica and Translucent on Windows and restores each window’s settings |
+| `backend/blur/x11.lua` | Handles KDE Plasma and Hyprland blur and see-through windows on Linux |
+| `backend/startup/first_frame.lua` | Colours windows before the theme loads and prevents Friends opening on its own during a reload |
+| `backend/startup/main_window.lua` | Makes Steam’s main window see-through on Linux |
+| `backend/startup/splash.lua`, `backend/startup/splash_art.lua` | Apply the themed splash and restore Steam’s originals |
+| `backend/updates/api.lua` | `CheckCompanionUpdate` and `InstallCompanionUpdate`, and the daily check |
+| `backend/updates/release.lua` | Reads the latest GitHub release, downloads its package and checks it |
+| `backend/updates/install.lua` | Backs up the installed package and replaces it with the checked one |
+| `backend/updates/crypto.lua`, `backend/updates/publisher.lua` | SHA-256 and signature checks on Windows and Linux, and the publisher’s public key |
+| `backend/web/checkout.lua` | Writes the theme’s checkout settings for `SetCheckout` |
+| `backend/web/steamhunters.lua` | Fetches achievement groups for `GetAchievementGroups` |
 
 </details>
 
