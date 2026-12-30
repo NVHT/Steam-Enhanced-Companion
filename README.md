@@ -149,27 +149,15 @@ Your SteamGridDB key stays in Steam’s local browser storage on this PC, separa
 <summary><b>Why did nothing change after I turned it on?</b></summary>
 <br>
 
-The companion answers only while Steam Enhanced is the active theme and its JavaScript is on.
-
-1. Check both in Millennium’s settings.
-2. Press <kbd>Ctrl</kbd>+<kbd>R</kbd> to reload the interface.
-3. Turn on [Blurred Windows and Achievement Groups](#features) in **Theme Settings**. Both start off.
+Steam Enhanced must be the active theme, with its JavaScript on in Millennium’s settings. Then press <kbd>Ctrl</kbd>+<kbd>R</kbd>. Blurred Windows and Achievement Groups start off: turn them on in **Theme Settings**.
 
 </details>
 
 <details>
-<summary><b>Why did the blur go away?</b></summary>
+<summary><b>Why did the blur or my checkout colours go away?</b></summary>
 <br>
 
-The blur goes whenever the plugin restarts, such as after an update or when you turn it off and on. Checkout loses your theme settings the same way. Press <kbd>Ctrl</kbd>+<kbd>R</kbd> to bring both back.
-
-</details>
-
-<details>
-<summary><b>Why does a window flash grey when I open a menu?</b></summary>
-<br>
-
-A menu takes the focus, and Windows fades the blur of the window behind it. Companion 1.6.5 with Steam Enhanced 1.10.9 stops that. Update both, then restart Steam.
+Both go when the plugin restarts. Press <kbd>Ctrl</kbd>+<kbd>R</kbd> to bring them back. A checkout page that is already open needs a reload to show new settings.
 
 </details>
 
@@ -177,7 +165,7 @@ A menu takes the focus, and Windows fades the blur of the window behind it. Comp
 <summary><b>Why do Acrylic and Mica look the same?</b></summary>
 <br>
 
-Windows’ own materials, and the rounded corners that come with them, need Windows 11 22H2 or later. On older versions every window gets the classic acrylic, whichever material you pick.
+Before Windows 11 22H2, every window gets the classic acrylic, whichever material you pick.
 
 </details>
 
@@ -185,7 +173,7 @@ Windows’ own materials, and the rounded corners that come with them, need Wind
 <summary><b>Why is text hard to read with Translucent?</b></summary>
 <br>
 
-Nothing blurs or dims your desktop behind the window. Pick a stronger **Tint** under **Material**: Light is the default, and None leaves the window fully clear.
+Nothing blurs your desktop behind the window. Pick a stronger **Tint** under **Material**.
 
 </details>
 
@@ -193,47 +181,23 @@ Nothing blurs or dims your desktop behind the window. Pick a stronger **Tint** u
 <summary><b>Why is there no blur on Linux?</b></summary>
 <br>
 
-Only KDE Plasma and Hyprland can blur Steam’s windows for Acrylic. On other desktops, such as GNOME, pick **Translucent** under **Material**: windows turn see-through, and an extension such as Blur my Shell may be able to blur what’s behind them.
-
-1. On KDE Plasma or Hyprland, turn on the blur effect in your desktop’s own settings. On Hyprland, windows turn see-through without it.
-2. Turn on GPU accelerated rendering in web views in Steam’s settings. Steam can’t draw see-through windows without it.
-3. Restart Steam after you change **Window Backdrop** or **Blurred Windows** for the main window.
-
-Toasts stay solid on Linux.
+Only KDE Plasma and Hyprland can blur Steam’s windows. Turn on the blur effect in your desktop’s settings and GPU accelerated rendering in web views in Steam’s, then restart Steam. On other desktops, pick **Translucent** under **Material**. Toasts stay solid.
 
 </details>
 
 <details>
-<summary><b>Why can’t I download an update from Millennium’s settings?</b></summary>
+<summary><b>Why can’t I update from Millennium’s settings?</b></summary>
 <br>
 
-**Open in Browser** shows instead of **Download** when the installed version has no updater, or when the new release has no signature the companion can check. Download the `.star` from the [latest release](https://github.com/NVHT/Steam-Enhanced-Companion/releases/latest), replace the old file and restart Steam.
-
-If **Update Failed** shows, the version you have keeps running. Select **Try Again**. On Linux, the signature check needs OpenSSL 3 or 1.1.
+If **Open in Browser** shows, get the `.star` from the [latest release](https://github.com/NVHT/Steam-Enhanced-Companion/releases/latest), replace the old file and restart Steam. If **Update Failed** shows, your version keeps running: select **Try Again**. On Linux, updates need OpenSSL 3 or 1.1.
 
 </details>
 
 <details>
-<summary><b>How do I go back to the version before an update?</b></summary>
+<summary><b>How do I go back a version?</b></summary>
 <br>
 
-The companion keeps the version it replaced as `steam-enhanced-companion.star.previous` in Millennium’s plugin folder. Close Steam, delete `steam-enhanced-companion.star` and remove `.previous` from the other file’s name.
-
-</details>
-
-<details>
-<summary><b>Why does checkout still show my old colours?</b></summary>
-<br>
-
-An open checkout page keeps the settings it loaded with. Reload it to see your changes.
-
-</details>
-
-<details>
-<summary><b>Why is my old artwork still loading from SteamGridDB?</b></summary>
-<br>
-
-Steam Enhanced saves previously linked icons and WebP files on your PC when it starts. If a download fails, it keeps the link and tries again on a later launch. You can also pick the image again and select **Apply** while online.
+Close Steam, delete `steam-enhanced-companion.star` from Millennium’s plugin folder and remove `.previous` from the name of the file beside it.
 
 </details>
 
@@ -241,9 +205,7 @@ Steam Enhanced saves previously linked icons and WebP files on your PC when it s
 <summary><b>What happens if I remove it?</b></summary>
 <br>
 
-Windows lose their blur, checkout goes back to the default look and the theme goes back to what it does [without the companion](#features). Artwork you’ve saved stays on disk.
-
-Turn the plugin off before you delete it, so it can put Steam’s own splash back. If you delete it first, the themed splash stays until Steam updates those files.
+The theme goes back to what it does [without the companion](#features), and saved artwork stays. Turn the plugin off before you delete it, or the themed splash stays until Steam updates those files.
 
 </details>
 
