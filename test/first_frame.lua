@@ -34,6 +34,8 @@ for style in list[1].transforms[1].replace:gmatch('return"(<style>.-</style>)"')
     assert(not style:find('["`\\$]'))
 end
 assert(styles == 2)
+-- \1if is a group named "1if" to Millennium, not group 1: empty, and the file's syntax breaks
+for _, patch in ipairs(list) do assert(not patch.transforms[1].replace:find("\\%d[%w_]")) end
 if arg[1] == "print" then
     for _, patch in ipairs(list) do
         io.write(patch.find, "\0", patch.transforms[1].match, "\0", patch.transforms[1].replace, "\0")

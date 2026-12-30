@@ -57,6 +57,7 @@ return {
     {
         file = [[chunk~[0-9a-f]+\.js$]],
         find = friends,
-        transforms = { { match = friends, replace = [[\1if(]] .. RELOADED .. ")return;" } },
+        -- The space: Millennium reads \1if as a group of that name, which is empty
+        transforms = { { match = friends, replace = [[\1 if(]] .. RELOADED .. ")return;" } },
     },
 }
