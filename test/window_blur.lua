@@ -17,6 +17,7 @@ package.loaded.bit = {
 local STYLE, CORNERS, DARK, BACKDROP = -16, 33, 20, 38
 local build, window, closed = 22631, nil, false
 local title, visible, awareness = "Steam", true, "as it was"
+local marked, ticks, loses, period = 0, 0, 0, 0
 local function fresh()
     window = { [STYLE] = SYSMENU + 5, [CORNERS] = 3, [DARK] = 0, [BACKDROP] = 0, accent = 0, frame = 1 }
 end
@@ -39,7 +40,8 @@ local libraries = {
         GetClientRect = function(_, rect) rect.right, rect.bottom = 540, 780 return 1 end,
         SetThreadDpiAwarenessContext = function(context) local before = awareness awareness = context return before end,
         SetWindowPos = function() end,
-        DefWindowProcW = function() end,
+        DefWindowProcW = function() marked = marked + 1 end,
+        GetWindowInfo = function(_, info) info.status = ticks < loses and 1 or 0 return 1 end,
         GetWindowLongPtrW = function(_, index) return window[index] end,
         SetWindowLongPtrW = function(_, index, value) window[index] = value end,
         SetWindowCompositionAttribute = function(_, data) window.accent, window.color, window.flags = data.data.state, data.data.color, data.data.flags return 1 end,
@@ -53,7 +55,10 @@ local libraries = {
         end,
         DwmExtendFrameIntoClientArea = function(_, margins) window.frame = margins[0] end,
     },
+    winmm = { timeBeginPeriod = function() period = period + 1 end, timeEndPeriod = function() period = period - 1 end },
     kernel32 = {
+        Sleep = function(ms) ticks = ticks + ms end,
+        GetTickCount64 = function() return ticks end,
         OpenProcess = function() return 1 end,
         CloseHandle = function() end,
         QueryFullProcessImageNameW = function(_, _, name) name.value = "C:\\Steam\\steamwebhelper.exe" return 1 end,
@@ -117,4 +122,20 @@ visible = true
 assert(SetBlurSized(540, 780, false, "") == 1 and window.accent == 0)
 title = "Steam"
 assert(SetBlurSized(540, 780, true, "mica") == 0 and awareness == "as it was")
+
+-- A menu takes the focus: the window is marked active again once, as soon as it loses the mark. The wait ends by itself
+build, closed = 22631, false
+fresh()
+package.loaded.window_blur = nil
+require("window_blur")
+assert(KeepActive("Steam") == false and ticks == 0) -- not blurred
+assert(SetBlur("Steam", true, "acrylic") == 1)
+marked, loses = 0, 30
+assert(KeepActive("Steam") == true and ticks == 30 and marked == 1)
+ticks, loses, marked = 0, math.huge, 0
+assert(KeepActive("Steam") == false and ticks == 400 and marked == 0)
+visible, ticks = false, 0
+assert(KeepActive("Steam") == false and KeepActive("Other") == false and KeepActive(nil) == false and ticks == 0)
+visible = true
+assert(period == 0)
 print("Window blur checks passed")

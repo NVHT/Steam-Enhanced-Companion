@@ -15,7 +15,7 @@ local SIZE_SLACK = 3 -- px: the page rounds its size to CSS pixels
 local HELPER = "steamwebhelper.exe"
 local STEAM_CLASS = "SDL_app" -- Steam's own windows; CEF's helpers have other classes
 
-local user32, dwmapi, kernel32, ntdll
+local user32, dwmapi, kernel32, ntdll, winmm
 if WINDOWS then
     ffi.cdef [[
         typedef struct { int state; int flags; uint32_t color; int animation; } SEC_ACCENT;
@@ -45,8 +45,15 @@ if WINDOWS then
         void* SetThreadDpiAwarenessContext(void* context);
         typedef struct { uint32_t size, major, minor, build, platform; wchar_t service_pack[128]; } SEC_OS_VERSION;
         int32_t RtlGetVersion(SEC_OS_VERSION* info);
+        typedef struct { uint32_t size; SEC_RECT window, client; uint32_t style, ex_style, status, border_x, border_y; uint16_t atom, version; } SEC_WINDOW_INFO;
+        int GetWindowInfo(void* hwnd, SEC_WINDOW_INFO* info);
+        void Sleep(uint32_t ms);
+        uint64_t GetTickCount64();
+        uint32_t timeBeginPeriod(uint32_t ms);
+        uint32_t timeEndPeriod(uint32_t ms);
     ]]
     user32, dwmapi, kernel32, ntdll = ffi.load("user32"), ffi.load("dwmapi"), ffi.load("kernel32"), ffi.load("ntdll")
+    winmm = ffi.load("winmm")
 end
 
 local UTF8 = 65001
@@ -63,6 +70,7 @@ local BACKDROPS_BUILD = 22621 -- Windows 11 22H2: DWMWA_SYSTEMBACKDROP_TYPE
 -- DWMSBT_TRANSIENTWINDOW (Windows 11's own acrylic, its menus'), DWMSBT_MAINWINDOW
 local BACKDROPS = { acrylic = 3, mica = 2 }
 local NCACTIVATE = 0x86 -- WM_NCACTIVATE
+local KEEP_MS = 400 -- how long KeepActive waits for a menu to take the focus: the plugin's other calls wait too
 -- ACCENT_ENABLE_TRANSPARENTGRADIENT: with no colour, what's behind the window as it is. Without an accent
 -- Windows draws a see-through page over a solid ground
 local ACCENT_CLEAR = 2
@@ -346,6 +354,36 @@ function SetBlurSized(width, height, on, material)
     end, on, material)
     user32.SetThreadDpiAwarenessContext(before)
     return changed
+end
+
+---@ffi
+--- For a blurred window about to open a menu, which takes its focus and so its active mark: Windows then
+--- fades its backdrop to flat grey until the theme asks again, a flash. Marks it active again within a
+--- millisecond or two of losing the mark; whether it was lost before KEEP_MS ran out
+---@param title string
+---@return boolean
+function KeepActive(title)
+    require("theme")()
+    if not has_backdrops or type(title) ~= "string" or title == "" then return false end
+    local text, target = ffi.new("wchar_t[512]"), nil
+    -- On screen: each Reload UI leaves the old main window hidden, its title the same
+    for _, entry in pairs(blurred) do
+        local hwnd = entry.hwnd
+        if user32.IsWindowVisible(hwnd) ~= 0 and user32.GetWindowTextW(hwnd, text, 512) > 0 and utf8(text) == title then
+            target = hwnd
+        end
+    end
+    if not target then return false end
+    local info = ffi.new("SEC_WINDOW_INFO")
+    info.size = ffi.sizeof(info)
+    local ends, lost = tonumber(kernel32.GetTickCount64()) + KEEP_MS, false
+    winmm.timeBeginPeriod(1) -- else Sleep(1) can take 15 ms
+    while not lost and user32.GetWindowInfo(target, info) ~= 0 and tonumber(kernel32.GetTickCount64()) < ends do
+        lost = info.status == 0
+        if lost then mark_active(target) else kernel32.Sleep(1) end
+    end
+    winmm.timeEndPeriod(1)
+    return lost
 end
 
 -- Every window still blurred put back, as the plugin unloads

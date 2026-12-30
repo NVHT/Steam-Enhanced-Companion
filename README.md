@@ -231,7 +231,7 @@ The backend is Lua. Each feature’s file defines the global functions the theme
 | `backend/settings.lua` | Reads Millennium’s own settings, on Windows and Linux |
 | `backend/theme.lua` | Registers the active Steam Enhanced window and checks Millennium’s theme and script settings |
 | `backend/artwork.lua` | Searches SteamGridDB, lists and downloads artwork, and saves files in the account’s grid folder |
-| `backend/window_blur.lua` | `SetBlur`, `SetBlurUntitled` (menus), `SetBlurSized` (the chat over a web page), `HasBackdrops`, `CanSeeThrough`, `Version` |
+| `backend/window_blur.lua` | `SetBlur`, `SetBlurUntitled` (menus), `SetBlurSized` (the chat over a web page), `KeepActive` (no flash as a menu opens), `HasBackdrops`, `CanSeeThrough`, `Version` |
 | `backend/x11_blur.lua` | The blur on Linux, for KDE Plasma and Hyprland, and see-through windows on any desktop |
 | `backend/main_window.lua` | Makes Steam’s main window see-through on Linux |
 | `backend/first_frame.lua` | The main, sign-in and Friends windows’ colour before the theme loads, and no Friends window opening by itself on a reload |
