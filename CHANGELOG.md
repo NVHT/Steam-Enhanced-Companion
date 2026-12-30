@@ -1,10 +1,25 @@
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/releases/1.6-light.png"><img alt="Steam Enhanced Companion 1.6" src="assets/readme/releases/1.6.png" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/releases/1.7-light.png"><img alt="Steam Enhanced Companion 1.7" src="assets/readme/releases/1.7.png" width="100%"></picture>
+
+<a name="v1-7-0"></a>
+
+## 1.7.0 · Dec 29, 2026
+
+> The companion updates from Millennium’s settings.
+
+**Updates**
+- **Check for Updates**: **Updates** in Millennium’s settings lists the companion too. It looks for a new version once a day, and downloads one only when you select **Download**.
+- **Checked first**: a new version is installed only if its size, SHA-256 and publisher’s signature match. The one it replaces stays beside it as a backup.
+- **Your choice**: turn off Millennium’s check for plugin and theme updates and the daily check stops too.
+
+**Needs Steam Enhanced 1.10.10 or later** to update from Millennium’s settings. With an older version everything else works as before. Install this version by hand: updates start with the one after it.
+
+## Earlier Releases
 
 <a name="v1-6-5"></a>
 
-## 1.6.5 · Dec 29, 2026
-
-> No more flash behind a menu, and a repaired Reload UI.
+<details>
+<summary><b>1.6.5</b> · Dec 29, 2026 · No more flash behind a menu, and a repaired Reload UI.</summary>
+<br>
 
 **Blurred Windows**
 - **A blurred window** keeps its blur as a menu opens from it, on Windows 11. It flashed grey for a moment.
@@ -14,7 +29,7 @@
 
 **Needs Steam Enhanced 1.10.9 or later** for menus without the flash. With an older version everything else works as before.
 
-## Earlier Releases
+</details>
 
 <a name="v1-6-4"></a>
 
