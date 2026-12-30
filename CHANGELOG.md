@@ -1,10 +1,26 @@
 <picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/releases/1.6-light.png"><img alt="Steam Enhanced Companion 1.6" src="assets/readme/releases/1.6.png" width="100%"></picture>
 
+<a name="v1-6-5"></a>
+
+## 1.6.5 · Dec 29, 2026
+
+> No more flash behind a menu, and a repaired Reload UI.
+
+**Blurred Windows**
+- **A blurred window** keeps its blur as a menu opens from it, on Windows 11. It flashed grey for a moment.
+
+**Themed Startup**
+- **Reload UI**: the change that keeps the Friends window from opening by itself could break one of Steam’s own files. It no longer does.
+
+**Needs Steam Enhanced 1.10.9 or later** for menus without the flash. With an older version everything else works as before.
+
+## Earlier Releases
+
 <a name="v1-6-4"></a>
 
-## 1.6.4 · Dec 29, 2026
-
-> See-through windows with no blur, on any desktop, and a dark Friends window from its first frame.
+<details>
+<summary><b>1.6.4</b> · Dec 29, 2026 · See-through windows with no blur, on any desktop, and a dark Friends window from its first frame.</summary>
+<br>
 
 **Blurred Windows**
 - **Translucent**: a new material that shows what’s behind Steam’s windows as it is, with no blur. It works on Windows and on any Linux desktop, GNOME too, where an extension of your own may add the blur.
@@ -16,7 +32,7 @@
 
 **Needs Steam Enhanced 1.10.8 or later** for Translucent. With an older version everything else works as before.
 
-## Earlier Releases
+</details>
 
 <a name="v1-6-3"></a>
 

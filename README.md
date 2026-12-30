@@ -156,7 +156,7 @@ The blur goes whenever the plugin restarts, such as after an update or when you 
 <summary><b>Why does a window flash grey when I open a menu?</b></summary>
 <br>
 
-A menu takes the focus, and Windows fades the blur of the window behind it. The companion stops that from the version after 1.6.4, together with an up-to-date Steam Enhanced. Update both, then restart Steam.
+A menu takes the focus, and Windows fades the blur of the window behind it. Companion 1.6.5 with Steam Enhanced 1.10.9 stops that. Update both, then restart Steam.
 
 </details>
 
