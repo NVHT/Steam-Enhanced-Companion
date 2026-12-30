@@ -1,9 +1,10 @@
 local active_theme = require("core.theme").active
 local fs, utils = require("fs"), require("utils")
 
--- Older themes request whole images. Leave room for base64 in Millennium's 16 MiB replies.
 local in_one_go = 16 * 1024 * 1024
-local in_one_message = 11 * 1024 * 1024
+-- Millennium refuses a packed reply over 8 MiB: base64 makes this 7 MiB, with room for the packing.
+-- Multiple of three so the base64 of a picture's parts joins without padding.
+local in_one_message = 5 * 1024 * 1024 - 2
 
 local folder = require("millennium").steam_path() .. "/millennium/"
 
@@ -34,14 +35,14 @@ local function get(url, limit, headers)
 end
 
 local gathered = {} -- URL -> { path, size, whole }
-local PART = 1024 * 1024 - 1 -- Multiple of three so base64 chunks join without padding.
+local PART = in_one_message -- Each part opens a connection, so large ones are faster.
 
 local function drop(url)
     if gathered[url] then fs.remove(gathered[url].path) end
     gathered[url] = nil
 end
 
--- Short requests let Millennium answer other calls between parts. Return the next offset
+-- Separate requests let Millennium answer other calls between parts. Return the next offset
 -- (zero when complete), a colon and optionally the base64 chunk. Save and drop use the URL.
 ---@ffi
 ---@param url string

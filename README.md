@@ -122,9 +122,9 @@ To undo applied artwork later, open the browser again and select **Use Steam Dis
 | --- | --- | --- |
 | **PNG or JPEG covers, heroes and logos** | Steam’s custom artwork. If Steam can’t confirm the change, the companion writes the file itself. | None, or 8 MiB for your own |
 | **Icons** | A PNG copy for Steam Enhanced, such as `730_se_icon.png` | None, or 8 MiB for your own |
-| **WebP pictures** | A copy for Steam Enhanced with every frame, such as `730_se_hero.webp` | None, or 8 MiB for your own |
+| **WebP pictures** | Steam’s custom artwork, with every frame. A still one of your own is saved as a PNG. | None, or 8 MiB for your own |
 
-The companion writes to `Steam/userdata/<account ID>/config/grid/`. The `_se_` names keep the theme’s copies apart from Steam’s artwork.
+The companion writes to `Steam/userdata/<account ID>/config/grid/`. The `_se_` in an icon’s name keeps the theme’s copy apart from Steam’s artwork.
 
 </details>
 
