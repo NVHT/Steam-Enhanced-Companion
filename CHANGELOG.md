@@ -13,6 +13,12 @@ Works best with **Steam Enhanced 1.11.0 or later**, which shows an animated pict
 
 ## Earlier Releases
 
+<details>
+<summary><b>1.7 · Updates in Place</b> · Dec 29, 2026 · 1 version</summary>
+<br>
+
+> The companion updates from Millennium’s settings
+
 <a name="v1-7-0"></a>
 
 <details>
@@ -27,6 +33,14 @@ Works best with **Steam Enhanced 1.11.0 or later**, which shows an animated pict
 **Needs Steam Enhanced 1.10.10 or later** to update from Millennium’s settings. With an older version everything else works as before. Install this version by hand: updates start with the one after it.
 
 </details>
+
+</details>
+
+<details>
+<summary><b>1.6 · Themed Startup</b> · Dec 26 – 29, 2026 · 6 versions</summary>
+<br>
+
+> Steam starts in the theme’s look, with blurred windows on Linux and see-through ones on any desktop
 
 <a name="v1-6-5"></a>
 
@@ -122,6 +136,14 @@ Works best with **Steam Enhanced 1.11.0 or later**, which shows an animated pict
 
 </details>
 
+</details>
+
+<details>
+<summary><b>1.5 · More Kinds of Artwork</b> · Dec 25, 2026 · 1 version</summary>
+<br>
+
+> Square covers, icon files and more of your own pictures in the Artwork Browser
+
 <a name="v1-5-0"></a>
 
 <details>
@@ -137,6 +159,14 @@ Works best with **Steam Enhanced 1.11.0 or later**, which shows an animated pict
 
 </details>
 
+</details>
+
+<details>
+<summary><b>1.4 · Blurred Chats</b> · Dec 25, 2026 · 1 version</summary>
+<br>
+
+> The chat you open over a web page can be blurred too
+
 <a name="v1-4-0"></a>
 
 <details>
@@ -148,6 +178,14 @@ Works best with **Steam Enhanced 1.11.0 or later**, which shows an animated pict
 - **Needs Steam Enhanced 1.9.13 or later**. With an older version that chat stays solid and everything else here works.
 
 </details>
+
+</details>
+
+<details>
+<summary><b>1.3 · Themed Checkout</b> · Dec 22, 2026 · 1 version</summary>
+<br>
+
+> Steam’s checkout can follow your theme settings
 
 <a name="v1-3-0"></a>
 
@@ -165,6 +203,14 @@ Works best with **Steam Enhanced 1.11.0 or later**, which shows an animated pict
 - **Slow lists**: a slow SteamGridDB list holds up the companion’s other features for 8 seconds at most, down from 12.
 
 </details>
+
+</details>
+
+<details>
+<summary><b>1.2 · The Artwork Browser</b> · Dec 18, 2026 · 2 versions</summary>
+<br>
+
+> Try SteamGridDB artwork on a game’s page and save it
 
 <a name="v1-2-1"></a>
 
@@ -198,6 +244,14 @@ Works best with **Steam Enhanced 1.11.0 or later**, which shows an animated pict
 
 </details>
 
+</details>
+
+<details>
+<summary><b>1.1 · Achievement Groups</b> · Dec 15, 2026 · 1 version</summary>
+<br>
+
+> Achievements grouped by the base game and each DLC
+
 <a name="v1-1-0"></a>
 
 <details>
@@ -208,6 +262,14 @@ Works best with **Steam Enhanced 1.11.0 or later**, which shows an animated pict
 - **Achievement Groups**: with the theme’s **Group Achievements** set to **Game and DLC**, the companion gets a game’s groups from [Steam Hunters](https://steamhunters.com/), which sorts them by base game, DLC and update. Only the game’s ID is sent. Without the companion the theme groups by Steam’s own sets.
 
 </details>
+
+</details>
+
+<details>
+<summary><b>1.0 · The First Release</b> · Dec 14, 2026 · 2 versions</summary>
+<br>
+
+> Blurred windows, and guides and discussions over your game
 
 <a name="v1-0-1"></a>
 
@@ -234,5 +296,7 @@ Works best with **Steam Enhanced 1.11.0 or later**, which shows an animated pict
 - **Guides**: a game’s Steam guides, read in the theme’s Guides card without their comments, mature games’ too.
 - **Discussions**: a game’s forums, topics, replies and search, in the theme’s Discussions card.
 - **Signed out**: both read the Community without your account. Only IDs, the page, your search words and your language are sent.
+
+</details>
 
 </details>
