@@ -25,7 +25,7 @@ Everything shows up inside the theme. The companion has no window or settings of
   </tr>
   <tr>
     <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/icons/blur-light.svg"><img alt="" src="assets/readme/icons/blur.svg" width="44"></picture></td>
-    <td><b>Blurred Windows</b><br>Your desktop, blurred, behind the Steam windows you pick. On Windows, Acrylic shows what’s behind the window and Mica tints it with your wallpaper. On Linux, KDE Plasma and Hyprland draw the blur. Translucent skips the blur and works on Windows and any Linux desktop.<br><sub>Theme Settings → Glass &amp; Art → Window Backdrop</sub></td>
+    <td><b>Blurred Windows</b><br>Your desktop, blurred, behind the Steam windows you pick. On Windows, Acrylic shows what’s behind the window and Mica tints it with your wallpaper. On Linux, KDE Plasma and Hyprland draw the blur. Translucent skips the blur and works on Windows and any Linux desktop. On Windows, a window keeps its blur while you open a menu from it.<br><sub>Theme Settings → Glass &amp; Art → Window Backdrop</sub></td>
   </tr>
   <tr>
     <td width="68"><picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/icons/groups-light.svg"><img alt="" src="assets/readme/icons/groups.svg" width="44"></picture></td>
@@ -153,6 +153,14 @@ The blur goes whenever the plugin restarts, such as after an update or when you 
 </details>
 
 <details>
+<summary><b>Why does a window flash grey when I open a menu?</b></summary>
+<br>
+
+A menu takes the focus, and Windows fades the blur of the window behind it. The companion stops that from the version after 1.6.4, together with an up-to-date Steam Enhanced. Update both, then restart Steam.
+
+</details>
+
+<details>
 <summary><b>Why do Acrylic and Mica look the same?</b></summary>
 <br>
 
@@ -248,7 +256,7 @@ The backend is Lua. Each feature’s file defines the global functions the theme
 | `luajit test/main_window.lua` | The main window is made see-through on Linux alone, and only for Steam Enhanced |
 | `luajit test/splash.lua` | Splash files are themed, backed up and put back |
 | `luajit test/theme.lua` | Theme activation, web answers, artwork requests, downloads, local saves, recovery after a failed write and the checkout settings |
-| `luajit test/window_blur.lua` | A blurred or see-through window gets its own settings back, and a window closing meanwhile doesn’t stop the blur |
+| `luajit test/window_blur.lua` | A blurred or see-through window gets its own settings back, a window closing meanwhile doesn’t stop the blur, and one that opens a menu keeps its blur |
 | `luajit test/x11_blur.lua` | The blur and Translucent on Linux, against a stand-in X server |
 
 `node test/first_frame.mjs` isn’t part of `npm test`: it runs the first frame’s changes on the code of the Steam installed around the plugin’s folder.
