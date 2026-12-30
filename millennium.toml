@@ -10,6 +10,10 @@ description = "Companion plugin for the Steam Enhanced theme: what the theme can
 entry = "backend/main.lua"
 sources = ["backend/**/*.lua"]
 
+[assets]
+# Read the running version from this package, even after an update replaces it on disk.
+resources = ["millennium.toml"]
+
 [compiler]
 # Installs the build into Millennium as plugins/steam-enhanced-companion.star. This folder has no
 # plugin.json, so Millennium loads only the .star

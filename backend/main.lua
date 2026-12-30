@@ -10,6 +10,7 @@ local splash = require("startup.splash")
 require("artwork.catalog")
 require("artwork.storage")
 require("web.steamhunters")
+theme.on_activity = require("updates.api")
 
 ---@ffi
 ---@param id string
