@@ -1,10 +1,23 @@
 <picture><source media="(prefers-color-scheme: light)" srcset="assets/readme/releases/1.7-light.png"><img alt="Steam Enhanced Companion 1.7" src="assets/readme/releases/1.7.png" width="100%"></picture>
 
+<a name="v1-7-1"></a>
+
+## 1.7.1 · Dec 30, 2026
+
+> Large artwork in fewer, bigger downloads.
+
+**Artwork Browser**
+- **Large pictures** come in parts of up to 5 MiB, once 1 MiB, so an animated one needs far fewer requests. Each part stays within what Millennium can hand to the theme.
+
+Works best with **Steam Enhanced 1.11.0 or later**, which shows an animated picture’s first frame while the rest loads.
+
+## Earlier Releases
+
 <a name="v1-7-0"></a>
 
-## 1.7.0 · Dec 29, 2026
-
-> The companion updates from Millennium’s settings.
+<details>
+<summary><b>1.7.0</b> · Dec 29, 2026 · The companion updates from Millennium’s settings.</summary>
+<br>
 
 **Updates**
 - **Check for Updates**: **Updates** in Millennium’s settings lists the companion too. It looks for a new version once a day, and downloads one only when you select **Download**.
@@ -13,7 +26,7 @@
 
 **Needs Steam Enhanced 1.10.10 or later** to update from Millennium’s settings. With an older version everything else works as before. Install this version by hand: updates start with the one after it.
 
-## Earlier Releases
+</details>
 
 <a name="v1-6-5"></a>
 
