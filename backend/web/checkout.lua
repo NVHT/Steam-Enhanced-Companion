@@ -1,6 +1,7 @@
 -- Steam's checkout in the theme's settings. Millennium runs no script on that page, so the theme can't
 -- add its options there itself: they go in a stylesheet its web/checkout/page.css imports. Not linked
 -- from here (add_browser_css): Millennium drops a plugin's links whenever its own config changes.
+local active_theme = require("core.theme").active
 local themes = require("millennium").steam_path() .. "/millennium/themes/"
 local outside = themes .. "steam-enhanced-checkout.css" -- where Steam Enhanced 1.10.3 and older read it
 local path = outside
@@ -24,7 +25,7 @@ end
 ---@param settings string
 ---@return boolean
 function SetCheckout(settings)
-    local theme = require("theme")()
+    local theme = active_theme()
     if type(settings) ~= "string" or #settings > 16384 then error("Invalid checkout settings.") end
     local wanted = require("json").decode(settings)
     local folder = wanted.inside and "../../" or theme .. "/"

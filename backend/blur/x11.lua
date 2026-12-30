@@ -1,5 +1,5 @@
 --[[
-The blur on Linux, for window_blur.lua. Steam's windows are X11's, through XWayland on Wayland. Two desktops blur
+The blur on Linux, for blur/api.lua. Steam's windows are X11's, through XWayland on Wayland. Two desktops blur
 them, and on any other they stay solid unless Translucent is the material:
 - KDE Plasma: a window asks KWin for it with a property. KWin says it can by putting the same property on the
   root window, and takes it off with its Blur effect.
@@ -134,8 +134,8 @@ function M.available(any_desktop)
     return with_blur(false, any_desktop, function() return true end)
 end
 
--- Blurs, or clears, every Steam window `match(title, width, height, visible)` takes; how many
-function M.each(match, on, material)
+-- An empty title selects menus. Only cleanup passes nil to select every Steam window.
+function M.apply(title, on, material, matches_size)
     local unblurred = on and material == "translucent"
     return with_blur(0, unblurred, function(x, root, blur)
         local list, changed, net_name = {}, 0, atom(x, "_NET_WM_NAME")
@@ -143,9 +143,10 @@ function M.each(match, on, material)
         for _, window in ipairs(list) do
             local shape = kept(xcb.xcb_get_geometry_reply(x, xcb.xcb_get_geometry(x, window), nil))
             local state = kept(xcb.xcb_get_window_attributes_reply(x, xcb.xcb_get_window_attributes(x, window), nil))
-            local title = net_name ~= 0 and property(x, window, net_name) or property(x, window, WM_NAME) or ""
+            local text = net_name ~= 0 and property(x, window, net_name) or property(x, window, WM_NAME) or ""
             if shape and state and (not on or shape.depth == ALPHA_DEPTH)
-                and match(title, shape.width, shape.height, state.map_state == VIEWABLE) then
+                and (not title or title == text)
+                and (not matches_size or state.map_state == VIEWABLE and matches_size(shape.width, shape.height)) then
                 -- One 0 is the whole window, at any size
                 local failed = blur and xcb.xcb_request_check(x, on and not unblurred
                     and xcb.xcb_change_property_checked(x, 0, window, blur, CARDINAL, 32, 1, ffi.new("uint32_t[1]"))
@@ -155,6 +156,10 @@ function M.each(match, on, material)
         end
         return changed
     end)
+end
+
+function M.clear_all()
+    M.apply(nil, false)
 end
 
 return M

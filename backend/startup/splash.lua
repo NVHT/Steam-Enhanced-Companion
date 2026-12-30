@@ -8,43 +8,35 @@ in its resource folder: so the themed ones (splash_art.lua) replace those, for t
   of the filling (MARK) tells ours from Steam's: a Steam update that brings a new original is backed up anew.
 ]]
 local root = require("millennium").steam_path()
+local settings = require("core.settings")
+local active_theme = require("core.theme").active
+local put = require("core.replace")
+local fs, utils = require("fs"), require("utils")
 local folder, backup = root .. "/resource/", root .. "/millennium/steam-enhanced-splash/"
 local names = { "splash_bg.jpg", "steam_spinner_no_scale.png" }
 local MARK = "Steam Enhanced Companion splash "
 local VERSION = "003" -- three digits; raised with the art, so a newer picture replaces an older one
-
--- Written beside the target, then moved over it: Steam never finds half a file
-local function put(path, bytes)
-    local fs, utils = require("fs"), require("utils")
-    local pending = path .. ".se-new"
-    if utils.write_file(pending, bytes) and utils.read_file(pending) == bytes and fs.rename(pending, path) then
-        return true
-    end
-    fs.remove(pending)
-    return false
-end
+local stamp = MARK .. VERSION
 
 local function ours(bytes)
-    return bytes:sub(-#MARK - #VERSION, -#VERSION - 1) == MARK
+    return bytes:sub(-#stamp, -#VERSION - 1) == MARK
 end
 
 local function theme_file(name)
-    local utils = require("utils")
     local current = utils.read_file(folder .. name)
-    if not current or current:sub(-#MARK - #VERSION) == MARK .. VERSION then return end
-    local art = utils.base64_decode(require("splash_art")[name])
-    local space = #current - #art - #MARK - #VERSION
+    if not current or current:sub(-#stamp) == stamp then return end
+    local art = utils.base64_decode(require("startup.splash_art")[name])
+    local space = #current - #art - #stamp
     if space < 0 then error(name .. " is smaller than the themed one") end
     if not ours(current) then
-        require("fs").create_directories(backup)
+        fs.create_directories(backup)
         if not put(backup .. name, current) then error("could not back up " .. name) end
     end
     -- Steam can hold the spinner open while it starts: the next call, as it closes, gets it
-    put(folder .. name, art .. ("\0"):rep(space) .. MARK .. VERSION)
+    put(folder .. name, art .. ("\0"):rep(space) .. stamp)
 end
 
 local function restore_file(name)
-    local fs, utils = require("fs"), require("utils")
     local current, original = utils.read_file(folder .. name), utils.read_file(backup .. name)
     if not original then return end
     -- Not ours any more: Steam has put its own back, and the backup is out of date
@@ -53,8 +45,9 @@ local function restore_file(name)
 end
 
 local function wanted()
-    for _, id in ipairs(require("settings")().plugins.enabledPlugins) do
-        if id == "steam-enhanced-companion" then return (pcall(require("theme"), true)) end
+    local config = settings()
+    for _, id in ipairs(config.plugins.enabledPlugins) do
+        if id == "steam-enhanced-companion" then return (pcall(active_theme, true, config)) end
     end
     return false
 end

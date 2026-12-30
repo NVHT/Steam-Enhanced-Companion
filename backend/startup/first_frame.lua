@@ -24,7 +24,7 @@ local function style(colour)
 end
 
 -- Until a window has left a note, the theme as the plugin loaded
-local default = pcall(require("theme"), true) and "1" or "0"
+local default = pcall(require("core.theme").active, true) and "1" or "0"
 local ACTIVE = [[(localStorage.getItem("se-first-frame")??"]] .. default .. [[")==="1"]]
 
 -- \2: Steam's own name for the window, the same in every language. \3: the window

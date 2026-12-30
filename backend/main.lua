@@ -1,45 +1,43 @@
---[[
-Steam Enhanced Companion: what the theme can't do from a page. The theme calls the global functions
-these files define (---@ffi) through its plugin bridge (client/shared/plugin-rpc.js):
-- window_blur.lua: acrylic or Mica behind Steam's windows (SetBlur, SetBlurUntitled, SetBlurSized,
-  KeepActive, HasBackdrops, CanSeeThrough, Version); on Linux KDE Plasma's and Hyprland's blur, or none (x11_blur.lua)
-- main_window.lua: Steam's main window made see-through on Linux, for that blur
-- steamhunters.lua: a game's achievement groups by base game and DLC (GetAchievementGroups)
-- artwork.lua: SteamGridDB's artwork, searched, downloaded and saved (search_artwork_games, list_artwork,
-  download_artwork, download_artwork_part, drop_artwork, save_artwork_file, save_local_artwork)
-- checkout.lua: the theme's settings on Steam's checkout, which runs no theme script (SetCheckout)
-- first_frame.lua: Steam's main, sign-in and Friends windows in the theme's colour before Millennium adds the
-  theme, and no Friends window opening by itself on a Reload UI
-- splash.lua, splash_art.lua: Steam's own splash in the theme's look, its files swapped and put back
-- theme.lua: whether Steam Enhanced is the active theme (ThemeWindow), asked by every call above
-- settings.lua: Millennium's own settings, for theme.lua and splash.lua
-- web.lua: the request and the address encoding these share
-]]
+-- The theme calls the global functions marked ---@ffi through client/shared/plugin-rpc.js.
 local logger = require("logger")
 local millennium = require("millennium")
+local theme = require("core.theme")
+local blur = require("blur.api")
+local downloads = require("artwork.downloads")
+local checkout = require("web.checkout")
+local splash = require("startup.splash")
 
-local window_blur = require("window_blur")
-require("theme")
-require("steamhunters")
-local artwork = require("artwork")
-local checkout = require("checkout")
-local splash = require("splash")
+require("artwork.catalog")
+require("artwork.storage")
+require("web.steamhunters")
+
+---@ffi
+---@param id string
+---@param active boolean
+---@return boolean
+function ThemeWindow(id, active)
+    return theme.window(id, active, blur.clear_all)
+end
 
 local function on_load()
     logger:info("Loaded")
-    artwork.clear_downloads()
+    downloads.clear_downloads()
     millennium.ready()
-    splash() -- after ready: Steam's start waits for that
+    splash() -- Steam waits for ready before continuing startup.
 end
 
--- Not called when Steam crashes or is killed: Windows drops the blur with the windows then
 local function on_unload()
-    window_blur.clear_all()
+    blur.clear_all()
     checkout.clear()
     splash()
 end
 
-local patches = require("first_frame")
-for _, patch in ipairs(require("main_window")) do patches[#patches + 1] = patch end
+-- Millennium reads the combined list once when loading the plugin.
+local patches = {}
+local function add_patches(group)
+    for _, patch in ipairs(group) do patches[#patches + 1] = patch end
+end
+add_patches(require("startup.first_frame"))
+add_patches(require("startup.main_window"))
 
 return { patches = patches, on_load = on_load, on_unload = on_unload, on_frontend_loaded = function() end }
