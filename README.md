@@ -138,7 +138,7 @@ The companion never sends your Steam sign-in. Each feature contacts only the sit
 | **Achievement Groups** | [Steam Hunters](https://steamhunters.com/) | The game’s app ID |
 | **Blurred Windows** | Nothing | Nothing. It only talks to your desktop. |
 | **Checkout in Your Theme** | Nothing | Nothing. It writes your theme settings to a stylesheet on this PC and never reads the checkout page. |
-| **Updates** | [GitHub](https://github.com/NVHT/Steam-Enhanced-Companion/releases) | A request for the latest release, and for its files when you select **Download**. Nothing about you or your account. |
+| **Updates** | [GitHub](https://github.com/NVHT/Steam-Enhanced-Companion/releases) | A request for the latest release, and for its `.star` when you select **Download**. Nothing about you or your account. |
 | **Themed Startup** | Nothing | Nothing. It swaps two of Steam’s splash pictures on this PC and keeps the originals. |
 
 Your SteamGridDB key stays in Steam’s local browser storage on this PC, separately for each Steam account. To forget it, select **API Key → Remove** in the Artwork Browser.

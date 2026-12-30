@@ -1,4 +1,5 @@
 -- GitHub supplies the file size and digest. The publisher signs both, the plugin ID and the version.
+-- The signature is a comment in the release notes, which GitHub hides: <!-- signature:BASE64 -->
 local millennium, http = require("millennium"), require("http")
 local utils, fs = require("utils"), require("fs")
 local id, repo = "steam-enhanced-companion", "NVHT/Steam-Enhanced-Companion"
@@ -37,12 +38,6 @@ local function options(timeout, redirects)
     return { user_agent = id, timeout = timeout, verify_ssl = true, follow_redirects = redirects }
 end
 
-local function get(url, redirects)
-    local response = http.get(url, options(4, redirects))
-    assert(response and response.status == 200)
-    return response.body
-end
-
 local function valid_size(size)
     return type(size) == "number" and size > 0 and size <= 16 * 1024 * 1024 and size % 1 == 0
 end
@@ -53,35 +48,32 @@ end
 
 function M.latest()
     assert(M.version)
-    local release = require("json").decode(get("https://api.github.com/repos/" .. repo .. "/releases/latest", false))
+    local response = http.get("https://api.github.com/repos/" .. repo .. "/releases/latest", options(4, false))
+    assert(response and response.status == 200)
+    local release = require("json").decode(response.body)
     assert(release.draft == false and release.prerelease == false)
     local version = release.tag_name:match("^v(.+)$")
     if not M.is_newer(version) then return { state = "current", latest = version } end
 
-    local star, signature
+    local star
     for _, asset in ipairs(release.assets) do
-        if asset.state == "uploaded" then
-            if asset.name == filename then star = asset end
-            if asset.name == filename .. ".sig" then signature = asset end
-        end
+        if asset.state == "uploaded" and asset.name == filename then star = asset end
     end
     local package_url = download_url:format(version)
     assert(star and star.browser_download_url == package_url and valid_size(star.size))
     local digest = type(star.digest) == "string" and star.digest:match("^sha256:([a-f0-9]+)$")
-    if not (publisher_key() and digest and #digest == 64 and signature and signature.size == 512
-        and signature.browser_download_url == package_url .. ".sig") then
+    local signature = type(release.body) == "string" and release.body:match("<!%-%- signature:([A-Za-z0-9+/]+) %-%->")
+    if not (publisher_key() and digest and #digest == 64 and signature and #signature == 512) then
         return { state = "manual", latest = version }
     end
-    return { state = "available", latest = version, size = star.size, digest = digest }
+    return { state = "available", latest = version, size = star.size, digest = digest, signature = signature }
 end
 
 function M.verify(release)
     local crypto = require("updates.crypto")
     local public = publisher_key()
-    local signature = get(download_url:format(release.latest) .. ".sig", true)
-    if #signature ~= 512 or signature:find("[^A-Za-z0-9+/]") then return false end
     local message = table.concat({ id, release.latest, tostring(release.size), release.digest, "" }, "\n")
-    return crypto.verify(message, utils.base64_decode(signature), utils.base64_decode(public))
+    return crypto.verify(message, utils.base64_decode(release.signature), utils.base64_decode(public))
 end
 
 function M.package_bytes(path, expected_size)
